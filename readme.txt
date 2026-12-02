@@ -2,7 +2,7 @@
 Contributors: bplugins, abuhayat, himur98, freemius
 Tags: video player, video embed, html5 video, youtube video, video block
 Tested up to: 7.1
-Stable tag: 2.3.0
+Stable tag: 2.3.1
 Requires PHP: 7.4
 Requires at least: 6.5
 Donate link: https://www.buymeacoffee.com/abuhayat
@@ -258,6 +258,9 @@ As the external service functionality is handled by bpl-tools as a third-party l
 * **Purpose:** A Gutenberg block for embedding and playing videos with support for YouTube, Vimeo, and self-hosted HTML5 video files. Includes customizable controls, responsiveness, and various playback options.
 
 == Changelog ==
+
+= 2.3.1 - 2 December 2026 =
+* Tweak: Added an offers page to the plugin menu.
 
 = 2.3.0 - 24 November 2026 =
 * New: Video Fit (Fit / Fill), Poster Fit (Cover / Contain) and Poster Position (Top / Center / Bottom) as picture buttons.

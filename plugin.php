@@ -1,12 +1,13 @@
 <?php
 /**
  * Plugin Name: Video Player Block
- * Description: A Simple, accessible, Easy to Use & fully Customizable video player. 
- * Version: 2.3.0
- * Requires PHP: 7.4
+ * Plugin URI: https://bplugins.com/
+ * Description: A Simple, accessible, Easy to Use & fully Customizable video player.
+ * Version: 2.3.1
  * Requires at least: 6.5
+ * Requires PHP: 7.4
  * Author: bPlugins
- * Author URI: https://bplugins.com
+ * Author URI: https://bplugins.com/
  * License: GPLv3
  * License URI: https://www.gnu.org/licenses/gpl-3.0.txt
  * Text Domain: video-player-block
@@ -25,7 +26,7 @@ if (function_exists('vpb_fs')) {
 } else {
 
 // Constants
-define('VPBP_PLUGIN_VERSION', (isset($_SERVER['HTTP_HOST']) && $_SERVER['HTTP_HOST'] === 'localhost') ? time() : '2.3.0');
+define('VPBP_PLUGIN_VERSION', (isset($_SERVER['HTTP_HOST']) && $_SERVER['HTTP_HOST'] === 'localhost') ? time() : '2.3.1');
 define('VPBP_DIR_URL', plugin_dir_url(__FILE__));
 define('VPBP_PUBLIC_DIR', VPBP_DIR_URL . 'public/');
 define('VPBP_DIR_PATH', plugin_dir_path(__FILE__));
@@ -42,6 +43,9 @@ require_once VPBP_DIR_PATH . '/includes/review-notice.php';
 
 // Plugins screen: Dashboard, Upgrade, Docs, Support and Rate links on the plugin row.
 require_once VPBP_DIR_PATH . '/includes/plugin-links.php';
+
+// Black Friday sale: its facts, its submenu page, and its page container.
+require_once VPBP_DIR_PATH . '/includes/admin/Deal.php';
 
 // BFCM promotional banner and notice.
 require_once VPBP_DIR_PATH . '/includes/bfcm-notice.php';

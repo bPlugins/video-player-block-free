@@ -1,3 +1,4 @@
+import { __, sprintf } from "@wordpress/i18n";
 import {
   videoPlayerIcon,
   reactVideoPlayerIcon,
@@ -187,6 +188,13 @@ export const welcomeInfo = (adminUrl = "") => ({
 
   // Changelogs — each list item starts with <strong>Type:</strong> for badges
   changelogs: [
+    {
+      version: "2.3.1 - 2 Dec 26",
+      type: "update",
+      list: [
+        "<strong>Tweak:</strong> Added an offers page to the plugin menu.",
+      ],
+    },
     {
       version: "2.3.0 - 24 Nov 26",
       type: "new",
@@ -403,4 +411,67 @@ export const pricingInfo = {
   featured: {
     selected: 3, // choose from licenses item
   },
+};
+
+// Sale page (the "Black Friday" submenu). Dates, discount and coupon come from PHP (VPBP\\Deal).
+export const dealPageInfo = (info) => {
+  const {
+    version,
+    endTime = 0,
+    discount = 0,
+    upTo = 0,
+    coupon = "",
+    dashboardUrl = "",
+  } = info;
+  const { media, freemius } = dashboardInfo({ version });
+  const utm = "utm_source=admin&utm_medium=deal-page&utm_campaign=bfcm2026";
+
+  const endDate = new Date(endTime).toLocaleDateString(undefined, {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+
+  return {
+    name: "Video Player Block",
+    version,
+    // The sale page hands this logo to the checkout in its address. The dashboard logo
+    // is an inline SVG (about 8 KB), which made that address too long for the checkout
+    // server (414), so the sale page uses the plugin icon from wordpress.org instead.
+    media: { ...media, logo: `https://ps.w.org/${slug}/assets/icon.svg` },
+    freemius,
+    deal: {
+      endTime,
+      discount,
+      upTo,
+      coupon,
+      label: __("Black Friday · Cyber Monday", "video-player-block"),
+      licenses: [1, 3, null],
+      featured: 3,
+      hero: {
+        description: __("You are on the free version. Upgrade at our lowest price of the year and unlock three player engines, HLS streaming, cloud storage videos, subtitles and more.", "video-player-block"),
+      },
+      spotlight: {
+        licenses: 1,
+        cycle: "lifetime",
+        items: [
+          { title: __("Three Premium Player Engines", "video-player-block"), description: __("Pick the player engine that fits your site", "video-player-block") },
+          { title: __("Professional HLS Streaming", "video-player-block"), description: __("Play .m3u8 streams, live or on demand", "video-player-block") },
+          { title: __("Amazon S3, BunnyCDN & Spaces", "video-player-block"), description: __("Play videos straight from your own cloud storage", "video-player-block") },
+          { title: __("Player Colors, Borders & Styling", "video-player-block"), description: __("Make the player match your brand", "video-player-block") },
+          { title: __("Multiple VTT Subtitle Tracks", "video-player-block"), description: __("Offer subtitles in more than one language", "video-player-block") },
+          { title: __("Playback Speed from 0.5x to 2.0x", "video-player-block"), description: __("Let viewers watch at their own pace", "video-player-block") },
+        ],
+      },
+      pricingUrl: `https://bplugins.com/products/video-player-block/pricing/?${utm}`,
+      supportUrl: "https://bplugins.com/support/",
+      dashboardUrl,
+      terms: sprintf(
+        /* translators: %s: Last day of the sale. */
+        __("Sale ends %s. Prices are in USD.", "video-player-block"),
+        endDate,
+      ),
+    },
+  };
 };

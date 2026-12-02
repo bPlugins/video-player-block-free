@@ -7,7 +7,7 @@
  * - An inline plugin-row notice on the Plugins list page (plugins.php).
  *
  * Requirements:
- * - Auto-expires on or after the specified end date (Dec 5th, 2026).
+ * - Auto-expires on or after the specified end date (set in the Deal class).
  * - Once dismissed by the user, it never shows again (per user meta).
  * - When expired or dismissed, returns early with zero HTML, zero CSS, and zero JS.
  * - Dynamic UTM parameters for tracking (dashboard vs plugins).
@@ -50,9 +50,7 @@ if ( ! class_exists( 'VPB_BFCM_Notice' ) ) {
 				'logo_url'            => '',
 				'pricing_url'         => 'https://bplugins.com/products/video-player-block/pricing/',
 				'start_date'          => '',
-				'end_date'            => '2026-12-05 23:59:59',
-				'discount_text'       => 'Flat 45% OFF',
-				'coupon_code'         => 'BFCM45',
+				'coupon_code'         => \VPBP\Deal::COUPON,
 				'pro_name'            => 'Video Player Pro',
 				'brand_gradient'      => 'linear-gradient(135deg, #0a192f 0%, #1e3a8a 100%)',
 				'btn_color'           => '#2563eb',
@@ -61,7 +59,7 @@ if ( ! class_exists( 'VPB_BFCM_Notice' ) ) {
 					'Video.js & Vidstack',
 					'Video Gallery & Playlist',
 					'HLS & DASH Streaming',
-					'Use Code: BFCM45',
+					'Use Code: ' . \VPBP\Deal::COUPON,
 				],
 				'action_link_color'   => '#d63638',
 				'show_row_notice'     => false,
@@ -74,7 +72,6 @@ if ( ! class_exists( 'VPB_BFCM_Notice' ) ) {
 					'edit-post',                                  // Posts list
 					'edit-page',                                  // Pages list
 				],
-				'is_premium_callback' => null,
 			];
 
 			$this->config = wp_parse_args( $config, $defaults );
@@ -184,29 +181,14 @@ if ( ! class_exists( 'VPB_BFCM_Notice' ) ) {
 		 * @return bool
 		 */
 		public function is_campaign_active() {
-			// 1. Time expiration check.
-			$now        = time();
-			$end_time   = ! empty( $this->config['end_date'] ) ? strtotime( $this->config['end_date'] ) : 0;
-			$start_time = ! empty( $this->config['start_date'] ) ? strtotime( $this->config['start_date'] ) : 0;
-
-			if ( $end_time && $now > $end_time ) {
-				return false;
-			}
-
-			if ( $start_time && $now < $start_time ) {
+			// 1. The sale: not ended, and the site is not on Pro.
+			if ( ! \VPBP\Deal::isActive() ) {
 				return false;
 			}
 
 			// 2. User capabilities.
 			if ( ! current_user_can( 'manage_options' ) ) {
 				return false;
-			}
-
-			// 3. Premium check if callback is provided.
-			if ( is_callable( $this->config['is_premium_callback'] ) ) {
-				if ( call_user_func( $this->config['is_premium_callback'] ) ) {
-					return false;
-				}
 			}
 
 			return true;
@@ -232,20 +214,13 @@ if ( ! class_exists( 'VPB_BFCM_Notice' ) ) {
 		}
 
 		/**
-		 * Build the pricing URL with UTM parameters.
+		 * Address of the sale page.
 		 *
-		 * @param string $medium 'dashboard' or 'plugins'.
+		 * @param string $medium Unused; kept for the callers.
 		 * @return string
 		 */
 		public function get_offer_url( $medium ) {
-			return add_query_arg(
-				[
-					'utm_source'   => 'admin',
-					'utm_medium'   => sanitize_key( $medium ),
-					'utm_campaign' => sanitize_key( $this->config['campaign_id'] ),
-				],
-				$this->config['pricing_url']
-			);
+			return \VPBP\Deal::url();
 		}
 
 		/**
@@ -307,6 +282,11 @@ if ( ! class_exists( 'VPB_BFCM_Notice' ) ) {
 
 			$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
 			if ( ! $screen ) {
+				return;
+			}
+
+			// The sale page is the offer: no banner on top of it.
+			if ( false !== strpos( $screen->id, \VPBP\Deal::SLUG ) ) {
 				return;
 			}
 
@@ -604,7 +584,13 @@ if ( ! class_exists( 'VPB_BFCM_Notice' ) ) {
 					<div class="bpl-text-block">
 						<div class="bpl-top-row">
 							<h3 class="bpl-heading">
-								<?php esc_html_e( 'Black Friday Mega Deal – Flat 45% OFF!', 'video-player-block' ); ?>
+								<?php echo esc_html(
+									sprintf(
+										/* translators: %s: The discount, e.g. "45%" or "up to 60%". */
+										__( 'Black Friday Mega Deal – Flat %s OFF!', 'video-player-block' ),
+										\VPBP\Deal::offText()
+									)
+								); ?>
 							</h3>
 						</div>
 
@@ -633,7 +619,7 @@ if ( ! class_exists( 'VPB_BFCM_Notice' ) ) {
 					</div>
 
 					<div class="bpl-actions">
-						<a href="<?php echo $offer_url; ?>" target="_blank" rel="noopener noreferrer" class="bpl-btn-cta">
+						<a href="<?php echo $offer_url; ?>" class="bpl-btn-cta">
 							<?php esc_html_e( 'Unlock PRO Features →', 'video-player-block' ); ?>
 						</a>
 						<a href="<?php echo $fallback_url; ?>" class="bpl-dismiss-btn" title="<?php esc_attr_e( 'Dismiss notice', 'video-player-block' ); ?>" aria-label="<?php esc_attr_e( 'Dismiss notice', 'video-player-block' ); ?>">
@@ -691,10 +677,16 @@ if ( ! class_exists( 'VPB_BFCM_Notice' ) ) {
 			$link_key  = 'bfcm2026_' . sanitize_key( $this->config['plugin_slug'] );
 
 			$links[ $link_key ] = sprintf(
-				'<a href="%s" target="_blank" rel="noopener noreferrer" style="color: %s; font-weight: 700;">%s</a>',
+				'<a href="%s" style="color: %s; font-weight: 700;">%s</a>',
 				$offer_url,
 				esc_attr( $color ),
-				esc_html__( 'Black Friday: 45% OFF', 'video-player-block' )
+				esc_html(
+					sprintf(
+						/* translators: %s: The discount, e.g. "45%" or "up to 60%". */
+						__( 'Black Friday: %s OFF', 'video-player-block' ),
+						\VPBP\Deal::offText()
+					)
+				)
 			);
 
 			return $links;
@@ -735,17 +727,28 @@ if ( ! class_exists( 'VPB_BFCM_Notice' ) ) {
 						background: #fff8f8;
 					">
 						<div style="font-size: 13px; line-height: 1.5; color: #1e293b;">
-							🎉 <strong><?php esc_html_e( 'Black Friday: 45% OFF', 'video-player-block' ); ?></strong>
+							🎉 <strong>
+								<?php
+								echo esc_html(
+									sprintf(
+										/* translators: %s: The discount, e.g. "45%" or "up to 60%". */
+										__( 'Black Friday: %s OFF', 'video-player-block' ),
+										\VPBP\Deal::offText()
+									)
+								);
+								?>
+							</strong>
 							<?php if ( ! empty( $this->config['coupon_code'] ) ) : ?>
 								<?php
-								/* translators: %s: Coupon code */
 								printf(
-									esc_html__( 'Use coupon code %s (Ends Dec 5th).', 'video-player-block' ),
-									'<code style="font-weight:bold;background:#ffedd5;color:#c2410c;padding:1px 6px;border-radius:3px;">' . esc_html( $this->config['coupon_code'] ) . '</code>'
+									/* translators: 1: Coupon code, 2: Last day of the sale, e.g. "December 7th". */
+									esc_html__( 'Use coupon code %1$s (Ends %2$s).', 'video-player-block' ),
+									'<code style="font-weight:bold;background:#ffedd5;color:#c2410c;padding:1px 6px;border-radius:3px;">' . esc_html( $this->config['coupon_code'] ) . '</code>',
+									esc_html( gmdate( 'F jS', \VPBP\Deal::endTime() ) )
 								);
 								?>
 							<?php endif; ?>
-							<a href="<?php echo $offer_url; ?>" target="_blank" rel="noopener noreferrer" style="margin-left: 8px; font-weight: 600; color: #d63638; text-decoration: underline;">
+							<a href="<?php echo $offer_url; ?>" style="margin-left: 8px; font-weight: 600; color: #d63638; text-decoration: underline;">
 								<?php esc_html_e( 'Claim Discount →', 'video-player-block' ); ?>
 							</a>
 						</div>
@@ -805,9 +808,7 @@ function vpbp_init_bfcm_notice() {
 			'logo_url'            => VPBP_DIR_URL . 'public/images/icon-128x128.png',
 			'pricing_url'         => 'https://bplugins.com/products/video-player-block/pricing/',
 			'start_date'          => '',
-			'end_date'            => '2026-12-05 23:59:59',
-			'discount_text'       => 'Flat 45% OFF',
-			'coupon_code'         => 'BFCM45',
+			'coupon_code'         => \VPBP\Deal::COUPON,
 			'pro_name'            => 'Video Player Pro',
 			'brand_gradient'      => 'linear-gradient(135deg, #0a192f 0%, #1e3a8a 100%)',
 			'btn_color'           => '#2563eb',
@@ -817,7 +818,7 @@ function vpbp_init_bfcm_notice() {
 				'Video.js & Vidstack',
 				'Video Gallery & Playlist',
 				'HLS & DASH Streaming',
-				'Use Code: BFCM45',
+				'Use Code: ' . \VPBP\Deal::COUPON,
 			],
 			'post_types'          => [
 				'video-player-block',
@@ -832,9 +833,6 @@ function vpbp_init_bfcm_notice() {
 				'edit-post',                                  // Posts list
 				'edit-page',                                  // Pages list
 			],
-			'is_premium_callback' => function () {
-				return defined( 'VPBP_PRO_VERSION' );
-			},
 		]
 	);
 }

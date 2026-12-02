@@ -2,22 +2,28 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: Video Player Block 1.0.6\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/video-player-block-free\n"
+"Project-Id-Version: Video Player Block 2.3.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/video-player-block\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-05-21T08:52:18+00:00\n"
+"POT-Creation-Date: 2026-12-02T04:43:25+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: video-player-block\n"
 
 #. Plugin Name of the plugin
 #: plugin.php
-#: plugin.php:120
+#: plugin.php:171
 msgid "Video Player Block"
+msgstr ""
+
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+#: plugin.php
+msgid "https://bplugins.com/"
 msgstr ""
 
 #. Description of the plugin
@@ -30,184 +36,1021 @@ msgstr ""
 msgid "bPlugins"
 msgstr ""
 
-#. Author URI of the plugin
-#: plugin.php
-msgid "https://bplugins.com"
+#. translators: %d: Lifetime discount percentage.
+#: includes/admin/Deal.php:94
+msgid "up to %d%%"
 msgstr ""
 
-#: includes/class-vpbp-rest-handler.php:43
+#. translators: %d: Discount percentage.
+#: includes/admin/Deal.php:96
+msgid "%d%%"
+msgstr ""
+
+#. translators: %d: Lifetime discount percentage.
+#: includes/admin/Deal.php:123
+msgid "UP TO %d%%"
+msgstr ""
+
+#. translators: %d: Discount percentage.
+#: includes/admin/Deal.php:125
+msgid "%d%% OFF"
+msgstr ""
+
+#: includes/admin/Deal.php:129
+msgid "Black Friday Deal"
+msgstr ""
+
+#: includes/admin/Deal.php:130
+msgid "Black Friday"
+msgstr ""
+
+#. translators: %s: The discount, e.g. "45%" or "up to 60%".
+#: includes/bfcm-notice.php:590
+msgid "Black Friday Mega Deal – Flat %s OFF!"
+msgstr ""
+
+#. translators: %s: Pro plugin name
+#: includes/bfcm-notice.php:602
+msgid "Transform how visitors watch videos on your website. Upgrade to %s to unlock high-performance HLS & DASH streaming, modern player controls, video galleries, and custom playlists at our lowest price of the year!"
+msgstr ""
+
+#: includes/bfcm-notice.php:623
+msgid "Unlock PRO Features →"
+msgstr ""
+
+#: includes/bfcm-notice.php:625
+msgid "Dismiss notice"
+msgstr ""
+
+#. translators: %s: The discount, e.g. "45%" or "up to 60%".
+#: includes/bfcm-notice.php:686
+#: includes/bfcm-notice.php:735
+msgid "Black Friday: %s OFF"
+msgstr ""
+
+#. translators: 1: Coupon code, 2: Last day of the sale, e.g. "December 7th".
+#: includes/bfcm-notice.php:745
+msgid "Use coupon code %1$s (Ends %2$s)."
+msgstr ""
+
+#: includes/bfcm-notice.php:752
+msgid "Claim Discount →"
+msgstr ""
+
+#: includes/bfcm-notice.php:755
+msgid "Dismiss"
+msgstr ""
+
+#: includes/class-vpbp-rest-handler.php:20
 msgid "Invalid security token."
 msgstr ""
 
-#: includes/class-vpbp-rest-handler.php:47
+#: includes/class-vpbp-rest-handler.php:24
 msgid "You do not have permission to perform this action."
 msgstr ""
 
-#: includes/class-vpbp-rest-handler.php:56
+#: includes/class-vpbp-rest-handler.php:34
 msgid "Setting saved successfully."
 msgstr ""
 
-#: includes/rootPlugin/inc/AdminMenu.php:15
+#: includes/patterns.php:230
+msgid "Video Players"
+msgstr ""
+
+#: includes/patterns.php:237
+msgid "Full-width video hero"
+msgstr ""
+
+#: includes/patterns.php:238
+msgid "A wide player above the fold with a headline and one call to action, and the controls stripped back to the essentials."
+msgstr ""
+
+#: includes/patterns.php:241
+msgid "See what two minutes can explain."
+msgstr ""
+
+#: includes/patterns.php:242
+msgid "The whole product, start to finish, without a sales call first."
+msgstr ""
+
+#: includes/patterns.php:261
+msgid "Start free trial"
+msgstr ""
+
+#: includes/patterns.php:268
+msgid "Product demo beside its copy"
+msgstr ""
+
+#: includes/patterns.php:269
+msgid "A two-column section with the player on the left and the explanation, a short list and a button on the right."
+msgstr ""
+
+#: includes/patterns.php:281
+msgid "Built for people who ship"
+msgstr ""
+
+#: includes/patterns.php:282
+msgid "No timeline of meetings before anything appears on the page. Install it, insert a section, publish."
+msgstr ""
+
+#: includes/patterns.php:284
+msgid "Works in any block theme"
+msgstr ""
+
+#: includes/patterns.php:285
+msgid "Loads nothing until it is on the page"
+msgstr ""
+
+#: includes/patterns.php:286
+msgid "Keyboard and screen-reader friendly"
+msgstr ""
+
+#: includes/patterns.php:288
+msgid "Read the docs"
+msgstr ""
+
+#: includes/patterns.php:296
+msgid "Lesson with restart and seek controls"
+msgstr ""
+
+#: includes/patterns.php:297
+msgid "A tutorial or course lesson, with Restart, Rewind and Fast-forward switched on so a viewer can go back over a step."
+msgstr ""
+
+#: includes/patterns.php:300
+msgid "Lesson 3 — Building your first layout"
+msgstr ""
+
+#: includes/patterns.php:301
+msgid "Nine minutes. By the end you will have a page you can publish."
+msgstr ""
+
+#: includes/patterns.php:323
+msgid "Customer story with quote"
+msgstr ""
+
+#: includes/patterns.php:324
+msgid "A video testimonial with the quote and attribution written out underneath, so the words are readable and indexable without pressing play."
+msgstr ""
+
+#: includes/patterns.php:337
+msgid "We replaced three plugins with this one, and the pages load faster than they did before."
+msgstr ""
+
+#: includes/patterns.php:338
+msgid "Emily Watson — Head of Operations, Meridian"
+msgstr ""
+
+#: includes/patterns.php:345
+msgid "Podcast episode with show notes"
+msgstr ""
+
+#: includes/patterns.php:346
+msgid "A video episode with the title, date and show notes beneath it, and Picture-in-Picture on so a listener can keep it running while they read."
+msgstr ""
+
+#: includes/patterns.php:349
+msgid "Episode 14 — Shipping on Fridays"
+msgstr ""
+
+#: includes/patterns.php:350
+msgid "6 September 2026 · 48 minutes"
+msgstr ""
+
+#: includes/patterns.php:367
+msgid "In this episode"
+msgstr ""
+
+#: includes/patterns.php:369
+msgid "02:10 — Why the deploy freeze never worked"
+msgstr ""
+
+#: includes/patterns.php:370
+msgid "14:45 — What we measure instead"
+msgstr ""
+
+#: includes/patterns.php:371
+msgid "31:20 — The rollback that changed our minds"
+msgstr ""
+
+#: includes/patterns.php:382
+msgid "video"
+msgstr ""
+
+#: includes/patterns.php:383
+msgid "video player"
+msgstr ""
+
+#: includes/patterns.php:384
+msgid "video players"
+msgstr ""
+
+#: includes/plugin-links.php:22
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: includes/plugin-links.php:30
+msgid "Dashboard!"
+msgstr ""
+
+#: includes/plugin-links.php:44
+msgid "Docs"
+msgstr ""
+
+#: includes/plugin-links.php:45
+msgid "Support"
+msgstr ""
+
+#: includes/plugin-links.php:46
+msgid "Rate ★★★★★"
+msgstr ""
+
+#. translators: %s: plugin name
+#: includes/review-notice.php:165
+msgid "Enjoying %s?"
+msgstr ""
+
+#: includes/review-notice.php:170
+msgid "A short review on WordPress.org helps other people find the plugin and tells us what to improve. It takes about a minute."
+msgstr ""
+
+#: includes/review-notice.php:173
+msgid "Leave a review"
+msgstr ""
+
+#: includes/review-notice.php:174
+msgid "Maybe later"
+msgstr ""
+
+#: includes/review-notice.php:175
+msgid "I already did / don't show again"
+msgstr ""
+
+#: includes/rootPlugin/inc/AdminMenu.php:36
 msgid "Help - bPlugins"
 msgstr ""
 
-#: includes/rootPlugin/inc/AdminMenu.php:16
+#: includes/rootPlugin/inc/AdminMenu.php:37
 msgid "Help & Demos"
 msgstr ""
 
-#: includes/rootPlugin/inc/CustomColumn.php:24
+#: includes/rootPlugin/inc/CustomColumn.php:26
 msgid "Shortcode"
 msgstr ""
 
-#: includes/rootPlugin/inc/CustomColumn.php:25
+#: includes/rootPlugin/inc/CustomColumn.php:28
 msgid "Date"
 msgstr ""
 
-#: includes/rootPlugin/inc/CustomColumn.php:40
-#: build/admin/post.js:73
-#: build/admin/post.js:45
+#: includes/rootPlugin/inc/CustomColumn.php:43
+#: build/admin/post.js build/blocks/index.js build/blocks/video-player-block/index.js
 msgid "Copy To Clipboard"
 msgstr ""
 
-#: includes/rootPlugin/inc/Init.php:27
-#: includes/rootPlugin/inc/Init.php:29
-#: includes/rootPlugin/inc/Init.php:30
+#: includes/rootPlugin/inc/Init.php:16
+#: includes/rootPlugin/inc/Init.php:18
+#: includes/rootPlugin/inc/Init.php:19
 msgid "Video Player"
 msgstr ""
 
-#: includes/rootPlugin/inc/Init.php:31
+#: includes/rootPlugin/inc/Init.php:20
 msgid "Add New"
 msgstr ""
 
-#: includes/rootPlugin/inc/Init.php:32
+#: includes/rootPlugin/inc/Init.php:21
 msgid "Add New Video Player"
 msgstr ""
 
-#: includes/rootPlugin/inc/Init.php:33
+#: includes/rootPlugin/inc/Init.php:22
 msgid "Edit Video Player"
 msgstr ""
 
-#: includes/rootPlugin/inc/Init.php:34
+#: includes/rootPlugin/inc/Init.php:23
 msgid "New Video Player"
 msgstr ""
 
-#: includes/rootPlugin/inc/Init.php:35
+#: includes/rootPlugin/inc/Init.php:24
 msgid "View Video Player"
 msgstr ""
 
-#: includes/rootPlugin/inc/Init.php:36
+#: includes/rootPlugin/inc/Init.php:25
 msgid "View Video Players"
 msgstr ""
 
-#: includes/rootPlugin/inc/Init.php:37
+#: includes/rootPlugin/inc/Init.php:26
 msgid "Search Video Players"
 msgstr ""
 
-#: includes/rootPlugin/inc/Init.php:38
+#: includes/rootPlugin/inc/Init.php:27
 msgid "No Video Player found."
 msgstr ""
 
-#: includes/rootPlugin/inc/Init.php:39
+#: includes/rootPlugin/inc/Init.php:28
 msgid "No Video Player found in Trash."
 msgstr ""
 
-#: includes/rootPlugin/inc/Init.php:40
+#: includes/rootPlugin/inc/Init.php:29
 msgid "All Video Players"
 msgstr ""
 
-#: includes/rootPlugin/inc/Init.php:41
+#: includes/rootPlugin/inc/Init.php:30
 msgid "Video Player Archives"
 msgstr ""
 
-#: includes/rootPlugin/inc/Init.php:47
+#: includes/rootPlugin/inc/Init.php:31
 msgid "Video Player Published"
 msgstr ""
 
-#: includes/rootPlugin/inc/Init.php:48
+#: includes/rootPlugin/inc/Init.php:32
 msgid "Video Player Updated"
 msgstr ""
 
-#: build/admin/dashboard.js:8416
-#: build/admin/dashboard.js:7246
+#: includes/rootPlugin/inc/Pricing.php:26
+#: includes/rootPlugin/inc/Pricing.php:27
+msgid "Upgrade"
+msgstr ""
+
 msgid "Are you sure? This will permanently delete all Video Player Block posts and settings when the plugin is uninstalled."
 msgstr ""
 
-#: build/admin/dashboard.js:8433
-#: build/admin/dashboard.js:7275
 msgid "Failed to save setting."
 msgstr ""
 
-#: build/admin/dashboard.js:8436
-#: build/admin/dashboard.js:7281
 msgid "Failed to save setting. Network error."
 msgstr ""
 
-#: build/admin/dashboard.js:8443
-#: build/admin/dashboard.js:7291
 msgid "Delete Data on Uninstall"
 msgstr ""
 
-#: build/admin/dashboard.js:8443
-#: build/admin/dashboard.js:7294
 msgid "When enabled, all plugin data will be permanently deleted when you uninstall (delete) the plugin. This includes:"
 msgstr ""
 
-#: build/admin/dashboard.js:8443
-#: build/admin/dashboard.js:7301
 msgid "All video player block posts"
 msgstr ""
 
-#: build/admin/dashboard.js:8443
-#: build/admin/dashboard.js:7303
 msgid "All plugin settings and configurations"
 msgstr ""
 
-#: build/admin/dashboard.js:8445
-#: build/admin/dashboard.js:7308
 msgid "⚠️ This action cannot be undone. Your data will be safe if you only deactivate the plugin."
 msgstr ""
 
-#: build/admin/dashboard.js:8458
-#: build/admin/dashboard.js:7328
 msgid "Data will be deleted on uninstall"
 msgstr ""
 
-#: build/admin/dashboard.js:8458
-#: build/admin/dashboard.js:7329
 msgid "Data will be preserved on uninstall"
 msgstr ""
 
-#: build/admin/dashboard.js:8501
-#: build/admin/dashboard.js:7361
-msgid "View More Changelogs"
+#: build/admin/onboarding.js
+msgid "Welcome to Video Player Block 🎬"
 msgstr ""
 
-#: build/admin/post.js:71
-#: build/admin/post.js:43
+#: build/admin/onboarding.js
+msgid "You now have 1 video player block. Take the 30-second tour to see where everything lives."
+msgstr ""
+
+#: build/admin/onboarding.js
+msgid "1. Insert a video block"
+msgstr ""
+
+#: build/admin/onboarding.js
+msgid "Click this + button and search for “video”, or browse the “Video Player Block” category. You can also type / in an empty paragraph."
+msgstr ""
+
+#: build/admin/onboarding.js
+msgid "2. Add your video"
+msgstr ""
+
+#: build/admin/onboarding.js
+msgid "The block lands here on the canvas. Paste a YouTube, Vimeo or direct video URL — or upload a file from your Media Library."
+msgstr ""
+
+#: build/admin/onboarding.js
+msgid "3. Customize it"
+msgstr ""
+
+#: build/admin/onboarding.js
+msgid "With the block selected, open Settings here. The General tab holds content and behavior; the Style tab holds colors, typography and effects."
+msgstr ""
+
+#: build/admin/onboarding.js
+msgid "4. Publish & see it live"
+msgstr ""
+
+#: build/admin/onboarding.js
+msgid "Preview first if you like, then Publish and click “View Page” — the player renders on your site's frontend with all your styling."
+msgstr ""
+
+#: build/admin/onboarding.js
+msgid "You're all set ✅"
+msgstr ""
+
+#: build/admin/onboarding.js
+msgid "That's the whole flow: insert, customize, publish."
+msgstr ""
+
+#: build/admin/onboarding.js
+msgid "Read the documentation"
+msgstr ""
+
+#: build/admin/onboarding.js
+msgid "Video Player Block is ready 🎬"
+msgstr ""
+
+#: build/admin/onboarding.js
+msgid "You've installed and activated the plugin. Here's where to go next — a quick look at your admin menu."
+msgstr ""
+
+#: build/admin/onboarding.js
+msgid "1. Add video to a post"
+msgstr ""
+
+#: build/admin/onboarding.js
+msgid "Open Posts to create or edit a blog post. Video Player blocks work in any post."
+msgstr ""
+
+#: build/admin/onboarding.js
+msgid "2. …or a page"
+msgstr ""
+
+#: build/admin/onboarding.js
+msgid "Pages work exactly the same way — both use the block editor where the video blocks live."
+msgstr ""
+
+#: build/admin/onboarding.js
+msgid "3. The Video Player menu"
+msgstr ""
+
+#: build/admin/onboarding.js
+msgid "The plugin lives here. Hover it to reach “Help & Demos” — manage which blocks are enabled, browse demos, and open plugin settings."
+msgstr ""
+
+#: build/admin/onboarding.js
+msgid "That's the map ✅"
+msgstr ""
+
+#: build/admin/onboarding.js
+msgid "Open a post or page and insert your first video block — the editor has its own quick tour waiting."
+msgstr ""
+
+#: build/admin/onboarding.js
+msgid "A reusable video player 🎬"
+msgstr ""
+
+#: build/admin/onboarding.js
+msgid "This screen builds one saved player you can drop into any post or page with a shortcode. Here's how."
+msgstr ""
+
+#: build/admin/onboarding.js
+msgid "1. Fill in the video"
+msgstr ""
+
+#: build/admin/onboarding.js
+msgid "The video block is already here — you don't insert anything. Click it and add your video URL (YouTube, Vimeo or a direct file)."
+msgstr ""
+
+#: build/admin/onboarding.js
+msgid "2. Customize it"
+msgstr ""
+
+#: build/admin/onboarding.js
+msgid "Open Settings to style the player — controls, colors, aspect ratio and more."
+msgstr ""
+
+#: build/admin/onboarding.js
+msgid "3. Publish it"
+msgstr ""
+
+#: build/admin/onboarding.js
+msgid "Give it a title and Publish. Then go to “All Video Players” — each published player has a shortcode you can copy."
+msgstr ""
+
+#: build/admin/onboarding.js
+msgid "Next: grab the shortcode ✅"
+msgstr ""
+
+#: build/admin/onboarding.js
+msgid "In All Video Players, copy this player's [video_player id=…] shortcode and paste it into any post or page."
+msgstr ""
+
+#: build/admin/onboarding.js
+msgid "Your Video Players library 🎬"
+msgstr ""
+
+#: build/admin/onboarding.js
+msgid "Every reusable player you save lives here — each one gets a shortcode you can reuse across your site."
+msgstr ""
+
+#: build/admin/onboarding.js
+msgid "1. Add a new player"
+msgstr ""
+
+#: build/admin/onboarding.js
+msgid "Click Add New to build a player: fill in the video block, style it, and publish."
+msgstr ""
+
+#: build/admin/onboarding.js
+msgid "2. Copy the shortcode"
+msgstr ""
+
+#: build/admin/onboarding.js
+msgid "Each player shows a shortcode in this column — click it to copy [video_player id=…] to your clipboard."
+msgstr ""
+
+#: build/admin/onboarding.js
+msgid "3. Paste it anywhere ✅"
+msgstr ""
+
+#: build/admin/onboarding.js
+msgid "Edit any post or page, add a Shortcode block (or paste into a paragraph), and drop the shortcode in. The player renders on the frontend — reuse the same one in as many places as you like."
+msgstr ""
+
+#: build/admin/onboarding.js
+msgid "Your Video Player Block dashboard 🎬"
+msgstr ""
+
+#: build/admin/onboarding.js
+msgid "Everything about the plugin lives on this page — a quick tour of the sections."
+msgstr ""
+
+#: build/admin/onboarding.js
+msgid "1. Navigate the dashboard"
+msgstr ""
+
+#: build/admin/onboarding.js
+msgid "Switch between sections here — each opens below without leaving the page."
+msgstr ""
+
+#: build/admin/onboarding.js
+msgid "2. Manage your blocks"
+msgstr ""
+
+#: build/admin/onboarding.js
+msgid "Turn individual blocks on or off. Disabled blocks disappear from the editor's inserter, keeping it tidy if you only use a few."
+msgstr ""
+
+#: build/admin/onboarding.js
+msgid "3. Explore the demos"
+msgstr ""
+
+#: build/admin/onboarding.js
+msgid "See every block in action before you use it — galleries, playlists, reels and more."
+msgstr ""
+
+#: build/admin/onboarding.js
+msgid "4. Plugin settings"
+msgstr ""
+
+#: build/admin/onboarding.js
+msgid "Site-wide plugin options live here, like whether to remove all plugin data when uninstalling."
+msgstr ""
+
+#: build/admin/onboarding.js
+msgid "Ready to build ✅"
+msgstr ""
+
+#: build/admin/onboarding.js
+msgid "Now open any page or post and insert your first video block — the editor has its own quick tour waiting."
+msgstr ""
+
+#: build/admin/onboarding.js
+msgid "Next"
+msgstr ""
+
+#: build/admin/onboarding.js
+msgid "Back"
+msgstr ""
+
+#: build/admin/onboarding.js
+msgid "Get started"
+msgstr ""
+
+#: build/admin/post.js build/blocks/index.js build/blocks/video-player-block/index.js
 msgid "Copied Successfully!"
 msgstr ""
 
-#: build/blocks/video-player-block/block.json
+#: build/admin/dashboard.js
+msgid "Black Friday · Cyber Monday"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "You are on the free version. Upgrade at our lowest price of the year and unlock three player engines, HLS streaming, cloud storage videos, subtitles and more."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Three Premium Player Engines"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Pick the player engine that fits your site"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Professional HLS Streaming"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Play .m3u8 streams, live or on demand"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Amazon S3, BunnyCDN & Spaces"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Play videos straight from your own cloud storage"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Player Colors, Borders & Styling"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Make the player match your brand"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Multiple VTT Subtitle Tracks"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Offer subtitles in more than one language"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Playback Speed from 0.5x to 2.0x"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Let viewers watch at their own pace"
+msgstr ""
+
+#. translators: %s: Last day of the sale.
+#: build/admin/dashboard.js
+msgid "Sale ends %s. Prices are in USD."
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Upload or paste a video URL to get started"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Caption File (.vtt or .srt)"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "https://…/captions.vtt"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Label"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "English"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Language"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "en"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Default Track"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Track %d"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "No caption tracks yet. Add a .vtt or .srt file."
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Track"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Minimal"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Standard"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Full"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Playback"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Play Large"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Play"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Restart"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Rewind"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Fast Forward"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Timeline"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Progress Bar"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Current Time"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Duration"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Audio & Screen"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Volume"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Mute"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Fullscreen"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "PiP"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "AirPlay"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "AirPlay shows in Safari on Apple devices only."
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Menus & Extras"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "CC Button"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Settings"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Download"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Controls"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Style"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Video"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Video url (YouTube, Vimeo or file)"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Poster image url (optional)"
+msgstr ""
+
+#. translators: %s: YouTube or Vimeo
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Use %s's own player"
+msgstr ""
+
+#. translators: %s: YouTube or Vimeo
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "%s's controls, quality and captions menus."
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Autoplay"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Browsers block autoplay unless Start Muted is on."
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Start Muted"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Loop / Repeat"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Reset On End"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Back to the start and the poster when the video ends."
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Display & Loading"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Auto-Hide Controls"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Lazy Load Player"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Loads the player when it scrolls into view."
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Captions / Subtitles"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Show YouTube Captions"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Visitors can switch them off in the player."
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Off: YouTube's captions are kept off."
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Show Vimeo Captions"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "In the visitor's language when the video has it."
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Off: Vimeo's captions are kept off."
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Control Presets"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Pick a set, or switch single buttons below."
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Custom set. Pick one above to start over."
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Size"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Width"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Aspect Ratio"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Auto"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Video Fit"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Fit shows the whole video; Fill covers the player and crops the edges."
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Poster Fit"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Cover fills the player; Contain shows the whole image."
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "The poster is the same shape as the player, so there is nothing to move. Poster Position shows for a poster of another shape."
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Poster Position"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Look"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Round Corner"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Accent Color"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Unit"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js build/blocks/video-player-block/view.js
+msgid "Cover"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js build/blocks/video-player-block/view.js
+msgid "Contain"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js build/blocks/video-player-block/view.js
+msgid "Top"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js build/blocks/video-player-block/view.js
+msgid "Center"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js build/blocks/video-player-block/view.js
+msgid "Bottom"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js build/blocks/video-player-block/view.js
+msgid "Fit"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js build/blocks/video-player-block/view.js
+msgid "Fill"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/video-player-block/index.js
+msgid "Copy the shortcode and use it anywhere."
+msgstr ""
+
+msgid "General"
+msgstr ""
+
+#: src/blocks/video-player-block/block.json
 msgctxt "block title"
 msgid "Video Player"
 msgstr ""
 
-#: build/blocks/video-player-block/block.json
+#: src/blocks/video-player-block/block.json
 msgctxt "block description"
 msgid "A Simple, accessible, Easy to Use & fully Customizable video player."
 msgstr ""
 
-#: build/blocks/video-player-block/block.json
+#: src/blocks/video-player-block/block.json
 msgctxt "block keyword"
 msgid "video embed"
 msgstr ""
 
-#: build/blocks/video-player-block/block.json
+#: src/blocks/video-player-block/block.json
 msgctxt "block keyword"
 msgid "mp4 ogg player"
 msgstr ""
 
-#: build/blocks/video-player-block/block.json
+#: src/blocks/video-player-block/block.json
 msgctxt "block keyword"
 msgid "any video play"
 msgstr ""

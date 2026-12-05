@@ -1,4 +1,5 @@
 import { controlsHandler, isYoutube, isVimeo } from "./functions";
+import { blankVideo } from "./blankVideo";
 
 /**
  * Self-hosted video with a caption track marked "Set as Default": captions start
@@ -151,6 +152,7 @@ export const plyrConfig = (attributes) => {
   }
 
   return {
+    blankVideo,
     controls: controlsHandler(activeControls),
     clickToPlay: true,
     loop: { active: repeat },

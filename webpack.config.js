@@ -12,8 +12,42 @@ const plugins = defaultConfig.plugins.filter((p) => {
   return true;
 });
 
+// bpl-tools' admin stylesheet @imports Roboto and Lato from Google Fonts. The
+// plugin ships both fonts (public/admin-fonts.css), so the import is dropped.
+const dropGoogleFontImports = {
+  postcssPlugin: "drop-google-font-imports",
+  AtRule: {
+    import: (atRule) => {
+      if (atRule.params.includes("fonts.googleapis.com")) {
+        atRule.remove();
+      }
+    },
+  },
+};
+
+const withFontImportsDropped = (loader) => {
+  if (typeof loader !== "object" || !loader.loader?.includes("postcss-loader")) {
+    return loader;
+  }
+  const postcssOptions = loader.options?.postcssOptions || {};
+  return {
+    ...loader,
+    options: {
+      ...loader.options,
+      postcssOptions: {
+        ...postcssOptions,
+        plugins: [...(postcssOptions.plugins || []), dropGoogleFontImports],
+      },
+    },
+  };
+};
+
+const rules = defaultConfig.module.rules.map((rule) =>
+  Array.isArray(rule.use) ? { ...rule, use: rule.use.map(withFontImportsDropped) } : rule,
+);
 module.exports = {
   ...defaultConfig,
+  module: { ...defaultConfig.module, rules },
   entry: {
     ...defaultConfig.entry(),
     "admin/dashboard": "./src/admin/dashboard.js",

@@ -1,7 +1,7 @@
 /**
  * Embedded Plyr SVG icon sprite.
  *
- * Plyr normally tries to fetch `plyr.svg` from cdn.plyr.io via an async
+ * Plyr normally tries to fetch `plyr.svg` from a CDN via an async
  * XMLHttpRequest. If that request fails, is blocked by CORS/adblocker, or takes
  * time to respond, SVG `<use xlink:href="#plyr-xxx">` elements mount while the
  * target symbol does not exist in the DOM. In Blink/WebKit browsers, `<use>`

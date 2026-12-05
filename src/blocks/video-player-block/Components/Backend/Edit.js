@@ -17,6 +17,7 @@ import {
   hideNativeVimeoCaptions,
 } from "../../utils/functions";
 import { plyrConfig, applyLivePlayback } from "../../utils/config";
+import { ensurePlyrSprite } from "../../utils/sprite";
 import {
   usesProviderPlayer,
   getProviderEmbedUrl,
@@ -163,8 +164,8 @@ ${videoFitCss("", attributes.videoFit)}`;
    * the iframe canvas so the editor shows the real, styled Plyr control bar
    * that reflects the per-control toggles. Unlike YouTube/Vimeo (third-party
    * iframes blocked by the Studio sandbox), a native <video> is same-origin, so
-   * Plyr initialises fine here — provided its SVG icon sprite is loaded, which
-   * we let Plyr fetch from its CDN (loadSprite default) so the icons render.
+   * Plyr initialises fine here, provided its SVG icon sprite is in the canvas
+   * document (the bundled one, see ensurePlyrSprite below).
    *
    * `playerKey` is used both as the React key on .videoWrapper and in the
    * effect deps, so any settings change tears the wrapper down to a brand-new,
@@ -244,8 +245,10 @@ ${videoFitCss("", attributes.videoFit)}`;
         return;
       }
 
-      // Let Plyr load its own icon sprite from the CDN into the iframe document
-      // (the previous iconUrl:"" left every control icon invisible).
+      // Put the bundled icon sprite into the canvas document first. Plyr skips
+      // its own sprite fetch when #sprite-plyr already exists, so nothing is
+      // loaded from a CDN.
+      ensurePlyrSprite(element.ownerDocument);
       const rawConfig = {
         ...plyrConfig(attributes),
         hideControls: autoHideControl,

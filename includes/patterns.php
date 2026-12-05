@@ -7,10 +7,9 @@
  * a video player: a hero, a demo beside its copy, a lesson, a customer story,
  * a podcast episode. Insert one, swap the video, done.
  *
- * On the source: every pattern points at the same public sample clip the
- * sibling Video Gallery Block already ships as its own default. Bundling
- * arbitrary third-party videos would be worse — they rot, and they are not
- * ours to feature. The posters, which are what a paused player shows, are
+ * On the source: every pattern points at the one sample clip shipped in
+ * public/sample (Sprite Fight, Blender Studio, CC BY 4.0), so nothing is
+ * loaded from another site. The posters, which are what a paused player shows, are
  * drawn inline so a pattern renders instantly and cannot 404.
  *
  * @package video-player-block
@@ -21,9 +20,25 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * The public sample clip used by every bundled pattern.
+ * The sample clip shipped with the plugin, used by every bundled pattern and
+ * by the inserter preview.
+ *
+ * @return string
  */
-const VPBP_PATTERN_VIDEO = 'https://files.vidstack.io/sprite-fight/720p.mp4';
+function vpbp_sample_video() {
+	return VPBP_PUBLIC_DIR . 'sample/sprite-fight.mp4';
+}
+
+// block.json cannot know the plugin's URL, so the preview video gets it here.
+add_filter(
+	'block_type_metadata',
+	function ( $metadata ) {
+		if ( 'vpb/video' === ( $metadata['name'] ?? '' ) && isset( $metadata['example']['attributes'] ) ) {
+			$metadata['example']['attributes']['source'] = vpbp_sample_video();
+		}
+		return $metadata;
+	}
+);
 
 /**
  * An inline poster: a two-tone diagonal composition, 1280x720.
@@ -62,7 +77,7 @@ function vpbp_pattern_poster( $back, $front ) {
  */
 function vpbp_pattern_block( $attrs ) {
 	$attrs = array_merge(
-		array( 'source' => VPBP_PATTERN_VIDEO ),
+		array( 'source' => vpbp_sample_video() ),
 		$attrs
 	);
 

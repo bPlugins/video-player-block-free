@@ -193,6 +193,23 @@ Replace `123` with the ID of the Video Player post you have created via the **Vi
 11. Video Testimonial Card
 12. Video Transcript
 
+== External Services ==
+
+Nothing is sent anywhere when you install or activate the plugin. The admin fonts, icons, player files and sample video ship with the plugin. The services below are contacted only to play the videos you add, or when you open a dashboard page that needs one.
+
+= YouTube (Google) =
+* **Player and thumbnail** (`https://www.youtube.com`, `https://www.youtube-nocookie.com`, `https://i.ytimg.com`): only for YouTube videos you add. When a visitor plays one, the player loads from YouTube with the video ID, and YouTube receives the visitor's IP address and browser details. In the editor, the video's thumbnail is loaded from YouTube by its video ID.
+* Terms: [YouTube Terms of Service](https://www.youtube.com/t/terms). Privacy: [Google Privacy Policy](https://policies.google.com/privacy).
+
+= Vimeo =
+* **Player** (`https://player.vimeo.com`): only for Vimeo videos you add. When a visitor plays one, the player loads from Vimeo with the video ID, and Vimeo receives the visitor's IP address and browser details.
+* Terms: [Vimeo Terms of Service](https://vimeo.com/terms). Privacy: [Vimeo Privacy Policy](https://vimeo.com/privacy).
+
+= Plugin dashboard (Help & Demos) =
+These are contacted by your browser, only while you have that dashboard page open. No data about your site is sent. The bPlugins, WordPress.org and Freemius APIs the dashboard uses are listed under Third-Party Libraries below.
+* **Live demos** (`https://bblockswp.com`): only on the **Demos** tab, after you click a demo. The demo page loads in a frame from bPlugins' demo site. [Privacy Policy](https://bplugins.com/privacy-policy/).
+* **Freemius checkout** (`https://checkout.freemius.com`): only when you click a Buy button on the **Pricing** tab. The checkout opens from Freemius, and what you enter there goes to Freemius. [Terms](https://freemius.com/terms/), [Privacy Policy](https://freemius.com/privacy/).
+
 == Source Code ==
 
 The non-minified source code for this plugin is available on our public repository:
@@ -217,6 +234,10 @@ This plugin uses the following third-party libraries:
 * Source / GitHub: https://github.com/sampotts/plyr
 * License: MIT – https://github.com/sampotts/plyr/blob/master/LICENSE.md
 * Purpose: Media player control wrapper for YouTube, Vimeo, and self-hosted HTML5 video files.
+
+= Fonts and sample video =
+* [Roboto](https://github.com/googlefonts/roboto-3-classic) and [Lato](https://www.latofonts.com/) fonts - SIL Open Font License 1.1 (bundled in `public/fonts` for the plugin's admin screens).
+* Sample video at `public/sample/` (used by the patterns and the inserter preview): a short clip from [Sprite Fight](https://studio.blender.org/films/sprite-fight/) by Blender Studio, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
 
 
 = bpl-tools =

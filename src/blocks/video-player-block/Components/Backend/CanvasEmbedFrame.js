@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { PLYR_SPRITE } from "../../utils/sprite";
+import { PLYR_SPRITE, ensurePlyrSprite } from "../../utils/sprite";
 import { applyLivePlayback, setupEmbedResetOnEnd } from "../../utils/config";
 import useSelectBlockOnClick from "../../utils/useSelectBlockOnClick";
 import { applyEmbedCaptions, embedCaptionParams } from "../../utils/embedCaptions";
@@ -47,8 +47,6 @@ const FRAME_SANDBOX =
 const EMBED_ALLOW =
   "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
 
-const PLYR_VERSION_FALLBACK = "https://cdn.plyr.io/3.7.8";
-
 /**
  * Escapes a value for use inside a double-quoted HTML attribute in the raw
  * markup strings this component writes via frameDoc.write()/innerHTML below.
@@ -70,8 +68,8 @@ const escapeHtmlAttr = (value) =>
 
 /**
  * URL of the plyr.js/plyr.css already enqueued on this page, so the written
- * document loads the same build the rest of the plugin uses. Falls back to the
- * CDN when the tag can't be found.
+ * document loads the same build the rest of the plugin uses. Empty when the
+ * tag can't be found; nothing is loaded from a CDN.
  */
 const findAssetUrl = (selector, test, fallback) => {
   if (typeof document === "undefined") return fallback;
@@ -108,21 +106,14 @@ const findAssetUrl = (selector, test, fallback) => {
 const PLYR_SCRIPT_TOKEN = Date.now();
 
 const getPlyrScriptUrl = () => {
-  const url = findAssetUrl(
-    "script[src]",
-    (u) => /\/plyr(\.min)?\.js/.test(u),
-    `${PLYR_VERSION_FALLBACK}/plyr.js`,
-  );
+  const url = findAssetUrl("script[src]", (u) => /\/plyr(\.min)?\.js/.test(u), "");
+  if (!url) return "";
   const sep = url.includes("?") ? "&" : "?";
   return `${url}${sep}t=${PLYR_SCRIPT_TOKEN}`;
 };
 
 const getPlyrCssUrl = () =>
-  findAssetUrl(
-    'link[rel="stylesheet"]',
-    (url) => url.includes("plyr"),
-    `${PLYR_VERSION_FALLBACK}/plyr.css`,
-  );
+  findAssetUrl('link[rel="stylesheet"]', (url) => url.includes("plyr"), "");
 
 const getViewCssUrl = () =>
   findAssetUrl(
@@ -132,31 +123,12 @@ const getViewCssUrl = () =>
   );
 
 /**
- * Plyr's `<use href="#plyr-play">` icons only resolve against symbols in its
- * OWN document, and its built-in sprite fetch runs in that document's realm
- * (where a CDN request may be blocked). So fetch the sprite out here, where the
- * origin is real, and inject it into the frame's document.
+ * Plyr's `<use href="#plyr-play">` icons only resolve against symbols in the
+ * frame's own document, so the bundled sprite is put there. No request is made.
  */
 const injectSprite = (frameDoc) => {
-  if (!frameDoc || frameDoc.getElementById("sprite-plyr")) {
-    return Promise.resolve();
-  }
-  const spriteUrl = `${PLYR_VERSION_FALLBACK}/plyr.svg`;
-  return fetch(spriteUrl)
-    .then((r) => r.text())
-    .then((svg) => {
-      if (frameDoc.getElementById("sprite-plyr")) return; // race guard
-      const container = frameDoc.createElement("div");
-      container.setAttribute("hidden", "");
-      container.setAttribute("id", "sprite-plyr");
-      // Drop the XML prolog/doctype — an HTML parser has no use for them.
-      const start = svg.indexOf("<svg");
-      container.innerHTML = start > -1 ? svg.slice(start) : svg;
-      frameDoc.body.insertAdjacentElement("afterbegin", container);
-    })
-    .catch(() => {
-      /* no sprite: Plyr still works, the icons just fall back */
-    });
+  ensurePlyrSprite(frameDoc);
+  return Promise.resolve();
 };
 
 /**
@@ -355,10 +327,12 @@ const CanvasEmbedFrame = ({
 
     if (!isDocReady) {
       const viewCssUrl = getViewCssUrl();
+      const plyrCssUrl = getPlyrCssUrl();
+      const plyrScriptUrl = getPlyrScriptUrl();
       frameDoc.open();
       frameDoc.write(
         "<!DOCTYPE html><html><head><meta charset='utf-8'>" +
-          `<link rel="stylesheet" href="${getPlyrCssUrl()}">` +
+          (plyrCssUrl ? `<link rel="stylesheet" href="${plyrCssUrl}">` : "") +
           (viewCssUrl ? `<link rel="stylesheet" href="${viewCssUrl}">` : "") +
           `<style>${css}</style></head><body>` +
           `<div id="sprite-plyr" hidden style="display:none">${PLYR_SPRITE}</div>` +
@@ -369,7 +343,7 @@ const CanvasEmbedFrame = ({
           )}" data-plyr-embed-id="${escapeHtmlAttr(
             embedId,
           )}"></div></div></div></div></div>` +
-          `<script src="${getPlyrScriptUrl()}"></script>` +
+          (plyrScriptUrl ? `<script src="${plyrScriptUrl}"></script>` : "") +
           "</body></html>",
       );
       frameDoc.close();

@@ -1,6 +1,27 @@
 <?php
 if ( !defined( 'ABSPATH' ) ) { exit; }
 
+/**
+ * Older versions kept the full Freemius SDK in vendor/freemius-lite, and it listed itself
+ * in the fs_active_plugins option. The lite SDK in its place has no fs_dynamic_init(),
+ * so another Freemius plugin that still picks this path as the newest SDK stops with
+ * a fatal error. Remove that old entry so it loads its own SDK again.
+ */
+function vpbp_forget_old_freemius_sdk() {
+	global $fs_active_plugins;
+	$path = plugin_basename( VPBP_DIR_PATH . 'vendor/freemius-lite' );
+	$fs   = is_object( $fs_active_plugins ) ? $fs_active_plugins : get_option( 'fs_active_plugins' );
+	if ( ! is_object( $fs ) || ! isset( $fs->plugins[ $path ] ) ) {
+		return;
+	}
+	unset( $fs->plugins[ $path ] );
+	if ( isset( $fs->newest->sdk_path ) && $path === $fs->newest->sdk_path ) {
+		unset( $fs->newest );
+	}
+	update_option( 'fs_active_plugins', $fs );
+}
+vpbp_forget_old_freemius_sdk();
+
  if (!function_exists('vpb_fs')) {
         function vpb_fs() {
             global $vpb_fs;

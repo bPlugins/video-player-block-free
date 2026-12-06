@@ -367,9 +367,9 @@ const CanvasEmbedFrame = ({
       }
 
       // Custom poster (Settings > Poster / Thumbnail url), same as the front end.
-      const posterAttr = poster
-        ? ` data-poster="${escapeHtmlAttr(poster)}"`
-        : "";
+      // Always written, empty when unset: with vimeo.premium Plyr copies it as
+      // is, and a missing one becomes "null", which it then loads as an image.
+      const posterAttr = ` data-poster="${escapeHtmlAttr(poster || "")}"`;
       stage.innerHTML = `<div id="vpb-target" data-plyr-provider="${escapeHtmlAttr(
         provider,
       )}" data-plyr-embed-id="${escapeHtmlAttr(embedId)}"${posterAttr}></div>`;

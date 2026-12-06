@@ -8,21 +8,28 @@
  * Requires PHP: 7.4
  * Author: bPlugins
  * Author URI: https://bplugins.com/
- * License: GPLv3
+ * License: GPLv3 or later
  * License URI: https://www.gnu.org/licenses/gpl-3.0.txt
  * Text Domain: video-player-block
  *
  * @fs_premium_only vendor/freemius, /includes/fs.php, /build/blocks/index.js, /build/blocks/index.css, /build/blocks/index.asset.php, /build/blocks/index.js.LICENSE.txt, /build/blocks/video-player-block, /build/blocks/videojs-player, /build/blocks/react-video-player, /build/blocks/vidstack-video-player, /includes/LicenseActivation.php
- * @fs_free_only /vendor/freemius-lite, /includes/fs-lite.php
+ * @fs_free_only /includes/legacy-sdk-cleanup.php
  */
 
 if (!defined('ABSPATH')) {
     exit;
 }
 
-if (function_exists('vpb_fs')) {
-    // false = this is the free edition (Freemius then deactivates Pro when Free is activated).
-    vpb_fs()->set_basename(false, __FILE__);
+// When the Pro plugin is active, this free plugin does nothing and switches itself off.
+$vpb_pro_file   = 'video-player-block-pro/plugin.php';
+$vpb_pro_active = in_array($vpb_pro_file, (array) get_option('active_plugins', []), true)
+    || (is_multisite() && isset(get_site_option('active_sitewide_plugins', [])[$vpb_pro_file]));
+
+if ($vpb_pro_active) {
+    add_action('admin_init', function () {
+        unset($_GET['activate']);
+        deactivate_plugins(plugin_basename(__FILE__), true);
+    });
 } else {
 
 // Constants
@@ -31,7 +38,8 @@ define('VPBP_DIR_URL', plugin_dir_url(__FILE__));
 define('VPBP_PUBLIC_DIR', VPBP_DIR_URL . 'public/');
 define('VPBP_DIR_PATH', plugin_dir_path(__FILE__));
 
-require_once VPBP_DIR_PATH . '/includes/fs-lite.php';
+// Drops this plugin's old entry from the Freemius SDK list (admin only, once).
+require_once VPBP_DIR_PATH . '/includes/legacy-sdk-cleanup.php';
 require_once VPBP_DIR_PATH . '/includes/rootPlugin/plugin.php';
 require_once VPBP_DIR_PATH . '/includes/Onboarding.php';
 
@@ -87,12 +95,6 @@ if (!class_exists('VPBPPlugin')) {
                 return;
             }
 
-            // The Freemius opt-in screen hides this plugin's menu until it is answered, so the page below
-            // would say "not allowed". Let Freemius show its opt-in first; it opens the first page after.
-            if ( function_exists( 'vpb_fs' ) && ( method_exists( vpb_fs(), 'is_activation_mode' ) ? vpb_fs()->is_activation_mode() : ( ! get_option( 'video-player-block-redirect', false ) || ( isset( $_GET['page'] ) && 'video-player-block-opt-in' === sanitize_text_field( wp_unslash( $_GET['page'] ) ) ) ) ) ) {
-                return;
-            }
-
             wp_safe_redirect( admin_url( 'edit.php?post_type=video-player-block&page=vpbp-help-demo' ) );
             exit;
         }
@@ -101,8 +103,8 @@ if (!class_exists('VPBPPlugin')) {
         // On the front end Plyr loads only with a player: the block lists it
         // in its block.json style and viewScript.
         public function registerAssets() {
-            wp_register_script('plyr', VPBP_PUBLIC_DIR . 'js/plyr.js', [], '3.8.4', true);
-            wp_register_style('plyr', VPBP_PUBLIC_DIR . 'css/plyr.css', [], '3.8.4');
+            wp_register_script('plyr', VPBP_PUBLIC_DIR . 'js/plyr.js', [], '3.7.2', true);
+            wp_register_style('plyr', VPBP_PUBLIC_DIR . 'css/plyr.css', [], '3.7.2');
         }
 
         // Editor: enqueue_block_assets so Plyr reaches the iframed canvas.

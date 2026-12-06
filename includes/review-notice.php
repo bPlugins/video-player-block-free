@@ -2,8 +2,8 @@
 /**
  * A polite, one-time review request.
  *
- * - Shown only to administrators, only on the Dashboard, the Plugins page and
- *   this plugin's list screen, and only after a week of use.
+ * - Shown only to administrators, only on the Plugins page and this
+ *   plugin's list screen, and only after a week of use.
  * - Three buttons: leave a review, "maybe later" (30 days), "already did / don't
  *   show again". After three "maybe later" answers it stops by itself.
  * - Shared across bPlugins plugins: only one request is shown at a time, and
@@ -35,7 +35,7 @@ if ( ! function_exists( 'vpbp_review_config' ) ) {
 			'domain'  => 'video-player-block',
 			'option'  => 'vpbp_review_state',
 			'param'   => 'vpbp_review',
-						'screens' => array( 'dashboard', 'plugins', 'edit-video-player-block' ),
+						'screens' => array( 'plugins', 'edit-video-player-block' ),
 			'delay'   => 7 * DAY_IN_SECONDS,
 			'snooze'  => 30 * DAY_IN_SECONDS,
 			'max_later' => 3,

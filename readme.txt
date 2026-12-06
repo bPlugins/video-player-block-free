@@ -203,12 +203,18 @@ Nothing is sent anywhere when you install or activate the plugin. The admin font
 
 = Vimeo =
 * **Player** (`https://player.vimeo.com`): only for Vimeo videos you add. When a visitor plays one, the player loads from Vimeo with the video ID, and Vimeo receives the visitor's IP address and browser details.
+* **Player script and poster lookup** (`https://player.vimeo.com/api/player.js`, `https://vimeo.com/api/oembed.json`): the Vimeo player script is loaded for Vimeo videos, and the player can ask Vimeo's oEmbed endpoint for the video thumbnail by video URL.
 * Terms: [Vimeo Terms of Service](https://vimeo.com/terms). Privacy: [Vimeo Privacy Policy](https://vimeo.com/privacy).
 
+= noembed.com (YouTube video title) =
+* **Title lookup** (`https://noembed.com/embed`): when a YouTube video is ready to play, the player asks noembed.com for the video title and size by YouTube video URL, so it can label the player. The visitor's IP address and browser details reach noembed.com. Nothing is sent for Vimeo or self-hosted videos.
+* Terms and privacy: [noembed.com](https://noembed.com).
+
 = Plugin dashboard (Help & Demos) =
-These are contacted by your browser, only while you have that dashboard page open. No data about your site is sent. The bPlugins, WordPress.org and Freemius APIs the dashboard uses are listed under Third-Party Libraries below.
-* **Live demos** (`https://bblockswp.com`): only on the **Demos** tab, after you click a demo. The demo page loads in a frame from bPlugins' demo site. [Privacy Policy](https://bplugins.com/privacy-policy/).
-* **Freemius checkout** (`https://checkout.freemius.com`): only when you click a Buy button on the **Pricing** tab. The checkout opens from Freemius, and what you enter there goes to Freemius. [Terms](https://freemius.com/terms/), [Privacy Policy](https://freemius.com/privacy/).
+These are contacted by your browser, only while you have that dashboard page open. No data about your site is sent. The bPlugins and WordPress.org APIs the dashboard uses are listed under Third-Party Libraries below.
+* **Live demos** (`https://bblockswp.com`): only on the **Demos** tab, after you click a demo. The demo page opens in a new browser tab on bPlugins' demo site. [Privacy Policy](https://bplugins.com/privacy-policy/).
+* **Plugin logos** (`https://ps.w.org`): the Pricing tab loads the plugin icon from the WordPress.org asset server. Your browser requests the image, so WordPress.org sees the visitor IP address. [Privacy Policy](https://wordpress.org/about/privacy/).
+* **Freemius checkout** (`https://checkout.freemius.com`): only when you click a Buy button on the **Pricing** tab. The checkout opens from Freemius, and what you enter there goes to Freemius. That page loads Freemius scripts and may use Google Analytics, set by Freemius. [Terms](https://freemius.com/terms/), [Privacy Policy](https://freemius.com/privacy/).
 
 == Source Code ==
 
@@ -230,21 +236,21 @@ Build Tools Used: Webpack, Babel, PostCSS.
 
 This plugin uses the following third-party libraries:
 
-= Plyr =
+= Plyr 3.7.2 =
 * Source / GitHub: https://github.com/sampotts/plyr
 * License: MIT – https://github.com/sampotts/plyr/blob/master/LICENSE.md
 * Purpose: Media player control wrapper for YouTube, Vimeo, and self-hosted HTML5 video files.
 
 = Fonts and sample video =
 * [Roboto](https://github.com/googlefonts/roboto-3-classic) and [Lato](https://www.latofonts.com/) fonts - SIL Open Font License 1.1 (bundled in `public/fonts` for the plugin's admin screens).
-* Sample video at `public/sample/` (used by the patterns and the inserter preview): a short clip from [Sprite Fight](https://studio.blender.org/films/sprite-fight/) by Blender Studio, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+* Sample video at `public/sample/` (used by the patterns and the inserter preview): a short clip from [Sprite Fright](https://studio.blender.org/projects/sprite-fright/) by Blender Studio, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
 
 
 = bpl-tools =
 * Source / GitHub: https://github.com/bPlugins/bpl-tools
 * License: GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
 * Purpose: Shared utility library providing admin dashboard components and common Gutenberg editor controls.
-* External Services: The library may connect to bPlugins, WordPress.org, and Freemius services for product data and checkout functionality. See full details: https://github.com/bPlugins/bpl-tools#external-requests--why-they-are-made
+* External Services: The library may connect to bPlugins and WordPress.org for product data, and to Freemius for the checkout. See full details: https://github.com/bPlugins/bpl-tools#external-requests--why-they-are-made
 
 As the external service functionality is handled by bpl-tools as a third-party library, the following services are utilized:
 
@@ -261,16 +267,9 @@ As the external service functionality is handled by bpl-tools as a third-party l
 * **Service URL:** [https://api.wordpress.org/plugins/info/1.2/](https://api.wordpress.org/plugins/info/1.2/)
 * **Purpose:** The admin dashboard queries the official WordPress.org Plugins API to retrieve and display a curated list of other plugins by the same author ("Our Plugins" section).
 * **Data Sent:** Plugin slugs and author name; no personal or site data is collected.
-* **Terms of Service:** [https://wordpress.org/about/tos/](https://wordpress.org/about/tos/)
 * **Privacy Policy:** [https://wordpress.org/about/privacy/](https://wordpress.org/about/privacy/)
 
 
-= Freemius Lite SDK =
-* **Source:** [https://bplugins.com/](https://bplugins.com/)
-* **GitHub:** [https://github.com/bPlugins/freemius-lite-sdk](https://github.com/bPlugins/freemius-lite-sdk)
-* **License:** GPL-2.0-or-later – [https://www.gnu.org/licenses/gpl-2.0.html](https://www.gnu.org/licenses/gpl-2.0.html)
-* **Purpose:** Provides an opt-in consent form for usage tracking and analytics to help improve the plugin. No data is sent before explicit user consent.
-* **External Services:** Communicates with `api.bplugins.com` (activation events) and `wp.freemius.com` (opt-in processing) only after user opt-in. See [bPlugins Privacy Policy](https://bplugins.com/privacy-policy/) and [Freemius Privacy Policy](https://freemius.com/privacy/).
 
 
 = Video Player Block by B Plugins =
@@ -285,6 +284,7 @@ As the external service functionality is handled by bpl-tools as a third-party l
 
 = 2.3.1 - 2 December 2026 =
 * Tweak: Added an offers page to the plugin menu.
+* Update: Removed the bundled Freemius SDK, so there is no opt-in screen.
 
 = 2.3.0 - 24 November 2026 =
 * New: Video Fit (Fit / Fill), Poster Fit (Cover / Contain) and Poster Position (Top / Center / Bottom) as picture buttons.

@@ -40,7 +40,6 @@ export const dashboardInfo = (info) => {
     displayOurPlugins: true,
     media: {
       logo: videoPlayerLogo,
-      banner: `https://ps.w.org/${slug}/assets/banner-772x250.png`,
       thumbnail: videoPlayerBanner,
       //   thumbnail: `https://bplugins.com/wp-content/themes/b-technologies/assets/images/products/${slug}.png`,
       // proThumbnail: `https://bplugins.com/wp-content/uploads/2026/01/3d-image-gallery.png`,
@@ -193,6 +192,7 @@ export const welcomeInfo = (adminUrl = "") => ({
       type: "update",
       list: [
         "<strong>Tweak:</strong> Added an offers page to the plugin menu.",
+        "<strong>Update:</strong> Removed the bundled Freemius SDK, so there is no opt-in screen.",
       ],
     },
     {
@@ -417,6 +417,7 @@ export const pricingInfo = {
 export const dealPageInfo = (info) => {
   const {
     version,
+    logo = "",
     endTime = 0,
     discount = 0,
     upTo = 0,
@@ -437,9 +438,9 @@ export const dealPageInfo = (info) => {
     name: "Video Player Block",
     version,
     // The sale page hands this logo to the checkout in its address. The dashboard logo
-    // is an inline SVG (about 8 KB), which made that address too long for the checkout
-    // server (414), so the sale page uses the plugin icon from wordpress.org instead.
-    media: { ...media, logo: `https://ps.w.org/${slug}/assets/icon.svg` },
+    // is an inline SVG (about 8 KB), too long for that address (414), so the sale page
+    // uses the plugin icon file by URL.
+    media: { ...media, logo },
     freemius,
     deal: {
       endTime,

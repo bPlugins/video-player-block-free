@@ -8,7 +8,7 @@
  * a podcast episode. Insert one, swap the video, done.
  *
  * On the source: every pattern points at the one sample clip shipped in
- * public/sample (Sprite Fight, Blender Studio, CC BY 4.0), so nothing is
+ * public/sample (Sprite Fright, Blender Studio, CC BY 4.0), so nothing is
  * loaded from another site. The posters, which are what a paused player shows, are
  * drawn inline so a pattern renders instantly and cannot 404.
  *

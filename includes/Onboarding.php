@@ -68,16 +68,16 @@ class VPBP_Onboarding {
 	}
 
 	/**
-	 * Block editor. The Video Player CPT opens the same editor but is locked to
-	 * a single video block, so it gets its own (cpt-editor) walkthrough; every
-	 * other post type gets the generic editor tour.
+	 * Block editor. Only the Video Player post type gets a tour (cpt-editor).
+	 * Other post types and the main Dashboard are left alone.
 	 */
 	public function enqueue_editor() {
 		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
 		// The post editor only: the Site Editor and widgets screen have no Publish
 		// button or post canvas, and showing the tour there would use it up.
 		if ( ! $screen || 'post' !== $screen->base ) return;
-		$context = self::CPT === $screen->post_type ? 'cpt-editor' : 'editor';
+		if ( self::CPT !== $screen->post_type ) return;
+		$context = 'cpt-editor';
 
 		if ( ! $this->should_show( $context ) ) return;
 		if ( ! $this->enqueue_assets() ) return;
@@ -85,16 +85,13 @@ class VPBP_Onboarding {
 	}
 
 	/**
-	 * Non-editor admin screens: the main Dashboard (menu orientation), the
-	 * All Video Players list (shortcode tour), and the plugin's Help & Demos
-	 * page (dashboard tour).
+	 * Non-editor admin screens: the All Video Players list (shortcode tour) and
+	 * the plugin's Help & Demos page (dashboard tour).
 	 */
 	public function enqueue_admin( $hook ) {
 		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
 
-		if ( 'index.php' === $hook ) {
-			$context = 'adminmenu';
-		} elseif ( 'video-player-block_page_vpbp-help-demo' === $hook ) {
+		if ( 'video-player-block_page_vpbp-help-demo' === $hook ) {
 			$context = 'dashboard';
 		} elseif ( 'edit.php' === $hook && $screen && 'edit' === $screen->base && self::CPT === $screen->post_type ) {
 			$context = 'cpt-list';

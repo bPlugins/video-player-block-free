@@ -62,7 +62,7 @@ class Deal {
 	}
 
 	/**
-	 * Whether the sale should be shown: it has not ended and the site is not on Pro.
+	 * Whether the sale should be shown: it has not ended. This free plugin does not load while Pro is active.
 	 *
 	 * @return bool
 	 */
@@ -71,7 +71,7 @@ class Deal {
 			return false;
 		}
 
-		return ! ( function_exists( 'vpb_fs' ) && vpb_fs()->can_use_premium_code() );
+		return true;
 	}
 
 	/**
@@ -142,6 +142,7 @@ class Deal {
 	public function renderPage() {
 		$info = [
 			'version'      => VPBP_PLUGIN_VERSION,
+			'logo'         => VPBP_DIR_URL . 'public/images/icon.svg',
 			'endTime'      => self::endTime() * 1000,
 			'discount'     => self::DISCOUNT,
 			'upTo'         => self::isUpTo() ? self::UP_TO : 0,

@@ -172,7 +172,7 @@ export const plyrConfig = (attributes) => {
     ...ratioProps,
     ...(providerCaptionsOff ? { settings: ["quality", "speed"] } : {}),
     youtube: {
-      noCookie: false,
+      noCookie: true,
       rel: 0,
       showinfo: 0,
       iv_load_policy: 3,

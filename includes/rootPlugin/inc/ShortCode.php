@@ -47,12 +47,12 @@ class ShortCode {
 	}
 
 	function displayContent( $post ) {
-		// Filter out freeform (null-blockName) entries produced by parse_blocks() on non-block content.
+		// Keep only this plugin's block; this also drops freeform entries from non-block content.
 		$blocks = array_values(
 			array_filter(
 				parse_blocks( $post->post_content ),
 				function( $block ) {
-					return ! empty( $block['blockName'] );
+					return isset( $block['blockName'] ) && 'vpb/video' === $block['blockName'];
 				}
 			)
 		);

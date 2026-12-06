@@ -63,14 +63,12 @@ if ( ! class_exists( 'VPB_BFCM_Notice' ) ) {
 				],
 				'action_link_color'   => '#d63638',
 				'show_row_notice'     => false,
-				'post_types'          => [ 'video-player-block', 'post', 'page' ],
+				'post_types'          => [ 'video-player-block' ],
 				'admin_screens'       => [
 					'edit-video-player-block',                    // All Video Players CPT list
 					'video-player-block',                         // Single CPT editor
 					'video-player-block_page_vpbp-help-demo',     // Help & Demos page
 					'video-player-block_page_',                   // Any sub-page under the plugin menu
-					'edit-post',                                  // Posts list
-					'edit-page',                                  // Pages list
 				],
 			];
 
@@ -293,7 +291,7 @@ if ( ! class_exists( 'VPB_BFCM_Notice' ) ) {
 			$matched = false;
 
 			// 1. Direct match by screen post_type (CPT or configured post types).
-			$post_types = (array) ( $this->config['post_types'] ?? [ 'video-player-block', 'post', 'page' ] );
+			$post_types = (array) ( $this->config['post_types'] ?? [ 'video-player-block' ] );
 			if ( ! empty( $screen->post_type ) && in_array( $screen->post_type, $post_types, true ) ) {
 				$matched = true;
 			}
@@ -324,21 +322,19 @@ if ( ! class_exists( 'VPB_BFCM_Notice' ) ) {
 		 * Render Dashboard Banner (Dual-tone asymmetric ribbon with feature badges).
 		 */
 		protected function render_dashboard_banner() {
-			$offer_url   = esc_url( $this->get_offer_url( 'dashboard' ) );
+			$offer_url   = $this->get_offer_url( 'dashboard' );
 			$nonce       = wp_create_nonce( 'bpl_bfcm_nonce_' . $this->config['campaign_id'] );
-			$fallback_url = esc_url(
-				wp_nonce_url(
-					add_query_arg(
-						[
-							'bpl_bfcm_dismiss' => 1,
-							'campaign'         => $this->config['campaign_id'],
-						],
-						function_exists( 'self_admin_url' ) ? self_admin_url() : ''
-					),
-					'bpl_bfcm_dismiss_' . $this->config['campaign_id']
-				)
+			$fallback_url = wp_nonce_url(
+				add_query_arg(
+					[
+						'bpl_bfcm_dismiss' => 1,
+						'campaign'         => $this->config['campaign_id'],
+					],
+					function_exists( 'self_admin_url' ) ? self_admin_url() : ''
+				),
+				'bpl_bfcm_dismiss_' . $this->config['campaign_id']
 			);
-			$ajax_action = esc_js( $this->get_ajax_action() );
+			$ajax_action = $this->get_ajax_action();
 			$notice_id   = 'bpl-bfcm-banner-' . esc_attr( $this->config['plugin_slug'] );
 			?>
 			<div id="<?php echo esc_attr( $notice_id ); ?>" class="bpl-bfcm-banner-wrap">
@@ -619,10 +615,10 @@ if ( ! class_exists( 'VPB_BFCM_Notice' ) ) {
 					</div>
 
 					<div class="bpl-actions">
-						<a href="<?php echo $offer_url; ?>" class="bpl-btn-cta">
+						<a href="<?php echo esc_url( $offer_url ); ?>" class="bpl-btn-cta">
 							<?php esc_html_e( 'Unlock PRO Features →', 'video-player-block' ); ?>
 						</a>
-						<a href="<?php echo $fallback_url; ?>" class="bpl-dismiss-btn" title="<?php esc_attr_e( 'Dismiss notice', 'video-player-block' ); ?>" aria-label="<?php esc_attr_e( 'Dismiss notice', 'video-player-block' ); ?>">
+						<a href="<?php echo esc_url( $fallback_url ); ?>" class="bpl-dismiss-btn" title="<?php esc_attr_e( 'Dismiss notice', 'video-player-block' ); ?>" aria-label="<?php esc_attr_e( 'Dismiss notice', 'video-player-block' ); ?>">
 							&times;
 						</a>
 					</div>
@@ -648,7 +644,7 @@ if ( ! class_exists( 'VPB_BFCM_Notice' ) ) {
 						}, 300);
 
 						var formData = new FormData();
-						formData.append('action', '<?php echo $ajax_action; ?>');
+						formData.append('action', '<?php echo esc_js( $ajax_action ); ?>');
 						formData.append('nonce', '<?php echo esc_js( $nonce ); ?>');
 
 						fetch(window.ajaxurl || '<?php echo esc_js( admin_url( 'admin-ajax.php' ) ); ?>', {
@@ -706,9 +702,9 @@ if ( ! class_exists( 'VPB_BFCM_Notice' ) ) {
 				return;
 			}
 
-			$offer_url   = esc_url( $this->get_offer_url( 'plugins' ) );
+			$offer_url   = $this->get_offer_url( 'plugins' );
 			$nonce       = wp_create_nonce( 'bpl_bfcm_nonce_' . $this->config['campaign_id'] );
-			$ajax_action = esc_js( $this->get_ajax_action() );
+			$ajax_action = $this->get_ajax_action();
 			$notice_id   = 'bpl-bfcm-row-' . esc_attr( $this->config['plugin_slug'] );
 
 			// Count columns to span the full width.
@@ -748,7 +744,7 @@ if ( ! class_exists( 'VPB_BFCM_Notice' ) ) {
 								);
 								?>
 							<?php endif; ?>
-							<a href="<?php echo $offer_url; ?>" style="margin-left: 8px; font-weight: 600; color: #d63638; text-decoration: underline;">
+							<a href="<?php echo esc_url( $offer_url ); ?>" style="margin-left: 8px; font-weight: 600; color: #d63638; text-decoration: underline;">
 								<?php esc_html_e( 'Claim Discount →', 'video-player-block' ); ?>
 							</a>
 						</div>
@@ -779,7 +775,7 @@ if ( ! class_exists( 'VPB_BFCM_Notice' ) ) {
 						setTimeout(function() { row.remove(); }, 200);
 
 						var formData = new FormData();
-						formData.append('action', '<?php echo $ajax_action; ?>');
+						formData.append('action', '<?php echo esc_js( $ajax_action ); ?>');
 						formData.append('nonce', '<?php echo esc_js( $nonce ); ?>');
 
 						fetch(window.ajaxurl || '<?php echo esc_js( admin_url( 'admin-ajax.php' ) ); ?>', {
@@ -822,16 +818,12 @@ function vpbp_init_bfcm_notice() {
 			],
 			'post_types'          => [
 				'video-player-block',
-				'post',
-				'page',
 			],
 			'admin_screens'       => [
 				'edit-video-player-block',                    // All Video Players CPT list
 				'video-player-block',                         // Single CPT editor
 				'video-player-block_page_vpbp-help-demo',     // Help & Demos page
 				'video-player-block_page_',                   // Any sub-page under the plugin menu
-				'edit-post',                                  // Posts list
-				'edit-page',                                  // Pages list
 			],
 		]
 	);

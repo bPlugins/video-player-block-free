@@ -362,7 +362,7 @@ ${videoFitCss("", attributes.videoFit)}`;
                       accentColor={attributes.accentColor}
                       fallbackSrc={
                         isYoutube(source)
-                          ? `https://www.youtube.com/embed/${getYoutubeId(source)}?rel=0&modestbranding=1`
+                          ? `https://www.youtube-nocookie.com/embed/${getYoutubeId(source)}?rel=0&modestbranding=1`
                           : `https://player.vimeo.com/video/${getVimeoId(source)}?title=0&byline=0&portrait=0&dnt=1`
                       }
                       rebuildKey={embedRebuildKey}

@@ -48,7 +48,7 @@ export const getProviderEmbedUrl = (attributes = {}, opts = {}) => {
       params.set("playlist", id);
     }
     if (youtubeCaptions) params.set("cc_load_policy", "1");
-    return `https://www.youtube.com/embed/${encodeURIComponent(id)}?${params}`;
+    return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?${params}`;
   }
 
   if (isVimeo(source)) {

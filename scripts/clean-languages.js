@@ -14,7 +14,7 @@ const root = path.resolve(__dirname, '..');
 const dir = path.join(root, 'languages');
 
 // Text of every PHP file and block.json the plugin ships (not src, not libs).
-const SKIP = new Set(['node_modules', 'vendor', 'languages', 'src', 'freemius-lite', 'freemius', 'scripts', 'tools']);
+const SKIP = new Set(['node_modules', 'vendor', 'languages', 'src', 'scripts', 'tools']);
 const walk = (d, acc = []) => {
 	for (const e of fs.readdirSync(d, { withFileTypes: true })) {
 		if (SKIP.has(e.name)) continue;

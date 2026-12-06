@@ -54,8 +54,8 @@ require_once VPBP_DIR_PATH . '/includes/bfcm-notice.php';
 if (!class_exists('VPBPPlugin')) {
     class VPBPPlugin {
         public function __construct() {
+            add_action('init', [$this, 'registerAssets']);
             add_action('enqueue_block_assets', [$this, 'enqueueBlockAssets']);
-            add_action('wp_enqueue_scripts', [$this, 'wpEnqueueScripts']);
             add_action('enqueue_block_editor_assets', [$this, 'vpbpEnqueueBlockEditorAssets']);
 
             // Redirect to the Help & Demos page on first activation.
@@ -98,32 +98,18 @@ if (!class_exists('VPBPPlugin')) {
         }
 
 
-        /**
-         * Fires in BOTH the iframe editor (API v3 canvas) AND the frontend.
-         *
-         * This is the key hook for API v3 iframe support. In WordPress 6.5+,
-         * the editor canvas is an <iframe> with its own window/document.
-         * Plyr MUST be enqueued here so iframeWindow.Plyr exists.
-         *
-         * IMPORTANT: Do NOT use is_admin() or has_block() conditionals here!
-         * In the API v3 iframe, is_admin() returns false (it loads like
-         * a frontend page), but global $post is not available, which causes
-         * has_shortcode() to throw a fatal error.
-         */
-        public function enqueueBlockAssets() {
+        // On the front end Plyr loads only with a player: the block lists it
+        // in its block.json style and viewScript.
+        public function registerAssets() {
             wp_register_script('plyr', VPBP_PUBLIC_DIR . 'js/plyr.js', [], '3.8.4', true);
             wp_register_style('plyr', VPBP_PUBLIC_DIR . 'css/plyr.css', [], '3.8.4');
-
-            wp_enqueue_script('plyr');
-            wp_enqueue_style('plyr');
         }
 
-        /**
-         * Frontend-only enqueue hook.
-         * Safety net — ensures Plyr loads even in edge cases.
-         * WordPress deduplicates, so double-enqueuing is harmless.
-         */
-        public function wpEnqueueScripts() {
+        // Editor: enqueue_block_assets so Plyr reaches the iframed canvas.
+        public function enqueueBlockAssets() {
+            if (!is_admin()) {
+                return;
+            }
             wp_enqueue_script('plyr');
             wp_enqueue_style('plyr');
         }

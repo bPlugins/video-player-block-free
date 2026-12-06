@@ -280,6 +280,9 @@ As the external service functionality is handled by bpl-tools as a third-party l
 
 == Changelog ==
 
+= Unreleased =
+* Fix: Plyr no longer loads on pages that have no video player.
+
 = 2.3.1 - 2 December 2026 =
 * Tweak: Added an offers page to the plugin menu.
 

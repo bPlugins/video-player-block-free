@@ -15,24 +15,17 @@ class Pricing {
 
     function __construct() {
         add_action( 'admin_menu', [ $this, 'addMenu' ], 20 );
-        add_action( 'admin_head', [ $this, 'menuStyle' ] );
     }
 
     function addMenu() {
         // No callback: WordPress then uses the slug itself as the link.
+        // Inline color, so no menu CSS is printed on other admin pages.
         add_submenu_page(
             self::PARENT_SLUG,
             __( 'Upgrade', 'video-player-block' ),
-            '<span class="vpbp-upgrade-menu">' . esc_html__( 'Upgrade', 'video-player-block' ) . '&nbsp;&nbsp;&#x27A4;</span>',
+            '<span style="color:greenyellow;">' . esc_html__( 'Upgrade', 'video-player-block' ) . '&nbsp;&nbsp;&#x27A4;</span>',
             'manage_options',
             self::PRICING_URL
         );
     }
-
-    /** Yellow-green for the "Upgrade" link. */
-    function menuStyle() { ?>
-        <style>
-            #adminmenu .vpbp-upgrade-menu { color: greenyellow; }
-        </style>
-    <?php }
 }

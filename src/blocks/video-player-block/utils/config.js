@@ -153,6 +153,9 @@ export const plyrConfig = (attributes) => {
 
   return {
     blankVideo,
+    // Plyr asks noembed.com for each YouTube video's title. Point that lookup at
+    // an empty local value so it never leaves the site.
+    urls: { youtube: { api: "data:," } },
     controls: controlsHandler(activeControls),
     clickToPlay: true,
     loop: { active: repeat },

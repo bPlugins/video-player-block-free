@@ -45,6 +45,32 @@ const withFontImportsDropped = (loader) => {
 const rules = defaultConfig.module.rules.map((rule) =>
   Array.isArray(rule.use) ? { ...rule, use: rule.use.map(withFontImportsDropped) } : rule,
 );
+// wp.org wants every PHP file to stop direct access, the generated *.asset.php
+// files too, so each one gets the ABSPATH check in front of its return.
+class AssetPhpGuard {
+  apply(compiler) {
+    const { Compilation, sources } = compiler.webpack;
+    compiler.hooks.thisCompilation.tap("AssetPhpGuard", (compilation) => {
+      compilation.hooks.processAssets.tap(
+        { name: "AssetPhpGuard", stage: Compilation.PROCESS_ASSETS_STAGE_REPORT },
+        (assets) => {
+          Object.keys(assets)
+            .filter((name) => name.endsWith(".asset.php"))
+            .forEach((name) => {
+              const source = assets[name].source().toString();
+              if (source.startsWith("<?php return")) {
+                compilation.updateAsset(
+                  name,
+                  new sources.RawSource(source.replace("<?php ", "<?php if ( ! defined( 'ABSPATH' ) ) { exit; } ")),
+                );
+              }
+            });
+        },
+      );
+    });
+  }
+}
+
 module.exports = {
   ...defaultConfig,
   module: { ...defaultConfig.module, rules },
@@ -55,7 +81,7 @@ module.exports = {
     "admin/onboarding": "./src/admin/onboarding.js",
     "blocks/index": "./src/blocks/index.js"
   },
-  plugins: [...plugins, new ESLintPlugin()],
+  plugins: [...plugins, new ESLintPlugin(), new AssetPhpGuard()],
   // Size hints are only noise here: the Free bundles are small enough for an admin
   // page and a single player block.
   performance: { hints: false },

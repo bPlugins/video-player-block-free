@@ -206,10 +206,6 @@ Nothing is sent anywhere when you install or activate the plugin. The admin font
 * **Player script and poster lookup** (`https://player.vimeo.com/api/player.js`, `https://vimeo.com/api/oembed.json`): the Vimeo player script is loaded for Vimeo videos, and the player can ask Vimeo's oEmbed endpoint for the video thumbnail by video URL.
 * Terms: [Vimeo Terms of Service](https://vimeo.com/terms). Privacy: [Vimeo Privacy Policy](https://vimeo.com/privacy).
 
-= noembed.com (YouTube video title) =
-* **Title lookup** (`https://noembed.com/embed`): when a YouTube video is ready to play, the player asks noembed.com for the video title and size by YouTube video URL, so it can label the player. The visitor's IP address and browser details reach noembed.com. Nothing is sent for Vimeo or self-hosted videos.
-* Terms and privacy: [noembed.com](https://noembed.com).
-
 = Plugin dashboard (Help & Demos) =
 These are contacted by your browser, only while you have that dashboard page open. No data about your site is sent. The bPlugins and WordPress.org APIs the dashboard uses are listed under Third-Party Libraries below.
 * **Live demos** (`https://bblockswp.com`): only on the **Demos** tab, after you click a demo. The demo page opens in a new browser tab on bPlugins' demo site. [Privacy Policy](https://bplugins.com/privacy-policy/).

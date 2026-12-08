@@ -10,7 +10,7 @@ import Demos from "./DemosNewTab";
 import Pricing from "../../../../bpl-tools/Admin/Pricing";
 import FeatureCompare from "../../../../bpl-tools/Admin/FeatureCompare";
 import OurPlugins from "../../../../bpl-tools/Admin/OurPlugins";
-import Blocks from "../../../../bpl-tools/Admin/Blocks";
+import Blocks from "./Blocks";
 import Layout from "./Layout";
 import Settings from "../../../../bpl-tools/Admin/Settings";
 import { demoInfo, pricingInfo, welcomeInfo } from "../utils/data";

@@ -15,7 +15,7 @@ import {
   perUnit,
   emUnit,
 } from "../../../../../../../bpl-tools/utils/options";
-import { AdvertiseCard } from "../../../../../../../bpl-tools/ProControls";
+import AdvertiseCard from "../../../../../../../bpl-tools/ProControls/AdvertiseCard";
 import { pricingUrl } from "../../../utils/data";
 import { isYoutube, isVimeo } from "../../../utils/functions";
 import { CONTROL_PRESETS, activeControlPreset } from "../../../utils/controlPresets";

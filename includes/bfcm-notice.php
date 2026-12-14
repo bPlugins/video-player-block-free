@@ -229,11 +229,11 @@ if ( ! class_exists( 'VPB_BFCM_Notice' ) ) {
 				return;
 			}
 
-			if ( sanitize_key( $_GET['campaign'] ) !== $this->config['campaign_id'] ) {
+			if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'bpl_bfcm_dismiss_' . $this->config['campaign_id'] ) ) {
 				return;
 			}
 
-			if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'bpl_bfcm_dismiss_' . $this->config['campaign_id'] ) ) {
+			if ( sanitize_key( wp_unslash( $_GET['campaign'] ) ) !== $this->config['campaign_id'] ) {
 				return;
 			}
 

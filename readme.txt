@@ -1,5 +1,5 @@
 === Video Player Block ===
-Contributors: bplugins, abuhayat, himur98, freemius
+Contributors: bplugins, abuhayat, himur98
 Tags: video player, video embed, html5 video, youtube video, video block
 Tested up to: 7.2
 Stable tag: 2.3.1
@@ -289,8 +289,6 @@ This plugin uses the following third-party libraries:
 * Tweak: Improved data cleanup handling on plugin uninstall.
 
 = 2.2.0 - 13 October 2026 =
-* Update: Freemius SDK updated to 2.13.5.
-* Fix: After activating the plugin, the page no longer says you are not allowed to access it. The Freemius opt-in now opens first, then the first page of the plugin.
 * **Fixed: every bundled section showed a black player.** The posters were being set, but they are drawn inline as data URIs and their SVG attribute quotes were left raw. Plyr applies a poster as CSS — `background-image: url('...')` — so the first apostrophe inside the URI closed that string early, the whole declaration was dropped, and each section opened on an empty black frame instead of its poster. The quotes are now encoded.
 * Fixed: the same raw quotes were in the block's inserter preview, so hovering the block in the inserter also showed a black player.
 * Fixed: the two-column sections sat at the theme's content width instead of using the width of the section around them, rendering at roughly half the size intended.

@@ -228,8 +228,6 @@ export const welcomeInfo = (adminUrl = "") => ({
       type: "new",
       list: [
         "<strong>New:</strong> Five ready-made sections under Video Players in the inserter. Each one comes finished with heading, copy, aspect ratio, corner radius, accent colour and the right controls.",
-        "<strong>Update:</strong> Freemius SDK updated to 2.13.5.",
-        "<strong>Fix:</strong> After activating the plugin, the page no longer says you are not allowed to access it. The Freemius opt-in now opens first, then the first page of the plugin.",
         "<strong>Fix:</strong> Every bundled section showed a black player. The poster images now load correctly.",
         "<strong>Fix:</strong> The block now has a working preview in the inserter, and it shows the poster instead of a black player.",
         "<strong>Fix:</strong> Two column sections now use the width of the section around them instead of about half of it.",

@@ -1,7 +1,7 @@
 === Video Player Block – play videos beautifully on any device ===
 Contributors: bplugins, abuhayat, himur98, freemius
 Tags: video player, video embed, html5 video, youtube video, video block
-Tested up to: 7.1
+Tested up to: 7.2
 Stable tag: 2.3.1
 Requires PHP: 7.4
 Requires at least: 6.5

@@ -3,7 +3,6 @@ import { createRoot } from "react-dom/client";
 import DealPage from "../../../bpl-tools/Admin/DealPage";
 
 // Decodes "&amp;" in the feature names the sale page reads from the product API
-import "./utils/decodeApiTitles";
 
 import "./dashboard.scss";
 import App from "./Components/App";

@@ -323,7 +323,6 @@ As the external service functionality is handled by bpl-tools as a third-party l
 * Fix some bugs.
 
 = 2.0.0 - 10 Jun 2026 =
-* Add 7 new Pro video blocks: Video Gallery, Video Playlist, Video Lightbox, Video Reels, Video Comparison, Video Testimonial Card, and Video Transcript.
 * Add HLS (.m3u8) and DASH (.mpd) streaming support.
 * Add Mux video integration and external source support (Amazon S3, DigitalOcean Spaces, BunnyCDN).
 * Add lazy loading, preloading, and Google Cast / Chromecast support.

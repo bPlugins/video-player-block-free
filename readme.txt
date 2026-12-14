@@ -150,7 +150,7 @@ Yes, Video Player Block fully supports YouTube and Vimeo. Simply paste the video
 Yes. The player is fully responsive and works across Chrome, Firefox, Safari, and Edge, as well as iPhone and Android devices.
 
 = Can I use the player outside the Gutenberg editor? =
-Yes. Use the shortcode `[video_player id="123"]` in classic content, widgets, or page builders that do not support Gutenberg blocks. Replace `123` with the ID of the Video Player post you created via the **Video Player** custom post type menu.
+Yes. Use the shortcode `[vpbp_video_player id="123"]` in classic content, widgets, or page builders that do not support Gutenberg blocks. Replace `123` with the ID of the Video Player post you created via the **Video Player** custom post type menu.
 
 = Can viewers download my videos? =
 That is up to you – the free version includes a download button toggle so you can enable or disable the download option for viewers.
@@ -174,7 +174,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 This plugin provides a shortcode to embed a saved Video Player anywhere in classic content, widgets, or page builders that do not support Gutenberg blocks.
 
-`[video_player id="123"]`
+`[vpbp_video_player id="123"]`
 
 Replace `123` with the ID of the Video Player post you have created via the **Video Player** custom post type menu.
 

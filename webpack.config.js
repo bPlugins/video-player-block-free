@@ -1,5 +1,6 @@
 const defaultConfig = require("@wordpress/scripts/config/webpack.config");
 const ESLintPlugin = require("eslint-webpack-plugin");
+const path = require("path");
 
 const plugins = defaultConfig.plugins.filter((p) => {
   if (
@@ -82,9 +83,16 @@ const withFontImportsDropped = (loader) => {
   };
 };
 
-const rules = defaultConfig.module.rules.map((rule) =>
-  Array.isArray(rule.use) ? { ...rule, use: rule.use.map(withFontImportsDropped) } : rule,
-);
+const rules = [
+  ...defaultConfig.module.rules.map((rule) =>
+    Array.isArray(rule.use) ? { ...rule, use: rule.use.map(withFontImportsDropped) } : rule,
+  ),
+  {
+    test: /bpl-tools[\\/]Admin[\\/](Pricing|FeatureCompare)[\\/]index\.js$/,
+    enforce: "pre",
+    use: path.resolve(__dirname, "scripts/local-product-loader.js"),
+  },
+];
 // wp.org wants every PHP file to stop direct access, the generated *.asset.php
 // files too, so each one gets the ABSPATH check in front of its return.
 class AssetPhpGuard {

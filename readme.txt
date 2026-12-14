@@ -207,9 +207,8 @@ Nothing is sent anywhere when you install or activate the plugin. The admin font
 * Terms: [Vimeo Terms of Service](https://vimeo.com/terms). Privacy: [Vimeo Privacy Policy](https://vimeo.com/privacy).
 
 = Plugin dashboard (Help & Demos) =
-These are contacted by your browser, only while you have that dashboard page open. No data about your site is sent. The bPlugins and WordPress.org APIs the dashboard uses are listed under Third-Party Libraries below.
+They make no requests on their own: the plans and features on the Pricing pages ship with the plugin. The sites below are opened only when you click a link to them. No data about your site is sent.
 * **Live demos** (`https://bblockswp.com`): only on the **Demos** tab, after you click a demo. The demo page opens in a new browser tab on bPlugins' demo site. [Privacy Policy](https://bplugins.com/privacy-policy/).
-* **Plugin logos** (`https://ps.w.org`): the Pricing tab loads the plugin icon from the WordPress.org asset server. Your browser requests the image, so WordPress.org sees the visitor IP address. [Privacy Policy](https://wordpress.org/about/privacy/).
 * **Freemius checkout** (`https://checkout.freemius.com`): only when you click a Buy button on the **Pricing** tab. The checkout opens from Freemius, and what you enter there goes to Freemius. That page loads Freemius scripts and may use Google Analytics, set by Freemius. [Terms](https://freemius.com/terms/), [Privacy Policy](https://freemius.com/privacy/).
 
 == Source Code ==
@@ -246,24 +245,7 @@ This plugin uses the following third-party libraries:
 * Source / GitHub: https://github.com/bPlugins/bpl-tools
 * License: GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
 * Purpose: Shared utility library providing admin dashboard components and common Gutenberg editor controls.
-* External Services: The library may connect to bPlugins and WordPress.org for product data, and to Freemius for the checkout. See full details: https://github.com/bPlugins/bpl-tools#external-requests--why-they-are-made
-
-As the external service functionality is handled by bpl-tools as a third-party library, the following services are utilized:
-
-= bPlugins API =
-
-* **Service URL:** [https://api.bplugins.com](https://api.bplugins.com)
-* **Purpose:** The plugin's admin dashboard fetches product comparison data and pricing information to display relevant upgrade options and feature details.
-* **Data Sent:** Only the plugin slug is transmitted; no personal or site data is collected.
-* **Terms of Service:** [https://bplugins.com/terms-of-service/](https://bplugins.com/terms-of-service/)
-* **Privacy Policy:** [https://bplugins.com/privacy-policy/](https://bplugins.com/privacy-policy/)
-
-= WordPress.org Plugins API =
-
-* **Service URL:** [https://api.wordpress.org/plugins/info/1.2/](https://api.wordpress.org/plugins/info/1.2/)
-* **Purpose:** The admin dashboard queries the official WordPress.org Plugins API to retrieve and display a curated list of other plugins by the same author ("Our Plugins" section).
-* **Data Sent:** Plugin slugs and author name; no personal or site data is collected.
-* **Privacy Policy:** [https://wordpress.org/about/privacy/](https://wordpress.org/about/privacy/)
+* External Services: None. The pages that use the library make no requests of their own; the plans and features on the Pricing pages ship with the plugin.
 
 
 

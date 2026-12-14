@@ -251,7 +251,6 @@ export const welcomeInfo = (adminUrl = "") => ({
       version: "2.0.0 - 10 Jun 26",
       type: "new",
       list: [
-        "<strong>New:</strong> Added 7 new Pro video blocks — Video Gallery, Video Playlist, Video Lightbox, Video Reels, Video Comparison, Video Testimonial Card, and Video Transcript.",
         "<strong>New:</strong> Added HLS (.m3u8) and DASH (.mpd) streaming support.",
         "<strong>New:</strong> Added Mux video integration and external source support (Amazon S3, DigitalOcean Spaces, BunnyCDN).",
         "<strong>New:</strong> Added lazy loading, preloading, and Google Cast / Chromecast support.",

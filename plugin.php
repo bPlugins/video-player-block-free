@@ -11,9 +11,6 @@
  * License: GPLv3 or later
  * License URI: https://www.gnu.org/licenses/gpl-3.0.txt
  * Text Domain: video-player-block
- *
- * @fs_premium_only vendor/freemius, /includes/fs.php, /build/blocks/index.js, /build/blocks/index.css, /build/blocks/index.asset.php, /build/blocks/index.js.LICENSE.txt, /build/blocks/video-player-block, /build/blocks/videojs-player, /build/blocks/react-video-player, /build/blocks/vidstack-video-player, /includes/LicenseActivation.php
- * @fs_free_only /includes/legacy-sdk-cleanup.php
  */
 
 if (!defined('ABSPATH')) {

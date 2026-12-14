@@ -259,7 +259,7 @@ const cptEditorSteps = [
     popover: {
       title: __("Next: grab the shortcode ✅", "video-player-block"),
       description: __(
-        "In All Video Players, copy this player's [video_player id=…] shortcode and paste it into any post or page.",
+        "In All Video Players, copy this player's [vpbp_video_player id=…] shortcode and paste it into any post or page.",
         "video-player-block",
       ),
     },
@@ -293,7 +293,7 @@ const cptListSteps = [
     popover: {
       title: __("2. Copy the shortcode", "video-player-block"),
       description: __(
-        "Each player shows a shortcode in this column — click it to copy [video_player id=…] to your clipboard.",
+        "Each player shows a shortcode in this column — click it to copy [vpbp_video_player id=…] to your clipboard.",
         "video-player-block",
       ),
       side: "left",

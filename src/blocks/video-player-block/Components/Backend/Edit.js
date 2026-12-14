@@ -317,7 +317,7 @@ ${videoFitCss("", attributes.videoFit)}`;
   //     <div>
   //       <FrontShortCode
   //         postType={currentPostType}
-  //         shortCode={`[video_player id=${currentPostId}]`}
+  //         shortCode={`[vpbp_video_player id=${currentPostId}]`}
   //       />
   //     </div>
   //   );
@@ -334,7 +334,7 @@ ${videoFitCss("", attributes.videoFit)}`;
             {isPlayerPostType && (
               <FrontShortCode
                 postType={currentPostType}
-                shortCode={`[video_player id=${currentPostId}]`}
+                shortCode={`[vpbp_video_player id=${currentPostId}]`}
               />
             )}
 

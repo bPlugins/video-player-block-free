@@ -7,6 +7,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class ShortCode {
 	function __construct() {
+		add_shortcode( 'vpbp_video_player', [ $this, 'vpbp_shortcode' ] );
+		// Old tag, kept so existing pages keep working.
 		add_shortcode( 'video_player', [ $this, 'vpbp_shortcode' ] );
 	}
 

@@ -118,7 +118,7 @@ export const welcomeInfo = (adminUrl = "") => ({
           {
             num: 3,
             title: "Copy the Shortcode",
-            body: "Go to <strong>Video Player -> All Players</strong> to find and copy your player shortcode (e.g. <code>[video_player id=\"123\"]</code>).",
+            body: "Go to <strong>Video Player -> All Players</strong> to find and copy your player shortcode (e.g. <code>[vpbp_video_player id=\"123\"]</code>).",
             link: { url: `${adminUrl}edit.php?post_type=video-player-block`, label: "All Players" },
           },
           {
@@ -151,7 +151,7 @@ export const welcomeInfo = (adminUrl = "") => ({
           {
             num: 4,
             title: "Paste Shortcode",
-            body: "Paste your player shortcode (e.g., <code>[video_player id=\"123\"]</code>) into the widget input field and save your changes.",
+            body: "Paste your player shortcode (e.g., <code>[vpbp_video_player id=\"123\"]</code>) into the widget input field and save your changes.",
           },
         ],
       },
@@ -168,7 +168,7 @@ export const welcomeInfo = (adminUrl = "") => ({
           {
             num: 2,
             title: "Copy PHP Function",
-            body: "Copy the WordPress <code>do_shortcode</code> function: <pre><code>&lt;?php echo do_shortcode('[video_player id=\"YOUR_ID\"]'); ?&gt;</code></pre>",
+            body: "Copy the WordPress <code>do_shortcode</code> function: <pre><code>&lt;?php echo do_shortcode('[vpbp_video_player id=\"YOUR_ID\"]'); ?&gt;</code></pre>",
           },
           {
             num: 3,

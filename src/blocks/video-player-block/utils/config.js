@@ -153,6 +153,8 @@ export const plyrConfig = (attributes) => {
 
   return {
     blankVideo,
+    // The sprite is always on the page already (render.php, editor), so Plyr must not fetch it from cdn.plyr.io.
+    loadSprite: false,
     // Plyr asks noembed.com for each YouTube video's title. Point that lookup at
     // an empty local value so it never leaves the site.
     urls: { youtube: { api: "data:," } },

@@ -19,6 +19,11 @@ if ( ! $vpbp_is_delete_data ) {
 	return;
 }
 
+// The Pro plugin uses the same posts and options. Keep them while it is installed.
+if ( file_exists( WP_PLUGIN_DIR . '/video-player-block-pro/plugin.php' ) ) {
+	return;
+}
+
 global $wpdb;
 
 // 1. Delete all 'video-player-block' custom post type posts and their meta/revisions efficiently.

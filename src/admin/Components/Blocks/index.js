@@ -6,7 +6,6 @@ import Toast from "../../../../../bpl-tools/Admin/Blocks/Toast";
 import { closeIcon, searchIcon } from "../../../../../bpl-tools/utils/icons";
 import Block from "./Block";
 
-const T = "video-player-block";
 const isPublished = (b) => "published" === b.status || !b.status;
 
 const Blocks = ({ disabledBlocks, onChange, allBlocks, status }) => {
@@ -22,13 +21,13 @@ const Blocks = ({ disabledBlocks, onChange, allBlocks, status }) => {
 
   useEffect(() => {
     if ("loading" === status) {
-      setToast({ message: __("Loading...", T), type: "loading" });
+      setToast({ message: __("Loading...", "video-player-block"), type: "loading" });
       setIsSaving(true);
     } else if ("success" === status || "error" === status) {
       setToast(
         "success" === status
-          ? { message: __("Saved successfully!", T), type: "success" }
-          : { message: __("Failed to save", T), type: "error" }
+          ? { message: __("Saved successfully!", "video-player-block"), type: "success" }
+          : { message: __("Failed to save", "video-player-block"), type: "error" }
       );
       setIsSaving(false);
       const timer = setTimeout(() => setToast(null), 3000);
@@ -39,7 +38,7 @@ const Blocks = ({ disabledBlocks, onChange, allBlocks, status }) => {
   const save = (names) => {
     setDisableBlockName(names);
     onChange?.(names);
-    setToast({ message: __("Saving changes...", T), type: "loading" });
+    setToast({ message: __("Saving changes...", "video-player-block"), type: "loading" });
     setIsSaving(true);
   };
 
@@ -85,14 +84,14 @@ const Blocks = ({ disabledBlocks, onChange, allBlocks, status }) => {
       {toast && <Toast message={toast.message} type={toast.type} />}
 
       <div className="blocksTop">
-        <h2>{__("All Blocks", T)}</h2>
+        <h2>{__("All Blocks", "video-player-block")}</h2>
 
         <div className="blocksSearch">
           {searchIcon}
 
           <input
             type="text"
-            placeholder={__("Search...", T)}
+            placeholder={__("Search...", "video-player-block")}
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             className="search-input"
@@ -102,7 +101,7 @@ const Blocks = ({ disabledBlocks, onChange, allBlocks, status }) => {
             <span
               role="button"
               tabIndex={0}
-              aria-label={__("Clear search", T)}
+              aria-label={__("Clear search", "video-player-block")}
               onClick={() => setSearchTerm("")}
               onKeyDown={(e) => ("Enter" === e.key || " " === e.key) && setSearchTerm("")}
             >
@@ -112,16 +111,16 @@ const Blocks = ({ disabledBlocks, onChange, allBlocks, status }) => {
         </div>
 
         <Button className="bBlocksDashboardBtn actionBtn activeAllBtn" onClick={() => save([])}>
-          {__("Activate All", T)}
+          {__("Activate All", "video-player-block")}
         </Button>
 
         <Button className="bBlocksDashboardBtn actionBtn deActiveAllBtn" onClick={handleDeactivateAll}>
-          {__("Deactivate All", T)}
+          {__("Deactivate All", "video-player-block")}
         </Button>
       </div>
 
       {!filtered.length ? (
-        <h3 className="noBlocksFound">{__("No blocks found matching your search...", T)}</h3>
+        <h3 className="noBlocksFound">{__("No blocks found matching your search...", "video-player-block")}</h3>
       ) : (
         <div className="blocksContent">
           {groups.map((group) => (

@@ -9,7 +9,6 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-$attributes = $attributes ?? [];
 // No video yet: render nothing. An empty <video src=""> resolves to the page
 // URL, so the browser downloaded the page again and showed a broken player.
 if ( '' === trim( (string) ( $attributes['source'] ?? '' ) ) ) {
@@ -20,10 +19,10 @@ $id         = wp_unique_id( 'vpbpVideoPlayer-' );
 static $vpbp_plyr_sprite_rendered = false;
 if ( ! $vpbp_plyr_sprite_rendered ) {
     $vpbp_plyr_sprite_rendered = true;
-    $sprite_file = VPBP_DIR_PATH . 'public/images/plyr.svg';
-    if ( file_exists( $sprite_file ) ) {
+    $vpbp_sprite_file = VPBP_DIR_PATH . 'public/images/plyr.svg';
+    if ( file_exists( $vpbp_sprite_file ) ) {
         // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- trusted local Plyr SVG sprite
-        echo '<div id="sprite-plyr" hidden style="display:none">' . file_get_contents( $sprite_file ) . '</div>';
+        echo '<div id="sprite-plyr" hidden style="display:none">' . file_get_contents( $vpbp_sprite_file ) . '</div>';
     }
 }
 ?>

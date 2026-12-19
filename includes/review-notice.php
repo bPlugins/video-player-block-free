@@ -151,7 +151,8 @@ if ( ! function_exists( 'vpbp_review_config' ) ) {
 		if ( $now < (int) get_option( $cfg['cooldown_option'], 0 ) || ! empty( $GLOBALS['bpl_review_notice_shown'] ) ) {
 			return;
 		}
-		$GLOBALS['bpl_review_notice_shown'] = true;
+		// Shared flag on purpose: only one bPlugins plugin shows its review notice per page.
+		$GLOBALS['bpl_review_notice_shown'] = true; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 
 		$link = function ( $action ) use ( $cfg ) {
 			return esc_url( wp_nonce_url( add_query_arg( $cfg['param'], $action ), $cfg['param'] . '_' . $action ) );

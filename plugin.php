@@ -18,11 +18,11 @@ if (!defined('ABSPATH')) {
 }
 
 // When the Pro plugin is active, this free plugin does nothing and switches itself off.
-$vpb_pro_file   = 'video-player-block-pro/plugin.php';
-$vpb_pro_active = in_array($vpb_pro_file, (array) get_option('active_plugins', []), true)
-    || (is_multisite() && isset(get_site_option('active_sitewide_plugins', [])[$vpb_pro_file]));
+$vpbp_pro_file   = 'video-player-block-pro/plugin.php';
+$vpbp_pro_active = in_array($vpbp_pro_file, (array) get_option('active_plugins', []), true)
+    || (is_multisite() && isset(get_site_option('active_sitewide_plugins', [])[$vpbp_pro_file]));
 
-if ($vpb_pro_active) {
+if ($vpbp_pro_active) {
     // Switched on a moment ago: remember it, so the page after WordPress's redirect can say so.
     add_action( 'activated_plugin', static function ( $plugin ) {
         if ( plugin_basename( __FILE__ ) === $plugin ) {
@@ -30,23 +30,23 @@ if ($vpb_pro_active) {
         }
     } );
 
-    $vpb_just_activated = false;
-    add_action( 'admin_init', static function () use ( &$vpb_just_activated ) {
+    $vpbp_just_activated = false;
+    add_action( 'admin_init', static function () use ( &$vpbp_just_activated ) {
         // Only then would WordPress say "Plugin activated." for a plugin that switches itself off.
         if ( get_transient( 'vpb_just_activated' ) ) {
             delete_transient( 'vpb_just_activated' );
-            $vpb_just_activated = true;
+            $vpbp_just_activated = true;
             unset( $_GET['activate'] );
         }
         deactivate_plugins( plugin_basename( __FILE__ ), true );
     } );
 
     // Says why the plugin is not active. Shown once, on the request that switches it off.
-    add_action( 'admin_notices', static function () use ( &$vpb_just_activated ) {
+    add_action( 'admin_notices', static function () use ( &$vpbp_just_activated ) {
         if ( ! current_user_can( 'activate_plugins' ) ) {
             return;
         }
-        $message = $vpb_just_activated
+        $message = $vpbp_just_activated
             ? __( 'Video Player Block was not activated because its Pro version is active and already includes all of its features.', 'video-player-block' )
             : __( 'Video Player Block was turned off because its Pro version is active and already includes all of its features.', 'video-player-block' );
         echo '<div class="notice notice-warning is-dismissible"><p>' . esc_html( $message ) . '</p></div>';

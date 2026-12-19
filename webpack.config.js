@@ -92,6 +92,12 @@ const rules = [
     enforce: "pre",
     use: path.resolve(__dirname, "scripts/local-product-loader.js"),
   },
+  {
+    test: /bpl-tools[\\/].*\.jsx?$/,
+    exclude: /node_modules/,
+    enforce: "pre",
+    use: path.resolve(__dirname, "scripts/text-domain-loader.js"),
+  },
 ];
 // wp.org wants every PHP file to stop direct access, the generated *.asset.php
 // files too, so each one gets the ABSPATH check in front of its return.

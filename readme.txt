@@ -167,12 +167,12 @@ Replace `123` with the ID of the Video Player post you have created via the **Vi
 Nothing is sent anywhere when you install or activate the plugin. The admin fonts, icons, player files and sample video ship with the plugin. The services below are contacted only to play the videos you add, or when you open a dashboard page that needs one.
 
 = YouTube (Google) =
-* **Player and thumbnail** (`https://www.youtube.com`, `https://www.youtube-nocookie.com`, `https://i.ytimg.com`): only for YouTube videos you add. When a visitor plays one, the player loads from YouTube with the video ID, and YouTube receives the visitor's IP address and browser details. In the editor, the video's thumbnail is loaded from YouTube by its video ID.
+* **Player and thumbnail** (`https://www.youtube.com`, `https://www.youtube-nocookie.com`, `https://i.ytimg.com`): only for YouTube videos you add. When a page with a YouTube video loads (with Lazy Load on, when the player scrolls into view), the visitor's browser loads the player from YouTube with the video ID and, if you did not set a poster image, the video thumbnail. YouTube receives the visitor's IP address and browser details. In the editor, the thumbnail is loaded from YouTube by its video ID.
 * Terms: [YouTube Terms of Service](https://www.youtube.com/t/terms). Privacy: [Google Privacy Policy](https://policies.google.com/privacy).
 
 = Vimeo =
-* **Player** (`https://player.vimeo.com`): only for Vimeo videos you add. When a visitor plays one, the player loads from Vimeo with the video ID, and Vimeo receives the visitor's IP address and browser details.
-* **Player script and poster lookup** (`https://player.vimeo.com/api/player.js`, `https://vimeo.com/api/oembed.json`): the Vimeo player script is loaded for Vimeo videos, and the player can ask Vimeo's oEmbed endpoint for the video thumbnail by video URL.
+* **Player** (`https://player.vimeo.com`): only for Vimeo videos you add. When a page with a Vimeo video loads (with Lazy Load on, when the player scrolls into view), the visitor's browser loads the player from Vimeo with the video ID, and Vimeo receives the visitor's IP address and browser details.
+* **Player script and poster lookup** (`https://player.vimeo.com/api/player.js`, `https://vimeo.com/api/oembed.json`): the Vimeo player script is loaded together with the player for Vimeo videos, and the player can ask Vimeo's oEmbed endpoint for the video thumbnail by video URL when no poster is set.
 * Terms: [Vimeo Terms of Service](https://vimeo.com/terms). Privacy: [Vimeo Privacy Policy](https://vimeo.com/privacy).
 
 = Plugin dashboard (Help & Demos) =
@@ -205,10 +205,16 @@ Build Tools Used: Webpack, Babel, PostCSS.
 
 This plugin uses the following third-party libraries:
 
-= Plyr 3.7.2 =
+= Plyr 3.7.2 and 3.7.8 =
 * Source / GitHub: https://github.com/sampotts/plyr
 * License: MIT - https://github.com/sampotts/plyr/blob/master/LICENSE.md
-* Purpose: Media player control wrapper for YouTube, Vimeo, and self-hosted HTML5 video files.
+* Purpose: Media player control wrapper for YouTube, Vimeo, and self-hosted HTML5 video files. Version 3.7.2 is bundled at `public/js/plyr.js`; version 3.7.8 is compiled into the block's JavaScript.
+
+= Other bundled libraries =
+* [React Router](https://github.com/remix-run/react-router) 7.18.7 - MIT License (compiled into the Help & Demos page script).
+* [driver.js](https://github.com/kamranahmedse/driver.js) 1.6.0 - MIT License (compiled into the onboarding tour script).
+* [dnd kit](https://github.com/clauderic/dnd-kit) 6.3.1 - MIT License (compiled into the block editor script, used for drag and drop sorting).
+* [Immer](https://github.com/immerjs/immer) - MIT License (compiled into the block editor script).
 
 = Fonts and sample video =
 * [Roboto](https://github.com/googlefonts/roboto-3-classic) and [Lato](https://www.latofonts.com/) fonts - SIL Open Font License 1.1 (bundled in `public/fonts` for the plugin's admin screens).

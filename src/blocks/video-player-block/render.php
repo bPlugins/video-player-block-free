@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
 if ( '' === trim( (string) ( $attributes['source'] ?? '' ) ) ) {
     return;
 }
-$id         = wp_unique_id( 'vpbpVideoPlayer-' );
+$vpbp_id    = wp_unique_id( 'vpbpVideoPlayer-' );
 
 static $vpbp_plyr_sprite_rendered = false;
 if ( ! $vpbp_plyr_sprite_rendered ) {
@@ -29,6 +29,6 @@ if ( ! $vpbp_plyr_sprite_rendered ) {
 <div
     <?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() is properly escaped ?>
 	<?php echo get_block_wrapper_attributes(); ?>
-    id='<?php echo esc_attr( $id ); ?>'
+    id='<?php echo esc_attr( $vpbp_id ); ?>'
     data-attributes='<?php echo esc_attr( wp_json_encode( $attributes ) ); ?>'
 ></div>

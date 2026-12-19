@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugins screen links: Upgrade (when no sale is on) and a bold Dashboard! last in the action links;
+ * Plugins screen links: Upgrade and a bold Dashboard! last in the action links;
  * Docs, Support and a rating link in the row meta under the description.
  */
 
@@ -13,15 +13,11 @@ add_filter( 'plugin_action_links_' . plugin_basename( VPBP_DIR_PATH . 'plugin.ph
 		return $links;
 	}
 
-	// While a sale link is on the row it already is the upgrade offer.
-	$on_sale = (bool) preg_grep( '/^bfcm/', array_map( 'strval', array_keys( $links ) ) );
-	if ( ! $on_sale ) {
-		$links['vpbp-upgrade'] = sprintf(
-			'<a href="%s" style="color:#1a7f37;font-weight:600;">%s</a>',
-			esc_url( admin_url( \VPBP\Pricing::PRICING_URL ) ),
-			esc_html__( 'Upgrade to Pro', 'video-player-block' )
-		);
-	}
+	$links['vpbp-upgrade'] = sprintf(
+		'<a href="%s" style="color:#1a7f37;font-weight:600;">%s</a>',
+		esc_url( admin_url( \VPBP\Pricing::PRICING_URL ) ),
+		esc_html__( 'Upgrade to Pro', 'video-player-block' )
+	);
 
 	// Last and bold orange, the same as the Video Gallery Block row.
 	$links['vpbp-dashboard'] = sprintf(

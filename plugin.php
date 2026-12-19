@@ -181,10 +181,19 @@ add_filter('upload_mimes', function ($mimes) {
     return $mimes;
 });
 
-// Ensure .vtt files are correctly identified on upload (real-mime sniffing can
-// report them as plain text/CSV, which fails WP's ext-vs-type security check).
+// Some servers sniff a .vtt file as plain text, which fails the extension check.
+// Accept it only for users who can upload, when the site allows vtt, and when the
+// file really starts with the WEBVTT header.
 add_filter('wp_check_filetype_and_ext', function ($data, $file, $filename, $mimes) {
-    if (strtolower(substr($filename, -4)) === '.vtt') {
+    if (!empty($data['ext']) && !empty($data['type'])) {
+        return $data;
+    }
+    if ('vtt' !== strtolower(pathinfo($filename, PATHINFO_EXTENSION)) || empty($mimes['vtt']) || !current_user_can('upload_files')) {
+        return $data;
+    }
+    $head = is_readable($file) ? file_get_contents($file, false, null, 0, 16) : '';
+    $head = preg_replace('/^\xEF\xBB\xBF/', '', (string) $head);
+    if (0 === strpos($head, 'WEBVTT')) {
         $data['ext']  = 'vtt';
         $data['type'] = 'text/vtt';
     }

@@ -1,7 +1,7 @@
 $primaryColor: #4527a4;
 
-// Dashicon
-.dashicons {
+// Dashicon, only inside this block
+.wp-block-vpb-video .dashicons {
   font-family: dashicons !important;
 }
 

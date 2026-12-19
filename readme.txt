@@ -226,7 +226,7 @@ This plugin uses the following third-party libraries:
 
 = Video Player Block by B Plugins =
 * **Source:** [https://github.com/bPlugins/video-player-block-free](https://github.com/bPlugins/video-player-block-free)
-* **License:** GPL-2.0-or-later - [https://www.gnu.org/licenses/gpl-2.0.html](https://www.gnu.org/licenses/gpl-2.0.html)
+* **License:** GPLv3 or later - [https://www.gnu.org/licenses/gpl-3.0.html](https://www.gnu.org/licenses/gpl-3.0.html)
 * **Purpose:** A Gutenberg block for embedding and playing videos with support for YouTube, Vimeo, and self-hosted HTML5 video files. Includes customizable controls, responsiveness, and various playback options.
 
 == Changelog ==

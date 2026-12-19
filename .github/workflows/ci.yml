@@ -33,4 +33,4 @@ jobs:
         with:
           slug: video-player-block
           exclude-directories: 'src,scripts,tests,node_modules,.github'
-          exclude-files: '.eslintrc.js,.gitignore,.prettierrc'
+          exclude-files: '.eslintrc.js,.gitignore,.prettierrc,phpcs.xml.dist'

@@ -33,13 +33,13 @@ const FrontShortCode = ({ postType, shortCode, currentPostType }) => {
 
   return (
     postType === currentPostType && (
-      <div className="vgb-shortcode-bar">
-        <div className="vgb-shortcode-input-group">
+      <div className="vpbp-shortcode-bar">
+        <div className="vpbp-shortcode-input-group">
           <input ref={inputRef} readOnly value={shortCode} />
           <button
             type="button"
             onClick={handleCopyShortCode}
-            className="vgb-copy-button"
+            className="vpbp-copy-button"
           >
             <svg
               width="18"
@@ -54,12 +54,12 @@ const FrontShortCode = ({ postType, shortCode, currentPostType }) => {
               <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
               <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
             </svg>
-            <span ref={tooltip} className="vgb-tooltip">
+            <span ref={tooltip} className="vpbp-tooltip">
               {__("Copy To Clipboard", "video-player-block")}
             </span>
           </button>
         </div>
-        <span className="vgb-shortcode-label">
+        <span className="vpbp-shortcode-label">
           {__("Copy the shortcode and use it anywhere.", "video-player-block")}
         </span>
       </div>

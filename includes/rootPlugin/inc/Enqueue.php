@@ -13,7 +13,7 @@ class Enqueue {
         global $typenow;
         // For post type screens
         if ('video-player-block' === $typenow) {
-            wp_enqueue_script('vpbp-admin-post-js', VPBP_DIR_URL . 'build/admin/post.js', [], VPBP_PLUGIN_VERSION, true);
+            wp_enqueue_script('vpbp-admin-post-js', VPBP_DIR_URL . 'build/admin/post.js', ['wp-i18n'], VPBP_PLUGIN_VERSION, true);
             wp_enqueue_style('vpbp-admin-post-css', VPBP_DIR_URL . 'build/admin/post.css', [], VPBP_PLUGIN_VERSION);
         }
         // For the dashboard page and the sale page under it (its slug starts with the dashboard slug)

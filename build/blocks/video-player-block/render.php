@@ -9,12 +9,29 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+// Only web URLs reach the player. The stored attributes stay as they are.
+foreach ( array( 'source', 'poster' ) as $vpbp_key ) {
+    if ( isset( $attributes[ $vpbp_key ] ) && is_string( $attributes[ $vpbp_key ] ) ) {
+        $attributes[ $vpbp_key ] = esc_url_raw(
+            $attributes[ $vpbp_key ],
+            'poster' === $vpbp_key ? array( 'http', 'https', 'data' ) : array( 'http', 'https' )
+        );
+    }
+}
+if ( isset( $attributes['captions'] ) && is_array( $attributes['captions'] ) ) {
+    foreach ( $attributes['captions'] as $vpbp_i => $vpbp_track ) {
+        if ( is_array( $vpbp_track ) && isset( $vpbp_track['src'] ) && is_string( $vpbp_track['src'] ) ) {
+            $attributes['captions'][ $vpbp_i ]['src'] = esc_url_raw( $vpbp_track['src'], array( 'http', 'https' ) );
+        }
+    }
+}
+
 // No video yet: render nothing. An empty <video src=""> resolves to the page
 // URL, so the browser downloaded the page again and showed a broken player.
 if ( '' === trim( (string) ( $attributes['source'] ?? '' ) ) ) {
     return;
 }
-$id         = wp_unique_id( 'vpbpVideoPlayer-' );
+$vpbp_id    = wp_unique_id( 'vpbpVideoPlayer-' );
 
 static $vpbp_plyr_sprite_rendered = false;
 if ( ! $vpbp_plyr_sprite_rendered ) {
@@ -29,6 +46,6 @@ if ( ! $vpbp_plyr_sprite_rendered ) {
 <div
     <?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() is properly escaped ?>
 	<?php echo get_block_wrapper_attributes(); ?>
-    id='<?php echo esc_attr( $id ); ?>'
+    id='<?php echo esc_attr( $vpbp_id ); ?>'
     data-attributes='<?php echo esc_attr( wp_json_encode( $attributes ) ); ?>'
 ></div>

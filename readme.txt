@@ -151,6 +151,16 @@ Replace `123` with the ID of the Video Player post you have created via the **Vi
 
 1. Video Player
 2. Settings
+3. Videojs Player (Pro)
+4. Vidstack Player (Pro)
+5. React Video Player (Pro)
+6. Video Gallery (Pro)
+7. Video Playlist (Pro)
+8. Video Lightbox (Pro)
+9. Video Reels (Pro)
+10. Video Comparison (Pro)
+11. Video Testimonial Card (Pro)
+12. Video Transcript (Pro)
 
 == External Services ==
 

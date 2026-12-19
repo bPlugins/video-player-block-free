@@ -1,12 +1,11 @@
 import { createRoot } from "react-dom/client";
 
-import DealPage from "../../../bpl-tools/Admin/DealPage";
 
 // Decodes "&amp;" in the feature names the sale page reads from the product API
 
 import "./dashboard.scss";
 import App from "./Components/App";
-import { dashboardInfo, dealPageInfo } from "./utils/data";
+import { dashboardInfo } from "./utils/data";
 
 // Reads the JSON printed on the container, renders into it, then removes the attribute
 const mount = (id, render) => {
@@ -35,7 +34,4 @@ const mount = (id, render) => {
 
 document.addEventListener('DOMContentLoaded', () => {
 	mount("vpbpDashboard", (info) => <App {...dashboardInfo(info)} />);
-
-	// The sale page, shown under its own submenu while a sale runs
-	mount("vpbpDeal", (info) => <DealPage {...dealPageInfo(info)} />);
 });

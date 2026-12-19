@@ -73,9 +73,6 @@ require_once VPBP_DIR_PATH . '/includes/review-notice.php';
 // Plugins screen: Dashboard, Upgrade, Docs, Support and Rate links on the plugin row.
 require_once VPBP_DIR_PATH . '/includes/plugin-links.php';
 
-// Black Friday sale: its facts, its submenu page, and its page container.
-require_once VPBP_DIR_PATH . '/includes/admin/Deal.php';
-
 // Main plugin class
 if (!class_exists('VPBPPlugin')) {
     class VPBPPlugin {
@@ -117,7 +114,6 @@ if (!class_exists('VPBPPlugin')) {
             exit;
         }
 
-
         // On the front end Plyr loads only with a player: the block lists it
         // in its block.json style and viewScript.
         public function registerAssets() {
@@ -157,7 +153,6 @@ if (!class_exists('VPBPPlugin')) {
             $handle = 'vpbp-video-player-block-editor-script';
             wp_set_script_translations($handle, 'video-player-block', VPBP_DIR_PATH . 'languages'); 
 
-
             wp_add_inline_script( 'vpbp-video-player-block-editor-script', sprintf(
 					'const vpbpPricingUrl = %s;',
 					wp_json_encode( admin_url( 'edit.php?post_type=video-player-block&page=vpbp-help-demo#pricing' ) )
@@ -167,8 +162,6 @@ if (!class_exists('VPBPPlugin')) {
     }
     new VPBPPlugin();
 }
-
-
 
 // Add custom block category
 add_filter('block_categories_all', function ($categories, $post) {

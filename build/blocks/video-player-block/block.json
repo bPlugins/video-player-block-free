@@ -142,7 +142,6 @@
     "file:./index.css",
     "vpbp-plyr"
   ],
-  "script": "file:./iframe-init.js",
   "style": [
     "file:./view.css",
     "vpbp-plyr"

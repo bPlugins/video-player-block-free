@@ -396,7 +396,7 @@ ${videoFitCss("", attributes.videoFit)}`;
                       style={{ width: "100%", display: "block" }}
                       {...autoplayProps}
                       {...mutedProps}>
-                      Your browser does not support the video tag.
+                      {__("Your browser does not support the video tag.", "video-player-block")}
                       <source
                         src={source}
                         type={`video/${getExtension(source) || "mp4"}`}

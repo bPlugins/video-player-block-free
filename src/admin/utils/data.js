@@ -11,7 +11,6 @@ import {
   videoReelsIcon,
   videoTranscriptIcon
 } from "./blockIcons";
-import blocks from "./blocks";
 import { videoPlayerBanner } from "../assets/banner";
 import { videoPlayerLogo } from "../assets/logo";
 
@@ -35,7 +34,6 @@ export const dashboardInfo = (info) => {
     uninstallNonce,
     deleteDataOnUninstall,
     adminUrl,
-    allBlocks: blocks,
     displayOurPlugins: false,
     media: {
       logo: videoPlayerLogo,
@@ -261,12 +259,8 @@ export const welcomeInfo = (adminUrl = "") => ({
       list: [
         "<strong>New:</strong> Add 3 new advanced video player blocks (React, Video.js, Vidstack) (Pro).",
         "<strong>Fix:</strong> Fixed build error.",
+        "<strong>Fix:</strong> Fixed multiple render issue.",
       ],
-    },
-    {
-      version: "1.0.6 - 20 Nov 24",
-      type: "update",
-      list: ["<strong>Fix:</strong> Fixed multiple render issue."],
     },
     {
       version: "1.0.5 - 8 Jan 24",

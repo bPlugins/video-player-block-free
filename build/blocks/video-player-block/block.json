@@ -136,20 +136,20 @@
   },
   "editorScript": [
     "file:./index.js",
-    "plyr"
+    "vpbp-plyr"
   ],
   "editorStyle": [
     "file:./index.css",
-    "plyr"
+    "vpbp-plyr"
   ],
   "script": "file:./iframe-init.js",
   "style": [
     "file:./view.css",
-    "plyr"
+    "vpbp-plyr"
   ],
   "render": "file:./render.php",
   "viewScript": [
     "file:./view.js",
-    "plyr"
+    "vpbp-plyr"
   ]
 }

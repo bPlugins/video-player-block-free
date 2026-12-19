@@ -248,10 +248,10 @@ export const welcomeInfo = (adminUrl = "") => ({
       version: "2.0.0 - 10 Jun 26",
       type: "new",
       list: [
-        "<strong>New:</strong> Added HLS (.m3u8) and DASH (.mpd) streaming support.",
-        "<strong>New:</strong> Added Mux video integration and external source support (Amazon S3, DigitalOcean Spaces, BunnyCDN).",
-        "<strong>New:</strong> Added lazy loading, preloading, and Google Cast / Chromecast support.",
-        "<strong>Improve:</strong> Improved player styling — custom aspect ratios, glassmorphism controls, advanced shadow and border options.",
+        "<strong>New:</strong> Added HLS (.m3u8) and DASH (.mpd) streaming support (Pro).",
+        "<strong>New:</strong> Added Mux video integration and external source support (Amazon S3, DigitalOcean Spaces, BunnyCDN) (Pro).",
+        "<strong>New:</strong> Added lazy loading, preloading, and Google Cast / Chromecast support (Cast is Pro).",
+        "<strong>Improve:</strong> Improved player styling — custom aspect ratios, glassmorphism controls, advanced shadow and border options (Pro).",
         "<strong>Improve:</strong> General performance improvements and bug fixes.",
       ],
     },
@@ -259,7 +259,7 @@ export const welcomeInfo = (adminUrl = "") => ({
       version: "1.0.6 - 20 Nov 24",
       type: "new",
       list: [
-        "<strong>New:</strong> Add 3 new advanced video player blocks (React, Video.js, Vidstack).",
+        "<strong>New:</strong> Add 3 new advanced video player blocks (React, Video.js, Vidstack) (Pro).",
         "<strong>Fix:</strong> Fixed build error.",
       ],
     },
@@ -312,12 +312,8 @@ export const welcomeInfo = (adminUrl = "") => ({
     "HLS (.m3u8) & DASH (.mpd) Streaming Support",
     "Mux Video Integration for High-Performance Playback",
     "External Media Sources (Amazon S3, DigitalOcean Spaces, BunnyCDN)",
-    "Custom Aspect Ratios (16:9, 4:3, 21:9 & custom)",
     "Glassmorphism Controls, Advanced Shadow & Border Options",
-    "Multiple Subtitle Tracks (VTT) & Playback Speeds (0.5x to 2x)",
-    "Lazy Loading, Preloading & Google Cast / Chromecast",
-    "Custom Border Radius & Player UI Styling",
-    "Show/Hide Specific Player Controls",
+    "Preloading & Google Cast / Chromecast",
   ],
 });
 

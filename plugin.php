@@ -26,15 +26,15 @@ if ($vpbp_pro_active) {
     // Switched on a moment ago: remember it, so the page after WordPress's redirect can say so.
     add_action( 'activated_plugin', static function ( $plugin ) {
         if ( plugin_basename( __FILE__ ) === $plugin ) {
-            set_transient( 'vpb_just_activated', 1, MINUTE_IN_SECONDS );
+            set_transient( 'vpbp_just_activated', 1, MINUTE_IN_SECONDS );
         }
     } );
 
     $vpbp_just_activated = false;
     add_action( 'admin_init', static function () use ( &$vpbp_just_activated ) {
         // Only then would WordPress say "Plugin activated." for a plugin that switches itself off.
-        if ( get_transient( 'vpb_just_activated' ) ) {
-            delete_transient( 'vpb_just_activated' );
+        if ( get_transient( 'vpbp_just_activated' ) ) {
+            delete_transient( 'vpbp_just_activated' );
             $vpbp_just_activated = true;
             unset( $_GET['activate'] );
         }

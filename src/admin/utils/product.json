@@ -32,6 +32,27 @@
         },
         {
           "title": "Supports standard MP4, WebM, and Ogg files."
+        },
+        {
+          "title": "Add multiple VTT subtitle tracks globally."
+        },
+        {
+          "title": "Granular speed control from 0.5x to 2.0x."
+        },
+        {
+          "title": "Advanced Rewind and Fast-Forward buttons."
+        },
+        {
+          "title": "Granular control button show/hide options."
+        },
+        {
+          "title": "Create players using flexible shortcodes."
+        },
+        {
+          "title": "Option to easily disable media downloads."
+        },
+        {
+          "title": "Autoplay toggle with desktop/mobile settings."
         }
       ]
     },
@@ -91,7 +112,7 @@
           "title": "Embed from Amazon S3, BunnyCDN & Spaces."
         },
         {
-          "title": "Customize player colors, borders & styling."
+          "title": "Glassmorphism controls, shadows & advanced border styling."
         },
         {
           "title": "Add multiple VTT subtitle tracks globally."

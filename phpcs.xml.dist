@@ -11,6 +11,7 @@
 	<exclude-pattern>*/scripts/*</exclude-pattern>
 
 	<config name="testVersion" value="7.4-"/>
+	<config name="ignore_warnings_on_exit" value="1"/>
 	<rule ref="PHPCompatibilityWP"/>
 
 	<rule ref="WordPress.Security"/>

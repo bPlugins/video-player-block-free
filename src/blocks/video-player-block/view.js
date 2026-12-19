@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { createRoot } from 'react-dom/client';
+import { __ } from '@wordpress/i18n';
 
 import './style.scss';
 import Style from './Components/Common/Style';
@@ -196,7 +197,7 @@ const RenderVideo = ({ attributes }) => {
 			) : (
 				/* eslint-disable-next-line react/no-unknown-property */
 				<video controls playsinline {...crossOriginProps} data-poster={poster} preload={lazyWait ? 'none' : 'metadata'} {...autoplayProps} {...mutedProps} ref={videoEl}>
-					Your browser does not support the video tag.
+					{__( "Your browser does not support the video tag.", "video-player-block" )}
 					<source src={source} type={`video/${getExtension(source) || 'mp4'}`} />
 					{captions?.map((cap, index) => cap.src ? (
 						<track key={index} kind='captions' src={cap.src} label={cap.label} srcLang={cap.srclang} default={!!cap.default} />

@@ -195,10 +195,10 @@ Build Tools Used: Webpack, Babel, PostCSS.
 
 This plugin uses the following third-party libraries:
 
-= Plyr 3.7.2 and 3.7.8 =
+= Plyr 3.7.8 =
 * Source / GitHub: https://github.com/sampotts/plyr
 * License: MIT - https://github.com/sampotts/plyr/blob/master/LICENSE.md
-* Purpose: Media player control wrapper for YouTube, Vimeo, and self-hosted HTML5 video files. Version 3.7.2 is bundled at `public/js/plyr.js`; version 3.7.8 is compiled into the block's JavaScript.
+* Purpose: Media player control wrapper for YouTube, Vimeo, and self-hosted HTML5 video files. Version 3.7.8 is bundled at `public/js/plyr.js` and `public/css/plyr.css`.
 
 = Other bundled libraries =
 * [React Router](https://github.com/remix-run/react-router) 7.18.7 - MIT License (compiled into the Help & Demos page script).

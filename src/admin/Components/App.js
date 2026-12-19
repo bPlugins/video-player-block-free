@@ -9,7 +9,6 @@ import Welcome from "../../../../bpl-tools/Admin/Welcome";
 import Demos from "./DemosNewTab";
 import Pricing from "../../../../bpl-tools/Admin/Pricing";
 import FeatureCompare from "../../../../bpl-tools/Admin/FeatureCompare";
-import Blocks from "./Blocks";
 import Layout from "./Layout";
 import Settings from "../../../../bpl-tools/Admin/Settings";
 import { demoInfo, pricingInfo, welcomeInfo } from "../utils/data";
@@ -39,8 +38,6 @@ const App = (props) => {
             path="feature-comparison"
             element={<FeatureCompare plans={["free", "pro"]} {...props} />}
           />
-
-          <Route path="blocks" element={<Blocks {...props} />} />
 
           <Route path="settings" element={<Settings {...props} ajaxAction="vpbpSaveUninstallOption" />} />
           <Route path="*" element={<Navigate to="/welcome" replace />} />

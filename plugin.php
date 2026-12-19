@@ -3,7 +3,7 @@
  * Plugin Name: Video Player Block
  * Plugin URI: https://bplugins.com/
  * Description: A Simple, accessible, Easy to Use & fully Customizable video player.
- * Version: 2.3.1
+ * Version: 2.3.2
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * Author: bPlugins
@@ -54,7 +54,7 @@ if ($vpbp_pro_active) {
 } else {
 
 // Constants
-define('VPBP_PLUGIN_VERSION', '2.3.1');
+define('VPBP_PLUGIN_VERSION', '2.3.2');
 define('VPBP_DIR_URL', plugin_dir_url(__FILE__));
 define('VPBP_PUBLIC_DIR', VPBP_DIR_URL . 'public/');
 define('VPBP_DIR_PATH', plugin_dir_path(__FILE__));
@@ -117,8 +117,8 @@ if (!class_exists('VPBPPlugin')) {
         // On the front end Plyr loads only with a player: the block lists it
         // in its block.json style and viewScript.
         public function registerAssets() {
-            wp_register_script('vpbp-plyr', VPBP_PUBLIC_DIR . 'js/plyr.js', [], '3.7.8', true);
-            wp_register_style('vpbp-plyr', VPBP_PUBLIC_DIR . 'css/plyr.css', [], '3.7.8');
+            wp_register_script('vpbp-plyr', VPBP_PUBLIC_DIR . 'js/plyr.js', [], '3.8.5', true);
+            wp_register_style('vpbp-plyr', VPBP_PUBLIC_DIR . 'css/plyr.css', [], '3.8.5');
         }
 
         // Editor: enqueue_block_assets so Plyr reaches the iframed canvas.

@@ -2,7 +2,7 @@
 Contributors: bplugins, abuhayat, himur98
 Tags: video player, video embed, html5 video, youtube video, video block
 Tested up to: 7.2
-Stable tag: 2.3.1
+Stable tag: 2.3.2
 Requires PHP: 7.4
 Requires at least: 6.5
 Donate link: https://www.buymeacoffee.com/abuhayat
@@ -205,10 +205,10 @@ Build Tools Used: Webpack, Babel, PostCSS.
 
 This plugin uses the following third-party libraries:
 
-= Plyr 3.7.8 =
+= Plyr 3.8.5 =
 * Source / GitHub: https://github.com/sampotts/plyr
 * License: MIT - https://github.com/sampotts/plyr/blob/master/LICENSE.md
-* Purpose: Media player control wrapper for YouTube, Vimeo, and self-hosted HTML5 video files. Version 3.7.8 is bundled at `public/js/plyr.js` and `public/css/plyr.css`.
+* Purpose: Media player control wrapper for YouTube, Vimeo, and self-hosted HTML5 video files. Version 3.8.5 is bundled at `public/js/plyr.js` and `public/css/plyr.css`.
 
 = Other bundled libraries =
 * [React Router](https://github.com/remix-run/react-router) 7.18.7 - MIT License (compiled into the Help & Demos page script).
@@ -237,7 +237,7 @@ This plugin uses the following third-party libraries:
 
 == Changelog ==
 
-= Unreleased =
+= 2.3.2 - 20 December 2026 =
 * Fix: Plyr no longer loads on pages that have no video player.
 * Fix: A Vimeo video with no poster no longer sends a broken image request in the editor.
 

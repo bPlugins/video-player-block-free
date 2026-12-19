@@ -22,8 +22,7 @@ jobs:
       - name: Run PHPCS
         run: |
           export PATH="$HOME/.composer/vendor/bin:$HOME/.config/composer/vendor/bin:$PATH"
-          phpcs --standard=PHPCompatibilityWP --extensions=php --ignore=build,node_modules,vendor,src --runtime-set testVersion 7.4- .
-          phpcs --standard=WordPress --sniffs=WordPress.Security,WordPress.DB.PreparedSQL,WordPress.DB.PreparedSQLPlaceholders,WordPress.WP.I18n,WordPress.WP.EnqueuedResources,WordPress.PHP.DiscouragedPHPFunctions,WordPress.PHP.DevelopmentFunctions --runtime-set text_domain video-player-block --extensions=php --ignore=build,node_modules,vendor,src .
+          phpcs
 
   plugin-check:
     name: Plugin Check
@@ -33,4 +32,5 @@ jobs:
       - uses: wordpress/plugin-check-action@v1
         with:
           slug: video-player-block
-          exclude-directories: 'src,scripts,node_modules,.github'
+          exclude-directories: 'src,scripts,tests,node_modules,.github'
+          exclude-files: '.eslintrc.js,.gitignore,.prettierrc'

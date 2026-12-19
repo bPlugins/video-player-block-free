@@ -3,7 +3,7 @@
 	"version": "2.3.1",
 	"description": "A Simple, accessible, Easy to Use & fully Customizable video player.",
 	"author": "bPlugins",
-	"license": "GPLv3",
+	"license": "GPL-3.0-or-later",
 	"main": "build/index.js",
 	"files": [
 		"build",

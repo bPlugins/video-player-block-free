@@ -54,7 +54,7 @@ if ($vpb_pro_active) {
 } else {
 
 // Constants
-define('VPBP_PLUGIN_VERSION', (isset($_SERVER['HTTP_HOST']) && $_SERVER['HTTP_HOST'] === 'localhost') ? time() : '2.3.1');
+define('VPBP_PLUGIN_VERSION', '2.3.1');
 define('VPBP_DIR_URL', plugin_dir_url(__FILE__));
 define('VPBP_PUBLIC_DIR', VPBP_DIR_URL . 'public/');
 define('VPBP_DIR_PATH', plugin_dir_path(__FILE__));
@@ -124,8 +124,8 @@ if (!class_exists('VPBPPlugin')) {
         // On the front end Plyr loads only with a player: the block lists it
         // in its block.json style and viewScript.
         public function registerAssets() {
-            wp_register_script('plyr', VPBP_PUBLIC_DIR . 'js/plyr.js', [], '3.7.2', true);
-            wp_register_style('plyr', VPBP_PUBLIC_DIR . 'css/plyr.css', [], '3.7.2');
+            wp_register_script('vpbp-plyr', VPBP_PUBLIC_DIR . 'js/plyr.js', [], '3.7.2', true);
+            wp_register_style('vpbp-plyr', VPBP_PUBLIC_DIR . 'css/plyr.css', [], '3.7.2');
         }
 
         // Editor: enqueue_block_assets so Plyr reaches the iframed canvas.
@@ -133,8 +133,8 @@ if (!class_exists('VPBPPlugin')) {
             if (!is_admin()) {
                 return;
             }
-            wp_enqueue_script('plyr');
-            wp_enqueue_style('plyr');
+            wp_enqueue_script('vpbp-plyr');
+            wp_enqueue_style('vpbp-plyr');
         }
 
         /**
@@ -144,8 +144,8 @@ if (!class_exists('VPBPPlugin')) {
          * and editor sidebar previews.
          */
         public function vpbpEnqueueBlockEditorAssets() {
-            wp_enqueue_script('plyr');
-            wp_enqueue_style('plyr');
+            wp_enqueue_script('vpbp-plyr');
+            wp_enqueue_style('vpbp-plyr');
 
             wp_add_inline_style(
                 'wp-block-editor',

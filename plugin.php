@@ -76,9 +76,6 @@ require_once VPBP_DIR_PATH . '/includes/plugin-links.php';
 // Black Friday sale: its facts, its submenu page, and its page container.
 require_once VPBP_DIR_PATH . '/includes/admin/Deal.php';
 
-// BFCM promotional banner and notice.
-require_once VPBP_DIR_PATH . '/includes/bfcm-notice.php';
-
 // Main plugin class
 if (!class_exists('VPBPPlugin')) {
     class VPBPPlugin {

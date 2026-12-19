@@ -1,4 +1,4 @@
-.vgb-shortcode-bar {
+.vpbp-shortcode-bar {
   display: flex;
   align-items: center;
   background: #f8f9fb;
@@ -8,7 +8,7 @@
   margin: 15px 0;
   border: 1px solid #f1f5f9;
 
-  .vgb-shortcode-input-group {
+  .vpbp-shortcode-input-group {
     display: flex;
     align-items: center;
     background: #fff;
@@ -36,7 +36,7 @@
       cursor: default;
     }
 
-    .vgb-copy-button {
+    .vpbp-copy-button {
       background: #eff6ff;
       color: #3b82f6;
       border: none;
@@ -58,7 +58,7 @@
         transform: scale(0.95);
       }
 
-      .vgb-tooltip {
+      .vpbp-tooltip {
         visibility: hidden;
         width: 140px;
         background-color: #1e293b;
@@ -92,7 +92,7 @@
         }
       }
 
-      &:hover .vgb-tooltip {
+      &:hover .vpbp-tooltip {
         visibility: visible;
         opacity: 1;
         transform: translateY(0);
@@ -100,7 +100,7 @@
     }
   }
 
-  .vgb-shortcode-label {
+  .vpbp-shortcode-label {
     font-size: 14px;
     color: #64748b;
     font-weight: 400;

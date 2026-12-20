@@ -38,7 +38,7 @@ export default () => ({
           title: __("Supports standard MP4, WebM, and Ogg files.", "video-player-block")
         },
         {
-          title: __("Add multiple VTT subtitle tracks globally.", "video-player-block")
+          title: __("Add multiple VTT subtitle tracks per player.", "video-player-block")
         },
         {
           title: __("Granular speed control from 0.5x to 2.0x.", "video-player-block")
@@ -113,10 +113,10 @@ export default () => ({
           title: __("Professional HLS .m3u8 streaming support.", "video-player-block")
         },
         {
-          title: __("Glassmorphism controls, shadows & advanced border styling.", "video-player-block")
+          title: __("Glassmorphism, shadow and border controls on the React engine.", "video-player-block")
         },
         {
-          title: __("Add multiple VTT subtitle tracks globally.", "video-player-block")
+          title: __("Add multiple VTT subtitle tracks per player.", "video-player-block")
         },
         {
           title: __("Granular speed control from 0.5x to 2.0x.", "video-player-block")

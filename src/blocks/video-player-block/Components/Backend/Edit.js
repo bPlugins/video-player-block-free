@@ -9,6 +9,7 @@ import { videoFitCss } from "../../utils/videoFit";
 import { posterFitCss } from "../../utils/posterFit";
 import {
   getExtension,
+  safePoster,
   isYoutube,
   isVimeo,
   getYoutubeId,
@@ -391,7 +392,7 @@ ${videoFitCss("", attributes.videoFit)}`;
                         : {})}
                       controls={hasControls}
                       loop={repeat}
-                      poster={poster}
+                      poster={safePoster(poster)}
                       preload="metadata"
                       style={{ width: "100%", display: "block" }}
                       {...autoplayProps}

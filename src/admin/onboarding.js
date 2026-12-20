@@ -1,8 +1,8 @@
 /**
  * First-run onboarding tours (Driver.js coach marks), shown once per user:
  *
- * - "cpt-editor" context: the Video Player CPT editor (a single locked video
- *   block) — how to fill it in and publish a reusable player.
+ * - "cpt-editor" context: the Video Player CPT editor (a single video
+ *   block): how to fill it in and publish a reusable player.
  * - "cpt-list" context: the All Video Players list — the Add New button and
  *   the Shortcode column you copy and paste into a post or page.
  * - "dashboard" context: the plugin's Help & Demos admin page — spotlights
@@ -193,7 +193,7 @@ const dashboardSteps = [
     popover: {
       title: __("3. Explore the demos", "video-player-block"),
       description: __(
-        "See every block in action before you use it: galleries, playlists, reels and more.",
+        "See live demos of the player and of the Pro blocks (galleries, playlists, reels).",
         "video-player-block",
       ),
       side: "bottom",

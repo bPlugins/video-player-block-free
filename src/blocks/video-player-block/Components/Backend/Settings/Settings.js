@@ -10,11 +10,7 @@ import {
 import HelpPanel from "../../../../../../../bpl-tools/Components/HelpPanel/HelpPanel";
 import { InlineMediaUpload } from "../../../../../../../bpl-tools/Components/MediaControl/MediaControl";
 import { ColorControl } from "../../../../../../../bpl-tools/Components/ColorControl/ColorControl";
-import {
-  pxUnit,
-  perUnit,
-  emUnit,
-} from "../../../../../../../bpl-tools/utils/options";
+import { pxUnit, perUnit, emUnit } from "../../../utils/units";
 import AdvertiseCard from "./AdvertiseCard";
 import { pricingUrl } from "../../../utils/data";
 import { isYoutube, isVimeo } from "../../../utils/functions";

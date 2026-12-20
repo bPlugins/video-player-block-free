@@ -26,7 +26,7 @@ const pot = path.join(root, 'languages', name + '.pot');
 const wp = process.platform === 'win32' ? 'wp.bat' : 'wp';
 const res = spawnSync(
 	wp,
-	['i18n', 'make-pot', '.', pot, '--exclude=build,node_modules,vendor,tests,languages,bin,scripts'],
+	['i18n', 'make-pot', '.', pot, '--slug=' + name, '--exclude=build,node_modules,vendor,tests,languages,bin,scripts'],
 	{ cwd: root, stdio: 'inherit', shell: true }
 );
 if (res.status !== 0) {

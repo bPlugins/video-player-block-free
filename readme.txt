@@ -193,11 +193,11 @@ Every release is tagged in the repository as vX.Y.Z, so the source of an install
 
 This plugin uses a build process to generate the production assets (JS/CSS) located in the `build/` directory. The human-readable source code is in the `src/` directory of the GitHub repository linked above.
 
-The plugin imports shared components from the bpl-tools repository (https://github.com/bPlugins/bpl-tools, version 2.0.2). Clone both repositories into the same parent folder, so `bpl-tools` sits next to the plugin folder.
+The plugin imports shared components from the bpl-tools repository (https://github.com/bPlugins/bpl-tools, version 3.1.2). Clone both repositories into the same parent folder, so `bpl-tools` sits next to the plugin folder.
 
 To build the plugin from source:
 1. Clone the plugin repository: https://github.com/bPlugins/video-player-block-free and check out the tag of the version you want, for example `git checkout v2.3.2`
-2. Clone bpl-tools next to it and check out its tag: `git checkout v2.0.2`. Do not run `npm install` in the `bpl-tools` folder
+2. Clone bpl-tools next to it and check out its tag: `git checkout v3.1.2`. Do not run `npm install` in the `bpl-tools` folder
 3. In the plugin folder, install dependencies: `npm ci`
 4. Run the build command: `npm run build`
 

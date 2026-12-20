@@ -28,8 +28,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 function vpbp_free_review_config() {
 	return array(
 		'name'    => 'Video Player Block',
-		// Optional: name of a function that is true for licensed (paying) sites, which are never asked.
-		'is_premium' => '',
 		'slug'    => 'video-player-block', // WordPress.org plugin slug.
 		'domain'  => 'video-player-block',
 		'option'  => 'vpbp_review_state',
@@ -132,10 +130,6 @@ function vpbp_free_review_notice() {
 	}
 
 	$cfg = vpbp_free_review_config();
-	if ( ! empty( $cfg['is_premium'] ) && is_callable( $cfg['is_premium'] ) && call_user_func( $cfg['is_premium'] ) ) {
-		return;
-	}
-
 	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
 	if ( ! $screen || ! in_array( $screen->id, $cfg['screens'], true ) ) {
 		return;

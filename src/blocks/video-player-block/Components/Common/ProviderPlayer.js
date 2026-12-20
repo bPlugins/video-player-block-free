@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { isYoutube } from "../../utils/functions";
+import { __, sprintf } from "@wordpress/i18n";
+import { isYoutube, safePoster } from "../../utils/functions";
 import {
   getProviderEmbedUrl,
   PROVIDER_IFRAME_ALLOW,
@@ -15,7 +16,7 @@ const ProviderPlayer = ({ attributes }) => {
   const { source, poster, autoplay, lazyLoad, ratio } = attributes;
   const showPosterFirst = Boolean(poster) && !autoplay;
   const [started, setStarted] = useState(!showPosterFirst);
-  const label = isYoutube(source) ? "YouTube video" : "Vimeo video";
+  const label = isYoutube(source) ? __("YouTube video", "video-player-block") : __("Vimeo video", "video-player-block");
 
   const src = getProviderEmbedUrl(attributes, { autoplay: showPosterFirst });
   if (!src) return null;
@@ -51,7 +52,7 @@ const ProviderPlayer = ({ attributes }) => {
         <button
           type="button"
           className="vpbProviderPlayer__poster"
-          aria-label={`Play ${label}`}
+          aria-label={sprintf(/* translators: %s: YouTube video or Vimeo video */ __("Play %s", "video-player-block"), label)}
           onClick={() => setStarted(true)}
           style={{
             position: "absolute",
@@ -68,7 +69,7 @@ const ProviderPlayer = ({ attributes }) => {
           }}>
           <img
             className="vpbProviderPlayer__poster-img"
-            src={poster}
+            src={safePoster(poster)}
             alt=""
             style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
           />

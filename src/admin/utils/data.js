@@ -262,7 +262,7 @@ export const welcomeInfo = (adminUrl = "") => ({
         "<strong>New:</strong> Added HLS (.m3u8) and DASH (.mpd) streaming support (Pro).",
         "<strong>New:</strong> Added Mux video integration and external source support (Amazon S3, DigitalOcean Spaces, BunnyCDN) (Pro).",
         "<strong>New:</strong> Added lazy loading (free), and preloading and Google Cast / Chromecast support (Pro).",
-        "<strong>Improve:</strong> Improved player styling: glassmorphism controls, advanced shadow and border options (Pro).",
+        "<strong>Improve:</strong> Improved player styling: glassmorphism, shadow and border controls on the React engine (Pro).",
         "<strong>Improve:</strong> General performance improvements and bug fixes.",
       ],
     },
@@ -318,7 +318,7 @@ export const welcomeInfo = (adminUrl = "") => ({
     __("7 Pro Blocks: Gallery, Playlist, Lightbox, Reels, Comparison, Testimonial & Transcript", "video-player-block"),
     __("HLS (.m3u8) & DASH (.mpd) Streaming Support", "video-player-block"),
     __("Mux Video Integration for High-Performance Playback", "video-player-block"),
-    __("Glassmorphism Controls, Advanced Shadow & Border Options", "video-player-block"),
+    __("Glassmorphism, Shadow & Border Controls on the React Engine", "video-player-block"),
     __("Google Cast / Chromecast", "video-player-block"),
   ],
 });

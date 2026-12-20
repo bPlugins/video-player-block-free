@@ -89,7 +89,11 @@ if (!class_exists('VPBPPlugin')) {
         /**
          * Set a flag so we know a redirect is needed on the next admin page load.
          */
-        public function onActivation() {
+        public function onActivation( $network_wide = false ) {
+            // Only the first single-site activation redirects.
+            if ( $network_wide || get_option( 'vpbp_redirected_once' ) ) {
+                return;
+            }
             update_option( 'vpbp_activation_redirect', true );
         }
 
@@ -102,6 +106,11 @@ if (!class_exists('VPBPPlugin')) {
             }
 
             delete_option( 'vpbp_activation_redirect' );
+            update_option( 'vpbp_redirected_once', true );
+
+            if ( ! current_user_can( 'manage_options' ) || is_network_admin() ) {
+                return;
+            }
 
             // Don't redirect on bulk activate or WP-CLI.
             // phpcs:ignore WordPress.Security.NonceVerification.Recommended
@@ -143,8 +152,8 @@ if (!class_exists('VPBPPlugin')) {
             wp_add_inline_style(
                 'wp-block-editor',
                 '
-                .dashicons-categories-icon,
-                .dashicons.dashicons-media-video.categories-icon {
+                .dashicons-vpbp-categories-icon,
+                .dashicons.dashicons-media-video.vpbp-categories-icon {
                     color: #136EF5 !important;
                 }
                 '
@@ -168,7 +177,7 @@ add_filter('block_categories_all', function ($categories, $post) {
     array_unshift($categories, [
         'slug'  => 'vpbpblocks',
         'title' => __('Video Player Block', 'video-player-block'),
-        'icon' => 'categories-icon dashicons dashicons-media-video',
+        'icon' => 'vpbp-categories-icon dashicons dashicons-media-video',
     ]);
     return $categories;
 }, 10, 2);
@@ -180,24 +189,5 @@ add_filter('upload_mimes', function ($mimes) {
     $mimes['vtt'] = 'text/vtt';
     return $mimes;
 });
-
-// Some servers sniff a .vtt file as plain text, which fails the extension check.
-// Accept it only for users who can upload, when the site allows vtt, and when the
-// file really starts with the WEBVTT header.
-add_filter('wp_check_filetype_and_ext', function ($data, $file, $filename, $mimes) {
-    if (!empty($data['ext']) && !empty($data['type'])) {
-        return $data;
-    }
-    if ('vtt' !== strtolower(pathinfo($filename, PATHINFO_EXTENSION)) || empty($mimes['vtt']) || !current_user_can('upload_files')) {
-        return $data;
-    }
-    $head = is_readable($file) ? file_get_contents($file, false, null, 0, 16) : '';
-    $head = preg_replace('/^\xEF\xBB\xBF/', '', (string) $head);
-    if (0 === strpos($head, 'WEBVTT')) {
-        $data['ext']  = 'vtt';
-        $data['type'] = 'text/vtt';
-    }
-    return $data;
-}, 10, 4);
 
 }

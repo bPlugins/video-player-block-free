@@ -19,7 +19,7 @@
           "title": "Show or hide basic video player controls."
         },
         {
-          "title": "Desktop and mobile autoplay/mute options."
+          "title": "Autoplay and Start Muted switches."
         },
         {
           "title": "Lightweight player with fast page loading."
@@ -50,9 +50,6 @@
         },
         {
           "title": "Option to easily disable media downloads."
-        },
-        {
-          "title": "Autoplay toggle with desktop/mobile settings."
         }
       ]
     },
@@ -107,9 +104,6 @@
         },
         {
           "title": "Professional HLS .m3u8 streaming support."
-        },
-        {
-          "title": "Embed from Amazon S3, BunnyCDN & Spaces."
         },
         {
           "title": "Glassmorphism controls, shadows & advanced border styling."

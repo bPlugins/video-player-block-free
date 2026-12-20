@@ -33,6 +33,25 @@ if (res.status !== 0) {
 	process.exit(res.status || 1);
 }
 
+// 1b. The shared bpl-tools sources sit next to the plugin and are compiled into it.
+// Their calls have no text domain in the source (the build adds it), so any domain is read.
+const tools = path.resolve(root, '..', 'bpl-tools');
+if (fs.existsSync(tools)) {
+	// The second run has no plugin header, so the first run's header is put back after it.
+	const header = fs.readFileSync(pot, 'utf8').split(/\r?\n\r?\n/)[0];
+	const resTools = spawnSync(
+		wp,
+		['i18n', 'make-pot', '"' + tools + '"', '"' + pot + '"', '--domain=' + name, '--ignore-domain', '--merge', '--exclude=node_modules,build,vendor,tests,languages,bin,scripts'],
+		{ cwd: root, stdio: 'inherit', shell: true }
+	);
+	if (resTools.status !== 0) {
+		process.exit(resTools.status || 1);
+	}
+	const merged = fs.readFileSync(pot, 'utf8').split(/\r?\n\r?\n/);
+	merged[0] = header;
+	fs.writeFileSync(pot, merged.join('\n\n'));
+}
+
 // 2. The JS files that ship in build/ (skip icon libraries and licence files).
 const built = [];
 const walk = (dir) => {
@@ -104,6 +123,7 @@ const unescapePo = (lines) => {
 const entries = fs.readFileSync(pot, 'utf8').split(/\r?\n\r?\n/);
 let matched = 0;
 let fallback = 0;
+let dropped = 0;
 const out = entries.map((entry) => {
 	const lines = entry.split(/\r?\n/);
 	const idAt = lines.findIndex((l) => l.startsWith('msgid '));
@@ -133,8 +153,16 @@ const out = entries.map((entry) => {
 		kept.splice(at < 0 ? kept.length : at, 0, '#: ' + [...files].join(' '));
 	} else {
 		fallback++;
+		// A plain string that no built file uses and no PHP file uses is dead. Plural and
+		// context strings are kept: their text is not the literal before the domain.
+		const hasOther = kept.some((l) => l.startsWith('#: '));
+		const special = lines.some((l) => l.startsWith('msgid_plural ') || l.startsWith('msgctxt '));
+		if (!hasOther && !special) {
+			dropped++;
+			return null;
+		}
 	}
 	return kept.join('\n');
 });
-fs.writeFileSync(pot, out.join('\n\n'));
-console.log('make-pot.js: ' + matched + ' strings tied to build files, ' + fallback + ' without a build reference');
+fs.writeFileSync(pot, out.filter((e) => e !== null).join('\n\n'));
+console.log('make-pot.js: ' + matched + ' strings tied to build files, ' + fallback + ' without a build reference, ' + dropped + ' dead strings dropped');

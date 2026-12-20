@@ -28,7 +28,7 @@ const dropGoogleFontImports = {
 
 // bpl-tools' editor stylesheet has generic rules that would restyle other plugins and the
 // core editor: the .mt10 / .gap0 style spacing classes, a full-width block rule, a dashicon
-// rule and a rule on the core editor canvas. Here they are limited to this plugin's own panels
+// rule and a rule on the core editor canvas, and an icon colour rule. Here they are limited to this plugin's own panels
 // and blocks, and the canvas rule is dropped (bpl-tools is untouched).
 const OWN_PANELS = ":is(.block-editor-block-inspector, .components-popover, .components-modal__frame)";
 const scopeBplToolsStyles = {
@@ -44,6 +44,10 @@ const scopeBplToolsStyles = {
       }
       const selectors = node.selectors.map((selector) => {
         if (selector === ".edit-post-visual-editor .editor-styles-wrapper") {
+          return null;
+        }
+        // This plugin has no such icon; the rule would recolour other plugins' block icons
+        if (selector.includes("bPlBlockIcon")) {
           return null;
         }
         if (/^\.(gap|mt|mb|ml|mr)\d+$/.test(selector)) {
@@ -98,6 +102,12 @@ const rules = [
     enforce: "pre",
     use: path.resolve(__dirname, "scripts/text-domain-loader.js"),
   },
+  {
+    test: /bpl-tools[\\/].*\.jsx?$/,
+    exclude: /node_modules/,
+    enforce: "pre",
+    use: path.resolve(__dirname, "scripts/wording-loader.js"),
+  },
 ];
 // wp.org wants every PHP file to stop direct access, the generated *.asset.php
 // files too, so each one gets the ABSPATH check in front of its return.
@@ -128,6 +138,11 @@ class AssetPhpGuard {
 module.exports = {
   ...defaultConfig,
   module: { ...defaultConfig.module, rules },
+  // bpl-tools sits outside the plugin: its imports resolve from the plugin's own node_modules
+  resolve: {
+    ...defaultConfig.resolve,
+    modules: [path.resolve(__dirname, "node_modules"), "node_modules"],
+  },
   entry: {
     ...defaultConfig.entry(),
     "admin/dashboard": "./src/admin/dashboard.js",

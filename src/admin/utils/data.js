@@ -28,7 +28,7 @@ export const dashboardInfo = (info) => {
     name: "Video Player Block",
     displayName: "Video Player Block - Embed and Play Videos in Custom Player",
     description:
-      "Enhance your WordPress site with professional video player blocks. Embed YouTube, Vimeo, or self-hosted videos with extensive customization. The Pro version unlocks 3 advanced engines (React, Video.js, and Vidstack), 7 Pro blocks (Gallery, Playlist, Lightbox, Reels, Comparison, Testimonial Card, and Transcript), plus HLS/DASH streaming and Mux integration.",
+      "Enhance your WordPress site with professional video player blocks. Embed YouTube, Vimeo, or self-hosted videos with extensive customization. The Pro version adds 3 advanced engines (React, Video.js, and Vidstack), 7 Pro blocks (Gallery, Playlist, Lightbox, Reels, Comparison, Testimonial Card, and Transcript), plus HLS/DASH streaming and Mux integration.",
     slug,
     version,
     uninstallNonce,
@@ -185,11 +185,23 @@ export const welcomeInfo = (adminUrl = "") => ({
   // Changelogs — each list item starts with <strong>Type:</strong> for badges
   changelogs: [
     {
+      version: "2.3.2 - 20 Dec 26",
+      type: "update",
+      list: [
+        "<strong>Security:</strong> A color saved in a block's Accent Color can no longer run a script in the editor.",
+        "<strong>Security:</strong> Video, poster and caption links are checked before they are shown, and the shortcode only shows Video Player posts.",
+        "<strong>Update:</strong> Removed the bundled Freemius SDK, so there is no opt-in screen.",
+        "<strong>Update:</strong> Removed the offers page.",
+        "<strong>Update:</strong> Plyr 3.8.5 is bundled and loads only on pages that have a video player.",
+        "<strong>Tweak:</strong> The admin dashboard makes no remote calls and installs no plugins.",
+        "<strong>Fix:</strong> The Help & Demos page opens only after the first activation.",
+      ],
+    },
+    {
       version: "2.3.1 - 2 Dec 26",
       type: "update",
       list: [
         "<strong>Tweak:</strong> Added an offers page to the plugin menu.",
-        "<strong>Update:</strong> Removed the bundled Freemius SDK, so there is no opt-in screen.",
       ],
     },
     {
@@ -249,7 +261,7 @@ export const welcomeInfo = (adminUrl = "") => ({
         "<strong>New:</strong> Added HLS (.m3u8) and DASH (.mpd) streaming support (Pro).",
         "<strong>New:</strong> Added Mux video integration and external source support (Amazon S3, DigitalOcean Spaces, BunnyCDN) (Pro).",
         "<strong>New:</strong> Added lazy loading, preloading, and Google Cast / Chromecast support (Cast is Pro).",
-        "<strong>Improve:</strong> Improved player styling — custom aspect ratios, glassmorphism controls, advanced shadow and border options (Pro).",
+        "<strong>Improve:</strong> Improved player styling — glassmorphism controls, advanced shadow and border options (Pro).",
         "<strong>Improve:</strong> General performance improvements and bug fixes.",
       ],
     },
@@ -305,9 +317,8 @@ export const welcomeInfo = (adminUrl = "") => ({
     "7 Pro Blocks: Gallery, Playlist, Lightbox, Reels, Comparison, Testimonial & Transcript",
     "HLS (.m3u8) & DASH (.mpd) Streaming Support",
     "Mux Video Integration for High-Performance Playback",
-    "External Media Sources (Amazon S3, DigitalOcean Spaces, BunnyCDN)",
     "Glassmorphism Controls, Advanced Shadow & Border Options",
-    "Preloading & Google Cast / Chromecast",
+    "Google Cast / Chromecast",
   ],
 });
 

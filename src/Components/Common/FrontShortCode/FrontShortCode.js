@@ -14,13 +14,13 @@ const FrontShortCode = ({ postType, shortCode, currentPostType }) => {
       input.select();
       navigator.clipboard.writeText(shortCode).then(() => {
         if (tooltip.current) {
-          tooltip.current.innerHTML = __(
+          tooltip.current.textContent = __(
             "Copied Successfully!",
             "video-player-block",
           );
           setTimeout(() => {
             if (tooltip.current) {
-              tooltip.current.innerHTML = __(
+              tooltip.current.textContent = __(
                 "Copy To Clipboard",
                 "video-player-block",
               );

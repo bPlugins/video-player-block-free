@@ -1,3 +1,4 @@
+import { __ } from "@wordpress/i18n";
 import {
   HashRouter as Router,
   Routes,
@@ -12,6 +13,12 @@ import FeatureCompare from "../../../../bpl-tools/Admin/FeatureCompare";
 import Layout from "./Layout";
 import Settings from "../../../../bpl-tools/Admin/Settings";
 import { demoInfo, pricingInfo, welcomeInfo } from "../utils/data";
+
+// What uninstall.php really deletes
+const cleanupItems = [
+  __("All Video Player posts and their data", "video-player-block"),
+  __("Plugin settings and options", "video-player-block"),
+];
 
 const App = (props) => {
   const { adminUrl } = props;
@@ -39,7 +46,7 @@ const App = (props) => {
             element={<FeatureCompare plans={["free", "pro"]} {...props} />}
           />
 
-          <Route path="settings" element={<Settings {...props} ajaxAction="vpbpSaveUninstallOption" />} />
+          <Route path="settings" element={<Settings {...props} ajaxAction="vpbpSaveUninstallOption" cleanupItems={cleanupItems} />} />
           <Route path="*" element={<Navigate to="/welcome" replace />} />
         </Route>
       </Routes>

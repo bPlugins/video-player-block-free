@@ -336,9 +336,7 @@ const CanvasEmbedFrame = ({
           (viewCssUrl ? `<link rel="stylesheet" href="${viewCssUrl}">` : "") +
           `<style>${css}</style></head><body>` +
           `<div id="sprite-plyr" hidden style="display:none">${PLYR_SPRITE}</div>` +
-          `<div class="wp-block-vpb-video" style="width:100%;height:100%;position:relative;overflow:visible!important;"><div class="vpbVideoPlayer" style="width:100%;height:100%;container-type:inline-size;position:relative;overflow:hidden;"><div class="videoWrapper" style="width:100%;height:100%;position:relative;"><div id="vpb-stage" style="position:relative;width:100%;height:100%;overflow:hidden;${
-            accentRef.current ? `--plyr-color-main:${accentRef.current};` : ""
-          }"><div id="vpb-target" data-plyr-provider="${escapeHtmlAttr(
+          `<div class="wp-block-vpb-video" style="width:100%;height:100%;position:relative;overflow:visible!important;"><div class="vpbVideoPlayer" style="width:100%;height:100%;container-type:inline-size;position:relative;overflow:hidden;"><div class="videoWrapper" style="width:100%;height:100%;position:relative;"><div id="vpb-stage" style="position:relative;width:100%;height:100%;overflow:hidden;"><div id="vpb-target" data-plyr-provider="${escapeHtmlAttr(
             provider,
           )}" data-plyr-embed-id="${escapeHtmlAttr(
             embedId,
@@ -348,6 +346,8 @@ const CanvasEmbedFrame = ({
       );
       frameDoc.close();
       stage = frameDoc.getElementById("vpb-stage");
+      // Set through the style API, never written into the markup
+      if (stage && accentRef.current) stage.style.setProperty("--plyr-color-main", accentRef.current);
     }
 
     const start = () => {

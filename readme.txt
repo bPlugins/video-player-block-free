@@ -168,11 +168,13 @@ Nothing is sent anywhere when you install or activate the plugin. The admin font
 
 = YouTube (Google) =
 * **Player and thumbnail** (`https://www.youtube.com`, `https://www.youtube-nocookie.com`, `https://i.ytimg.com`): only for YouTube videos you add. When a page with a YouTube video loads (with Lazy Load on, when the player scrolls into view), the visitor's browser loads the player from YouTube with the video ID and, if you did not set a poster image, the video thumbnail. YouTube receives the visitor's IP address and browser details. In the editor, the thumbnail is loaded from YouTube by its video ID.
+* **In the block editor**: when a block with a YouTube video is shown, the player and its script load for anyone editing the post, and YouTube receives the video ID.
 * Terms: [YouTube Terms of Service](https://www.youtube.com/t/terms). Privacy: [Google Privacy Policy](https://policies.google.com/privacy).
 
 = Vimeo =
 * **Player** (`https://player.vimeo.com`): only for Vimeo videos you add. When a page with a Vimeo video loads (with Lazy Load on, when the player scrolls into view), the visitor's browser loads the player from Vimeo with the video ID, and Vimeo receives the visitor's IP address and browser details.
 * **Player script and poster lookup** (`https://player.vimeo.com/api/player.js`, `https://vimeo.com/api/oembed.json`): the Vimeo player script is loaded together with the player for Vimeo videos, and the player can ask Vimeo's oEmbed endpoint for the video thumbnail by video URL when no poster is set.
+* **In the block editor**: when a block with a Vimeo video is shown, the player and its script load for anyone editing the post, and Vimeo receives the video ID.
 * Terms: [Vimeo Terms of Service](https://vimeo.com/terms). Privacy: [Vimeo Privacy Policy](https://vimeo.com/privacy).
 
 = Plugin dashboard (Help & Demos) =
@@ -238,12 +240,19 @@ This plugin uses the following third-party libraries:
 == Changelog ==
 
 = 2.3.2 - 20 December 2026 =
-* Fix: Plyr no longer loads on pages that have no video player.
+* Security: A color saved in a block's Accent Color can no longer run a script in the editor.
+* Security: Video, poster and caption links are checked before they are shown, and the shortcode only shows Video Player posts.
+* Update: Removed the bundled Freemius SDK, so there is no opt-in screen.
+* Update: Removed the offers page.
+* Update: Plyr 3.8.5 is bundled and loads only on pages that have a video player.
+* Tweak: The admin dashboard makes no remote calls and installs no plugins.
+* Tweak: Added prefixed shortcode tags. The old ones keep working.
+* Tweak: The plugin says why it turns itself off next to the Pro plugin, and uninstall keeps your data while Pro is installed.
+* Fix: The Help & Demos page opens only after the first activation.
 * Fix: A Vimeo video with no poster no longer sends a broken image request in the editor.
 
 = 2.3.1 - 2 December 2026 =
 * Tweak: Added an offers page to the plugin menu.
-* Update: Removed the bundled Freemius SDK, so there is no opt-in screen.
 
 = 2.3.0 - 24 November 2026 =
 * New: Video Fit (Fit / Fill), Poster Fit (Cover / Contain) and Poster Position (Top / Center / Bottom) as picture buttons.

@@ -34,7 +34,7 @@ class CustomColumn {
 			$shortcode = sprintf( '[vpbp_video_player id=%d]', $post_id );
 			printf(
 				'<div class="bPlAdminShortcode" id="bPlAdminShortcode-%s">
-					<input value="%s" onclick="copyBPlAdminShortcode(\'%s\')" readonly>
+					<input value="%s" onclick="vpbpCopyShortcode(\'%s\')" readonly>
 					<span class="tooltip">%s</span>
 				</div>',
 				esc_attr( $post_id ),

@@ -3,13 +3,13 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Video Player Block 2.3.2\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bscratch-vpb\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/video-player-block\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-20T09:08:28+00:00\n"
+"POT-Creation-Date: 2026-12-20T10:40:24+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: video-player-block\n"
@@ -202,23 +202,23 @@ msgid "Rate ★★★★★"
 msgstr ""
 
 #. translators: %s: plugin name
-#: includes/review-notice.php:167
+#: includes/review-notice.php:161
 msgid "Enjoying %s?"
 msgstr ""
 
-#: includes/review-notice.php:172
+#: includes/review-notice.php:166
 msgid "A short review on WordPress.org helps other people find the plugin and tells us what to improve. It takes about a minute."
 msgstr ""
 
-#: includes/review-notice.php:175
+#: includes/review-notice.php:169
 msgid "Leave a review"
 msgstr ""
 
-#: includes/review-notice.php:176
+#: includes/review-notice.php:170
 msgid "Maybe later"
 msgstr ""
 
-#: includes/review-notice.php:177
+#: includes/review-notice.php:171
 msgid "I already did / don't show again"
 msgstr ""
 
@@ -331,6 +331,26 @@ msgstr ""
 msgid "Our Plugins"
 msgstr ""
 
+#: build/admin/dashboard.js
+msgid "Welcome"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Demos"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Pricing"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Feature Comparison"
+msgstr ""
+
+#: build/admin/dashboard.js build/blocks/video-player-block/index.js
+msgid "Settings"
+msgstr ""
+
 #: build/admin/onboarding.js
 msgid "A reusable video player"
 msgstr ""
@@ -432,7 +452,7 @@ msgid "3. Explore the demos"
 msgstr ""
 
 #: build/admin/onboarding.js
-msgid "See every block in action before you use it: galleries, playlists, reels and more."
+msgid "See live demos of the player and of the Pro blocks (galleries, playlists, reels)."
 msgstr ""
 
 #: build/admin/onboarding.js
@@ -656,7 +676,7 @@ msgid "Mux Video Integration for High-Performance Playback"
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "Glassmorphism Controls, Advanced Shadow & Border Options"
+msgid "Glassmorphism, Shadow & Border Controls on the React Engine"
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -752,7 +772,7 @@ msgid "Supports standard MP4, WebM, and Ogg files."
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "Add multiple VTT subtitle tracks globally."
+msgid "Add multiple VTT subtitle tracks per player."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -788,7 +808,7 @@ msgid "Professional HLS .m3u8 streaming support."
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "Glassmorphism controls, shadows & advanced border styling."
+msgid "Glassmorphism, shadow and border controls on the React engine."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -949,10 +969,6 @@ msgstr ""
 
 #: build/blocks/video-player-block/index.js
 msgid "CC Button"
-msgstr ""
-
-#: build/admin/dashboard.js build/blocks/video-player-block/index.js
-msgid "Settings"
 msgstr ""
 
 #: build/blocks/video-player-block/index.js
@@ -1123,6 +1139,19 @@ msgstr ""
 
 #: build/blocks/video-player-block/index.js
 msgid "Unit"
+msgstr ""
+
+#: build/blocks/video-player-block/view.js
+msgid "YouTube video"
+msgstr ""
+
+#: build/blocks/video-player-block/view.js
+msgid "Vimeo video"
+msgstr ""
+
+#. translators: %s: YouTube video or Vimeo video
+#: build/blocks/video-player-block/view.js
+msgid "Play %s"
 msgstr ""
 
 #: build/blocks/video-player-block/index.js build/blocks/video-player-block/view.js
@@ -1320,11 +1349,19 @@ msgid "Free vs Pro at a glance"
 msgstr ""
 
 #: build/admin/dashboard.js
+msgid "Want the Pro features?"
+msgstr ""
+
+#: build/admin/dashboard.js
 msgid "Upgrade to Pro and get every feature, future updates, and priority support — backed by a 14 days money-back guarantee."
 msgstr ""
 
 #: build/admin/dashboard.js
 msgid "Get Pro now →"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "See what Pro adds to the free plugin."
 msgstr ""
 
 #. translators: %d: Number of Pro-only features.
@@ -1392,10 +1429,6 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "/yr"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Pricing"
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -1788,39 +1821,11 @@ msgid "%s Pro features"
 msgstr ""
 
 #: build/blocks/video-player-block/index.js
-msgid "Default"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Scroll"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Top Left"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Top Right"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Bottom Left"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
 msgid "Custom"
 msgstr ""
 
 #: build/blocks/video-player-block/index.js
-msgid "Gradient"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
 msgid "Color:"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Solid"
 msgstr ""
 
 #: build/blocks/video-player-block/index.js
@@ -1911,219 +1916,10 @@ msgstr ""
 msgid "Apply"
 msgstr ""
 
-#: build/blocks/video-player-block/index.js
-msgid "Normal"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "None"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Hover"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Dashed"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Dotted"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Double"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Groove"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Inset"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Outset"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Ridge"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "All Sides"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Right"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Left"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Top Bottom"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Top Right Bottom"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Top Right Left"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Top Bottom Left"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Right Bottom"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Right Left"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Right Bottom Left"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Rose Pink"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Sky Blue"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Sunset Orange"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Emerald Green"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Lavender Red"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Violet Purple"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Hidden"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Visible"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Fade Up"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Fade Down"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Fade Left"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Fade Right"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Fade Up Left"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Fade Up Right"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Fade Down Left"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Fade Down Right"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Flip Left"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Flip Right"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Flip Up"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Flip Down"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Zoom In"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Zoom In Up"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Zoom In Down"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Zoom In Left"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Zoom In Right"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Zoom Out"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Zoom Out Up"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Zoom Out Down"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Zoom Out Right"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Zoom Out Left"
-msgstr ""
-
-
 #: build/admin/dashboard.js
 msgid "Get %s Pro"
 msgstr ""
 
 #: build/admin/dashboard.js
 msgid "Yes. You can upgrade any time from your account."
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Want more from the player?"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "See what Pro adds."
 msgstr ""

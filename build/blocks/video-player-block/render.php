@@ -33,9 +33,9 @@ if ( '' === trim( (string) ( $attributes['source'] ?? '' ) ) ) {
 }
 $vpbp_id    = wp_unique_id( 'vpbpVideoPlayer-' );
 
-static $vpbp_plyr_sprite_rendered = false;
-if ( ! $vpbp_plyr_sprite_rendered ) {
-    $vpbp_plyr_sprite_rendered = true;
+// One sprite per page. A static here is reset on every render because this file is included each time.
+if ( empty( $GLOBALS['vpbp_plyr_sprite_rendered'] ) ) {
+    $GLOBALS['vpbp_plyr_sprite_rendered'] = true;
     $vpbp_sprite_file = VPBP_DIR_PATH . 'public/images/plyr.svg';
     if ( file_exists( $vpbp_sprite_file ) ) {
         // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- trusted local Plyr SVG sprite

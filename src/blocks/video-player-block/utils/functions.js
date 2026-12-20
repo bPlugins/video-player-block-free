@@ -9,7 +9,7 @@ export const controlsHandler = (controls) => {
 };
 
 // Poster images: web URLs, inline images and site paths only (never javascript: and the like).
-export const safePoster = (url) => (typeof url === 'string' && /^(https?://|data:image/|/(?!/))/i.test(url.trim()) ? url : '');
+export const safePoster = (url) => (typeof url === 'string' && /^(https?:\/\/|data:image\/|\/(?!\/))/i.test(url.trim()) ? url : '');
 
 export const getExtension = (fileName) => fileName ? fileName.substring(fileName.lastIndexOf('.') + 1) : '';
 

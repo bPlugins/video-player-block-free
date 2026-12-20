@@ -38,8 +38,9 @@ function vpbp_free_review_config() {
 		'delay'   => 7 * DAY_IN_SECONDS,
 		'snooze'  => 30 * DAY_IN_SECONDS,
 		'max_later' => 3,
-		// Same key in every bPlugins plugin, on purpose.
-		'cooldown_option' => 'bpl_review_cooldown_until',
+		// Same key in every bPlugins plugin, on purpose. The old key is still read, never deleted.
+		'cooldown_option' => 'bplugins_review_cooldown_until',
+		'cooldown_legacy' => 'bpl_review_cooldown_until',
 		'cooldown'        => 14 * DAY_IN_SECONDS,
 	);
 }
@@ -147,11 +148,12 @@ function vpbp_free_review_notice() {
 	}
 
 	// One request at a time across bPlugins plugins, and a pause after any answer.
-	if ( $now < (int) get_option( $cfg['cooldown_option'], 0 ) || ! empty( $GLOBALS['bpl_review_notice_shown'] ) ) {
+	$cooldown = max( (int) get_option( $cfg['cooldown_option'], 0 ), (int) get_option( $cfg['cooldown_legacy'], 0 ) );
+	if ( $now < $cooldown || ! empty( $GLOBALS['bplugins_review_notice_shown'] ) ) {
 		return;
 	}
 	// Shared flag on purpose: only one bPlugins plugin shows its review notice per page.
-	$GLOBALS['bpl_review_notice_shown'] = true; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
+	$GLOBALS['bplugins_review_notice_shown'] = true; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 
 	$link = function ( $action ) use ( $cfg ) {
 		return esc_url( wp_nonce_url( add_query_arg( $cfg['param'], $action ), $cfg['param'] . '_' . $action ) );

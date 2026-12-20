@@ -433,11 +433,9 @@ ${videoFitCss("", attributes.videoFit)}`;
 };
 
 export default withSelect((select) => {
-  const { getCurrentPostId, getCurrentPostType } = select("core/editor");
+  const editor = select("core/editor");
   return {
-    currentPostId:
-      getCurrentPostId() || select("core").getEditedPostAttribute("id"),
-    currentPostType:
-      getCurrentPostType() || select("core").getEditedPostAttribute("type"),
+    currentPostId: editor?.getCurrentPostId?.(),
+    currentPostType: editor?.getCurrentPostType?.(),
   };
 })(Edit);

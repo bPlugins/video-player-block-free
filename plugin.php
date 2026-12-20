@@ -158,13 +158,14 @@ class VPBP_Free_Plugin {
             '
         );
 
-        $handle = 'vpbp-video-player-block-editor-script';
-        wp_set_script_translations($handle, 'video-player-block', VPBP_DIR_PATH . 'languages'); 
+        // The block registers its editor script from block.json under this generated handle.
+        $handle = generate_block_asset_handle( 'vpb/video', 'editorScript', 0 );
+        wp_set_script_translations( $handle, 'video-player-block', VPBP_DIR_PATH . 'languages' );
 
-        wp_add_inline_script( 'vpbp-video-player-block-editor-script', sprintf(
-					'const vpbpPricingUrl = %s;',
-					wp_json_encode( admin_url( 'edit.php?post_type=video-player-block&page=vpbp-help-demo#pricing' ) )
-				), 'before' );
+        wp_add_inline_script( $handle, sprintf(
+            'const vpbpPricingUrl = %s;',
+            wp_json_encode( admin_url( 'edit.php?post_type=video-player-block&page=vpbp-help-demo#/pricing' ) )
+        ), 'before' );
 
     }
 }

@@ -19,7 +19,7 @@ function vpbp_forget_old_freemius_sdk() {
 		}
 		update_option( 'fs_active_plugins', $fs );
 	}
-	update_option( 'vpbp_sdk_entry_cleaned', 1, true );
+	update_option( 'vpbp_sdk_entry_cleaned', 1, false );
 }
 if ( is_admin() ) {
 	add_action( 'admin_init', 'vpbp_forget_old_freemius_sdk' );

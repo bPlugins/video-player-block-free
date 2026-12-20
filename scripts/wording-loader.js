@@ -9,6 +9,7 @@ const REPLACEMENTS = {
 	"Remove barriers and unlock premium features.": "Video Player Pro adds more players and blocks.",
 	"Go %s Pro & Unlock Everything!": "Get %s Pro",
 	"Ready to unlock everything?": "Want more from the player?",
+	"Yes - you can upgrade any time from your account. We prorate the difference automatically.": "Yes. You can upgrade any time from your account.",
 	"See exactly what unlocks when you upgrade.": "See what Pro adds.",
 	"Unlock More with Plugin Pro!": "See what Pro adds",
 	"Unlock Now": "See Pro",

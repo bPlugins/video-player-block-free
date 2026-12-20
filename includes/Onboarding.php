@@ -3,7 +3,7 @@
  * First-run onboarding tours (Driver.js coach marks).
  *
  * Three contexts, each shown once per user:
- * - "cpt-editor": the Video Player CPT editor (fill the locked block then publish
+ * - "cpt-editor": the Video Player CPT editor (set up the video block, then publish
  *                 a reusable player)
  * - "cpt-list":   the All Video Players list (Add New + copy the shortcode)
  * - "dashboard":  the plugin's Help & Demos admin page (section walkthrough)

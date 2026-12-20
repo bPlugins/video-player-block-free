@@ -312,7 +312,7 @@ function vpbp_register_patterns() {
 		'description' => __( 'A tutorial or course lesson, with Restart, Rewind and Fast-forward switched on so a viewer can go back over a step.', 'video-player-block' ),
 		'keywords'    => array( 'lesson', 'course', 'tutorial', 'lms', 'training' ),
 		'content'     => vpbp_pattern_group(
-			vpbp_pattern_heading( __( 'Lesson 3 — Building your first layout', 'video-player-block' ), 2, false )
+			vpbp_pattern_heading( __( 'Lesson 3: Building your first layout', 'video-player-block' ), 2, false )
 			. vpbp_pattern_paragraph( __( 'Nine minutes. By the end you will have a page you can publish.', 'video-player-block' ), false )
 			. vpbp_pattern_spacer( 16 )
 			. vpbp_pattern_block(
@@ -349,8 +349,8 @@ function vpbp_register_patterns() {
 			)
 			. vpbp_pattern_spacer( 24 )
 			. '<!-- wp:quote --><blockquote class="wp-block-quote">'
-			. '<!-- wp:paragraph --><p>' . esc_html__( 'We replaced three plugins with this one, and the pages load faster than they did before.', 'video-player-block' ) . '</p><!-- /wp:paragraph -->'
-			. '<cite>' . esc_html__( 'Emily Watson — Head of Operations, Meridian', 'video-player-block' ) . '</cite>'
+			. '<!-- wp:paragraph --><p>' . esc_html__( 'Write what your customer said about you here.', 'video-player-block' ) . '</p><!-- /wp:paragraph -->'
+			. '<cite>' . esc_html__( 'Customer name, role and company', 'video-player-block' ) . '</cite>'
 			. '</blockquote><!-- /wp:quote -->'
 		),
 	);
@@ -361,7 +361,7 @@ function vpbp_register_patterns() {
 		'description' => __( 'A video episode with the title, date and show notes beneath it, and Picture-in-Picture on so a listener can keep it running while they read.', 'video-player-block' ),
 		'keywords'    => array( 'podcast', 'episode', 'show notes', 'interview' ),
 		'content'     => vpbp_pattern_group(
-			vpbp_pattern_heading( __( 'Episode 14 — Shipping on Fridays', 'video-player-block' ), 2, false )
+			vpbp_pattern_heading( __( 'Episode 14: Shipping on Fridays', 'video-player-block' ), 2, false )
 			. vpbp_pattern_paragraph( __( '6 September 2026 · 48 minutes', 'video-player-block' ), false )
 			. vpbp_pattern_spacer( 16 )
 			. vpbp_pattern_block(
@@ -381,9 +381,9 @@ function vpbp_register_patterns() {
 			. vpbp_pattern_spacer( 24 )
 			. vpbp_pattern_heading( __( 'In this episode', 'video-player-block' ), 3, false )
 			. '<!-- wp:list --><ul class="wp-block-list">'
-			. '<li>' . esc_html__( '02:10 — Why the deploy freeze never worked', 'video-player-block' ) . '</li>'
-			. '<li>' . esc_html__( '14:45 — What we measure instead', 'video-player-block' ) . '</li>'
-			. '<li>' . esc_html__( '31:20 — The rollback that changed our minds', 'video-player-block' ) . '</li>'
+			. '<li>' . esc_html__( '02:10 - Why the deploy freeze never worked', 'video-player-block' ) . '</li>'
+			. '<li>' . esc_html__( '14:45 - What we measure instead', 'video-player-block' ) . '</li>'
+			. '<li>' . esc_html__( '31:20 - The rollback that changed our minds', 'video-player-block' ) . '</li>'
 			. '</ul><!-- /wp:list -->'
 		),
 	);

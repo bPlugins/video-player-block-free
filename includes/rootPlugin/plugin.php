@@ -2,12 +2,11 @@
 
 if (!defined('ABSPATH')) exit;
 
-if( !class_exists( 'VPBP_VideoPlayer' ) ){
-    class VPBP_VideoPlayer{
-        function __construct(){
-            $this -> loaded_classes();
-        }
-        function loaded_classes(){
+class VPBP_Free_VideoPlayer{
+    function __construct(){
+        $this -> loaded_classes();
+    }
+    function loaded_classes(){
 			require_once VPBP_DIR_PATH . 'includes/rootPlugin/inc/Init.php';
 			require_once VPBP_DIR_PATH . 'includes/rootPlugin/inc/Enqueue.php';
 			require_once VPBP_DIR_PATH . 'includes/rootPlugin/inc/AdminMenu.php';
@@ -23,6 +22,5 @@ if( !class_exists( 'VPBP_VideoPlayer' ) ){
 			new VPBP\ShortCode();
 			new VPBP\CustomColumn();
 		}
-    }
-    new VPBP_VideoPlayer();
 }
+new VPBP_Free_VideoPlayer();

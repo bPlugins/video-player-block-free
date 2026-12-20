@@ -2,11 +2,8 @@
 /**
  * First-run onboarding tours (Driver.js coach marks).
  *
- * Five contexts, each shown once per user:
- * - "adminmenu":  the main WP Dashboard (sidebar menu orientation)
- * - "editor":     the block editor on a normal post/page (insert → customize
- *                 → publish walkthrough)
- * - "cpt-editor": the Video Player CPT editor (fill the locked block → publish
+ * Three contexts, each shown once per user:
+ * - "cpt-editor": the Video Player CPT editor (fill the locked block then publish
  *                 a reusable player)
  * - "cpt-list":   the All Video Players list (Add New + copy the shortcode)
  * - "dashboard":  the plugin's Help & Demos admin page (section walkthrough)
@@ -23,8 +20,6 @@ class VPBP_Onboarding {
 	const CPT = 'video-player-block';
 
 	const USER_META = [
-		'adminmenu'  => 'vpbp_onboarding_adminmenu_dismissed',
-		'editor'     => 'vpbp_onboarding_dismissed',
 		'cpt-editor' => 'vpbp_onboarding_cpteditor_dismissed',
 		'cpt-list'   => 'vpbp_onboarding_cptlist_dismissed',
 		'dashboard'  => 'vpbp_onboarding_dashboard_dismissed',
@@ -38,7 +33,7 @@ class VPBP_Onboarding {
 
 	// Tours about the plugin's admin pages and menu are for the site owner: other
 	// roles cannot open Help & Demos.
-	private const ADMIN_ONLY = [ 'adminmenu', 'dashboard' ];
+	private const ADMIN_ONLY = [ 'dashboard' ];
 
 	private function should_show( $type ) {
 		if ( ! current_user_can( in_array( $type, self::ADMIN_ONLY, true ) ? 'manage_options' : 'edit_posts' ) ) return false;
@@ -117,7 +112,7 @@ class VPBP_Onboarding {
 			'methods'             => 'POST',
 			'callback'            => function ( $request ) {
 				$type = $request->get_param( 'context' );
-				if ( ! isset( self::USER_META[ $type ] ) ) $type = 'editor';
+				if ( ! isset( self::USER_META[ $type ] ) ) $type = 'cpt-editor';
 				update_user_meta( get_current_user_id(), self::USER_META[ $type ], 1 );
 				return rest_ensure_response( [ 'success' => true ] );
 			},
@@ -128,7 +123,7 @@ class VPBP_Onboarding {
 				'context' => [
 					'type'    => 'string',
 					'enum'    => array_keys( self::USER_META ),
-					'default' => 'editor',
+					'default' => 'cpt-editor',
 				],
 			],
 		] );

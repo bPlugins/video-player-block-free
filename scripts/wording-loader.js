@@ -12,6 +12,12 @@ const REPLACEMENTS = {
 	"See exactly what unlocks when you upgrade.": "See what Pro adds.",
 	"Unlock More with Plugin Pro!": "See what Pro adds",
 	"Unlock Now": "See Pro",
+	// Free dashboard: the Overview badge always says Free, and its upgrade link goes to the
+	// Pricing tab (a bare #pricing never matched a route of the hash router).
+	"`planBadge ${isPremium ? 'isPro' : 'isFree'}`": "'planBadge isFree'",
+	"{isPremium && crownIcon}": "",
+	"{isPremium ? __('Pro Plan') : __('Free Plan')}": "{__('Free Plan')}",
+	"href='#pricing'": "href='#/pricing'",
 };
 
 module.exports = function wordingLoader(source) {

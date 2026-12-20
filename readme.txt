@@ -180,7 +180,7 @@ Nothing is sent anywhere when you install or activate the plugin. The admin font
 = Plugin dashboard (Help & Demos) =
 They make no requests on their own: the plans and features on the Pricing pages ship with the plugin. The sites below are opened only when you click a link to them. No data about your site is sent.
 * **Live demos** (`https://bblockswp.com`): only on the **Demos** tab, after you click a demo. The demo page opens in a new browser tab on bPlugins' demo site. [Privacy Policy](https://bplugins.com/privacy-policy/).
-* **Freemius checkout** (`https://checkout.freemius.com`): only when you click a Buy button on the **Pricing** tab. The checkout opens from Freemius, and what you enter there goes to Freemius. That page loads Freemius scripts and may use Google Analytics, set by Freemius. [Terms](https://freemius.com/terms/), [Privacy Policy](https://freemius.com/privacy/).
+* **Freemius checkout** (`https://checkout.freemius.com`): only when you click a Buy or Get Pro button on the **Pricing** or **Feature Comparison** tab. The checkout opens from Freemius, and what you enter there goes to Freemius. That page loads Freemius scripts and may use Google Analytics, set by Freemius. [Terms](https://freemius.com/terms/), [Privacy Policy](https://freemius.com/privacy/).
 
 == Source Code ==
 
@@ -191,7 +191,7 @@ Every release is tagged in the repository as vX.Y.Z, so the source of an install
 
 == Build Process ==
 
-This plugin uses a build process to generate the production assets (JS/CSS) located in the `build/` directory. The human-readable source code is available in the `src/` directory.
+This plugin uses a build process to generate the production assets (JS/CSS) located in the `build/` directory. The human-readable source code is in the `src/` directory of the GitHub repository linked above.
 
 The plugin imports shared components from the bpl-tools repository (https://github.com/bPlugins/bpl-tools, version 2.0.2). Clone both repositories into the same parent folder, so `bpl-tools` sits next to the plugin folder.
 
@@ -213,10 +213,9 @@ This plugin uses the following third-party libraries:
 * Purpose: Media player control wrapper for YouTube, Vimeo, and self-hosted HTML5 video files. Version 3.8.5 is bundled at `public/js/plyr.js` and `public/css/plyr.css`.
 
 = Other bundled libraries =
-* [React Router](https://github.com/remix-run/react-router) 7.18.7 - MIT License (compiled into the Help & Demos page script).
-* [driver.js](https://github.com/kamranahmedse/driver.js) 1.6.0 - MIT License (compiled into the onboarding tour script).
+* [React Router](https://github.com/remix-run/react-router) 7.18.8 - MIT License (compiled into the Help & Demos page script).
+* [driver.js](https://github.com/kamranahmedse/driver.js) 1.14.0 - MIT License (compiled into the onboarding tour script).
 * [dnd kit](https://github.com/clauderic/dnd-kit) 6.3.1 - MIT License (compiled into the block editor script, used for drag and drop sorting).
-* [Immer](https://github.com/immerjs/immer) - MIT License (compiled into the block editor script).
 
 = Fonts and sample video =
 * [Roboto](https://github.com/googlefonts/roboto-3-classic) and [Lato](https://www.latofonts.com/) fonts - SIL Open Font License 1.1 (bundled in `public/fonts` for the plugin's admin screens).

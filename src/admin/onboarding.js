@@ -134,7 +134,7 @@ const cptListSteps = [
     },
   },
   {
-    element: firstMatch([".bPlAdminShortcode", "#shortcode"]),
+    element: firstMatch([".vpbp-admin-shortcode", "#shortcode"]),
     popover: {
       title: __("2. Copy the shortcode", "video-player-block"),
       description: __(
@@ -178,11 +178,11 @@ const dashboardSteps = [
     },
   },
   {
-    element: firstMatch(['.bPlDashboardNav a[href="#/blocks"]']),
+    element: firstMatch(['.bPlDashboardNav a[href="#/pricing"]']),
     popover: {
-      title: __("2. Manage your blocks", "video-player-block"),
+      title: __("2. Pricing and comparison", "video-player-block"),
       description: __(
-        "Turn individual blocks on or off. Disabled blocks disappear from the editor's inserter, keeping it tidy if you only use a few.",
+        "See what the free plugin includes and what Pro adds.",
         "video-player-block",
       ),
       side: "bottom",
@@ -216,7 +216,7 @@ const dashboardSteps = [
       title: __("Ready to build", "video-player-block"),
       description:
         __(
-          "Now open any page or post and insert your first video block — the editor has its own quick tour waiting.",
+          "Now open any page or post and insert your first video block.",
           "video-player-block",
         ) +
         ' <a href="https://bplugins.com/docs/video-player-block/" target="_blank" rel="noreferrer">' +

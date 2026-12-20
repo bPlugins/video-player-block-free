@@ -39,10 +39,3 @@
 		color: var(--bpl-dashboard-content-color);
 	}
 }
-
-// Blocks page: bpl-tools fills every block icon (`fill: … !important`), which
-// turns our outline icons (_shared/blockIcon.js) into solid blue boxes. Keep
-// them outlined, same as the Demos page and the editor inserter.
-.dashboardBlocks .block .icon svg.vpb-block-icon {
-	fill: none !important;
-}

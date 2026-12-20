@@ -85,6 +85,9 @@
           "title": "Show or hide basic video player controls."
         },
         {
+          "title": "Autoplay and Start Muted switches."
+        },
+        {
           "title": "Desktop and mobile autoplay/mute options."
         },
         {

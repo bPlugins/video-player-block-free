@@ -30,19 +30,26 @@ const dropGoogleFontImports = {
 // core editor: the .mt10 / .gap0 style spacing classes, a full-width block rule, a dashicon
 // rule and a rule on the core editor canvas, and an icon colour rule. Here they are limited to this plugin's own panels
 // and blocks, and the canvas rule is dropped (bpl-tools is untouched).
-const OWN_PANELS = ":is(.block-editor-block-inspector, .components-popover, .components-modal__frame)";
+// Rules for the Pro badge, the header upgrade button and the sale and inspector-info boxes are
+// dropped too: this plugin renders none of them.
+const OWN_PANELS = ":is(.vpb-inspector, .bPlDropdownPopover, .vpb-advertise)";
+const UNUSED_SELECTOR = /\.(planBadge\.isPro|bPlButton\.upgrade|onSale|bPlInspectorInfo|bPlNowEditing)\b/;
 const scopeBplToolsStyles = {
   postcssPlugin: "scope-bpl-tools-styles",
   Once(root, { result }) {
     const file = String(root.source?.input?.file || result.opts?.from || "");
-    if (!/bpl-tools[\\/]Components[\\/]style\.scss/.test(file)) {
+    if (!/bpl-tools[\\/].*\.scss$/.test(file)) {
       return;
     }
+    const isEditorStyles = /bpl-tools[\\/]Components[\\/]style\.scss/.test(file);
     root.each((node) => {
       if (node.type !== "rule") {
         return;
       }
-      const selectors = node.selectors.map((selector) => {
+      const selectors = node.selectors.filter((selector) => !UNUSED_SELECTOR.test(selector)).map((selector) => {
+        if (!isEditorStyles) {
+          return selector;
+        }
         if (selector === ".edit-post-visual-editor .editor-styles-wrapper") {
           return null;
         }
@@ -70,6 +77,23 @@ const scopeBplToolsStyles = {
   },
 };
 
+// driver.js names a keyframe "animate-fade-in", which another plugin's stylesheet could also use.
+const renameDriverKeyframes = {
+  postcssPlugin: "rename-driver-keyframes",
+  Once(root, { result }) {
+    const file = String(root.source?.input?.file || result.opts?.from || "");
+    if (!/driver\.js[\\/]/.test(file)) {
+      return;
+    }
+    root.walkAtRules("keyframes", (rule) => {
+      if (rule.params === "animate-fade-in") rule.params = "vpbp-driver-fade-in";
+    });
+    root.walkDecls(/^animation(-name)?$/, (decl) => {
+      decl.value = decl.value.replace(/\banimate-fade-in\b/g, "vpbp-driver-fade-in");
+    });
+  },
+};
+
 const withFontImportsDropped = (loader) => {
   if (typeof loader !== "object" || !loader.loader?.includes("postcss-loader")) {
     return loader;
@@ -81,7 +105,7 @@ const withFontImportsDropped = (loader) => {
       ...loader.options,
       postcssOptions: {
         ...postcssOptions,
-        plugins: [...(postcssOptions.plugins || []), dropGoogleFontImports, scopeBplToolsStyles],
+        plugins: [...(postcssOptions.plugins || []), dropGoogleFontImports, scopeBplToolsStyles, renameDriverKeyframes],
       },
     },
   };

@@ -3,6 +3,7 @@ import { PLYR_SPRITE, ensurePlyrSprite } from "../../utils/sprite";
 import { applyLivePlayback, setupEmbedResetOnEnd } from "../../utils/config";
 import useSelectBlockOnClick from "../../utils/useSelectBlockOnClick";
 import { applyEmbedCaptions, embedCaptionParams } from "../../utils/embedCaptions";
+import { safeColor } from "../../../../Components/Common/utils/cssValue";
 
 /*
  * Free copy of the Pro plugin's _shared/media/CanvasEmbedFrame.js. The only
@@ -181,8 +182,8 @@ const CanvasEmbedFrame = ({
   // rebuilding the player (the frame document is only written once, so a new
   // colour used to stay invisible until reload). The first write reads it from
   // accentRef.
-  const accentRef = useRef(accentColor);
-  accentRef.current = accentColor;
+  const accentRef = useRef(safeColor(accentColor));
+  accentRef.current = safeColor(accentColor);
   useEffect(() => {
     let stage = null;
     try {
@@ -191,7 +192,8 @@ const CanvasEmbedFrame = ({
       /* frame not reachable yet */
     }
     if (!stage) return;
-    if (accentColor) stage.style.setProperty("--plyr-color-main", accentColor);
+    const accent = safeColor(accentColor);
+    if (accent) stage.style.setProperty("--plyr-color-main", accent);
     else stage.style.removeProperty("--plyr-color-main");
   }, [accentColor]);
 

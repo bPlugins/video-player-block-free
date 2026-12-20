@@ -3,20 +3,20 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Video Player Block 2.3.2\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/video-player-block\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bscratch-vpb\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-20T02:24:06+00:00\n"
+"POT-Creation-Date: 2026-12-20T08:26:42+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: video-player-block\n"
 
 #. Plugin Name of the plugin
 #: plugin.php
-#: plugin.php:179
+#: plugin.php:177
 msgid "Video Player Block"
 msgstr ""
 
@@ -202,23 +202,23 @@ msgid "Rate ★★★★★"
 msgstr ""
 
 #. translators: %s: plugin name
-#: includes/review-notice.php:166
+#: includes/review-notice.php:165
 msgid "Enjoying %s?"
 msgstr ""
 
-#: includes/review-notice.php:171
+#: includes/review-notice.php:170
 msgid "A short review on WordPress.org helps other people find the plugin and tells us what to improve. It takes about a minute."
 msgstr ""
 
-#: includes/review-notice.php:174
+#: includes/review-notice.php:173
 msgid "Leave a review"
 msgstr ""
 
-#: includes/review-notice.php:175
+#: includes/review-notice.php:174
 msgid "Maybe later"
 msgstr ""
 
-#: includes/review-notice.php:176
+#: includes/review-notice.php:175
 msgid "I already did / don't show again"
 msgstr ""
 
@@ -322,100 +322,16 @@ msgstr ""
 msgid "Plugin settings and options"
 msgstr ""
 
-#: build/admin/onboarding.js
-msgid "Welcome to Video Player Block 🎬"
+#: build/admin/dashboard.js
+msgid "Toggle navigation"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Our Plugins"
 msgstr ""
 
 #: build/admin/onboarding.js
-msgid "You now have 1 video player block. Take the 30-second tour to see where everything lives."
-msgstr ""
-
-#: build/admin/onboarding.js
-msgid "1. Insert a video block"
-msgstr ""
-
-#: build/admin/onboarding.js
-msgid "Click this + button and search for “video”, or browse the “Video Player Block” category. You can also type / in an empty paragraph."
-msgstr ""
-
-#: build/admin/onboarding.js
-msgid "2. Add your video"
-msgstr ""
-
-#: build/admin/onboarding.js
-msgid "The block lands here on the canvas. Paste a YouTube, Vimeo or direct video URL — or upload a file from your Media Library."
-msgstr ""
-
-#: build/admin/onboarding.js
-msgid "3. Customize it"
-msgstr ""
-
-#: build/admin/onboarding.js
-msgid "With the block selected, open Settings here. The General tab holds content and behavior; the Style tab holds colors, typography and effects."
-msgstr ""
-
-#: build/admin/onboarding.js
-msgid "4. Publish & see it live"
-msgstr ""
-
-#: build/admin/onboarding.js
-msgid "Preview first if you like, then Publish and click “View Page” — the player renders on your site's frontend with all your styling."
-msgstr ""
-
-#: build/admin/onboarding.js
-msgid "You're all set ✅"
-msgstr ""
-
-#: build/admin/onboarding.js
-msgid "That's the whole flow: insert, customize, publish."
-msgstr ""
-
-#: build/admin/onboarding.js
-msgid "Read the documentation"
-msgstr ""
-
-#: build/admin/onboarding.js
-msgid "Video Player Block is ready 🎬"
-msgstr ""
-
-#: build/admin/onboarding.js
-msgid "You've installed and activated the plugin. Here's where to go next — a quick look at your admin menu."
-msgstr ""
-
-#: build/admin/onboarding.js
-msgid "1. Add video to a post"
-msgstr ""
-
-#: build/admin/onboarding.js
-msgid "Open Posts to create or edit a blog post. Video Player blocks work in any post."
-msgstr ""
-
-#: build/admin/onboarding.js
-msgid "2. …or a page"
-msgstr ""
-
-#: build/admin/onboarding.js
-msgid "Pages work exactly the same way — both use the block editor where the video blocks live."
-msgstr ""
-
-#: build/admin/onboarding.js
-msgid "3. The Video Player menu"
-msgstr ""
-
-#: build/admin/onboarding.js
-msgid "The plugin lives here. Hover it to reach “Help & Demos” — manage which blocks are enabled, browse demos, and open plugin settings."
-msgstr ""
-
-#: build/admin/onboarding.js
-msgid "That's the map ✅"
-msgstr ""
-
-#: build/admin/onboarding.js
-msgid "Open a post or page and insert your first video block — the editor has its own quick tour waiting."
-msgstr ""
-
-#: build/admin/onboarding.js
-msgid "A reusable video player 🎬"
+msgid "A reusable video player"
 msgstr ""
 
 #: build/admin/onboarding.js
@@ -447,7 +363,7 @@ msgid "Give it a title and Publish. Then go to “All Video Players” — each 
 msgstr ""
 
 #: build/admin/onboarding.js
-msgid "Next: grab the shortcode ✅"
+msgid "Next: grab the shortcode"
 msgstr ""
 
 #: build/admin/onboarding.js
@@ -455,7 +371,7 @@ msgid "In All Video Players, copy this player's [vpbp_video_player id=…] short
 msgstr ""
 
 #: build/admin/onboarding.js
-msgid "Your Video Players library 🎬"
+msgid "Your Video Players library"
 msgstr ""
 
 #: build/admin/onboarding.js
@@ -479,7 +395,7 @@ msgid "Each player shows a shortcode in this column — click it to copy [vpbp_v
 msgstr ""
 
 #: build/admin/onboarding.js
-msgid "3. Paste it anywhere ✅"
+msgid "3. Paste it anywhere"
 msgstr ""
 
 #: build/admin/onboarding.js
@@ -487,7 +403,7 @@ msgid "Edit any post or page, add a Shortcode block (or paste into a paragraph),
 msgstr ""
 
 #: build/admin/onboarding.js
-msgid "Your Video Player Block dashboard 🎬"
+msgid "Your Video Player Block dashboard"
 msgstr ""
 
 #: build/admin/onboarding.js
@@ -503,11 +419,11 @@ msgid "Switch between sections here — each opens below without leaving the pag
 msgstr ""
 
 #: build/admin/onboarding.js
-msgid "2. Manage your blocks"
+msgid "2. Pricing and comparison"
 msgstr ""
 
 #: build/admin/onboarding.js
-msgid "Turn individual blocks on or off. Disabled blocks disappear from the editor's inserter, keeping it tidy if you only use a few."
+msgid "See what the free plugin includes and what Pro adds."
 msgstr ""
 
 #: build/admin/onboarding.js
@@ -527,11 +443,15 @@ msgid "Site-wide plugin options live here, like whether to remove all plugin dat
 msgstr ""
 
 #: build/admin/onboarding.js
-msgid "Ready to build ✅"
+msgid "Ready to build"
 msgstr ""
 
 #: build/admin/onboarding.js
-msgid "Now open any page or post and insert your first video block — the editor has its own quick tour waiting."
+msgid "Now open any page or post and insert your first video block."
+msgstr ""
+
+#: build/admin/onboarding.js
+msgid "Read the documentation"
 msgstr ""
 
 #: build/admin/onboarding.js
@@ -556,6 +476,22 @@ msgstr ""
 
 #: build/blocks/video-player-block/index.js
 msgid "Upload or paste a video URL to get started"
+msgstr ""
+
+#: build/blocks/video-player-block/index.js
+msgid "Recommended"
+msgstr ""
+
+#: build/blocks/video-player-block/index.js
+msgid "Go for Pro Plan"
+msgstr ""
+
+#: build/blocks/video-player-block/index.js
+msgid "Video Player Pro adds more players and blocks."
+msgstr ""
+
+#: build/blocks/video-player-block/index.js
+msgid "Get Pro Access"
 msgstr ""
 
 #: build/blocks/video-player-block/index.js
@@ -951,10 +887,6 @@ msgstr ""
 msgid "Lifetime"
 msgstr ""
 
-#: build/blocks/video-player-block/index.js
-msgid "Get Support"
-msgstr ""
-
 #: build/admin/dashboard.js
 msgid "Included"
 msgstr ""
@@ -1123,22 +1055,6 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "Not included"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Plugin from bPlugins"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Toggle navigation"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Our Plugins"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Upgrade Pro"
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -1517,10 +1433,6 @@ msgid "Plugin active"
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "Pro Plan"
-msgstr ""
-
-#: build/admin/dashboard.js
 msgid "Free Plan"
 msgstr ""
 
@@ -1680,26 +1592,6 @@ msgstr ""
 
 #: build/blocks/video-player-block/index.js
 msgid "None"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Stuck!! Get Support"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "If you are facing any issues, please contact us."
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Recommended"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Go for Pro Plan"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Get Pro Access"
 msgstr ""
 
 #: build/blocks/video-player-block/index.js
@@ -1892,4 +1784,17 @@ msgstr ""
 
 #: build/blocks/video-player-block/index.js
 msgid "Zoom Out Left"
+msgstr ""
+
+
+#: build/admin/dashboard.js
+msgid "Get %s Pro"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Want more from the player?"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "See what Pro adds."
 msgstr ""

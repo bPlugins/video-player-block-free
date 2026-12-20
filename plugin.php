@@ -180,12 +180,4 @@ add_filter('block_categories_all', function ($categories, $post) {
     return $categories;
 }, 10, 2);
 
-// Allow uploading WebVTT caption files (.vtt) to the media library so authors
-// can pick subtitle tracks for the Video Player block. WordPress omits this
-// mime type by default, which otherwise blocks the upload.
-add_filter('upload_mimes', function ($mimes) {
-    $mimes['vtt'] = 'text/vtt';
-    return $mimes;
-});
-
 }

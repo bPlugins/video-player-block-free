@@ -6,7 +6,7 @@ import {
   Navigate,
 } from "react-router-dom";
 
-import Welcome from "../../../../bpl-tools/Admin/Welcome";
+import Welcome from "./Welcome";
 import Demos from "./DemosNewTab";
 import Pricing from "../../../../bpl-tools/Admin/Pricing";
 import FeatureCompare from "../../../../bpl-tools/Admin/FeatureCompare";

@@ -3,10 +3,14 @@ import { videoFitCss } from '../../utils/videoFit';
 import { posterFitCss } from '../../utils/posterFit';
 import { sanitizeStyleTag } from '../../../../Components/Common/utils/sanitizeStyleTag';
 import { cssSafeAttributes } from '../../../../Components/Common/utils/cssSafeAttributes';
+import { safeColor, safeLength } from '../../../../Components/Common/utils/cssValue';
 
 const Style = ({ attributes: rawAttributes, id }) => {
 	const attributes = cssSafeAttributes(rawAttributes);
-	const { width, radius, accentColor, posterFit, posterPosition, videoFit } = attributes;
+	const { posterFit, posterPosition, videoFit } = attributes;
+	const width = safeLength(attributes.width, "100%");
+	const radius = safeLength(attributes.radius, "0px");
+	const accentColor = safeColor(attributes.accentColor);
 
 	return (
     <style

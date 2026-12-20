@@ -33,9 +33,9 @@ class CustomColumn {
 		if ( 'shortcode' === $column_name && shortcode_exists( 'vpbp_video_player' ) ) {
 			$shortcode = sprintf( '[vpbp_video_player id=%d]', $post_id );
 			printf(
-				'<div class="bPlAdminShortcode" id="bPlAdminShortcode-%s">
+				'<div class="vpbp-admin-shortcode" id="vpbp-admin-shortcode-%s">
 					<input value="%s" onclick="vpbpCopyShortcode(\'%s\')" readonly>
-					<span class="tooltip">%s</span>
+					<span class="vpbp-tooltip">%s</span>
 				</div>',
 				esc_attr( $post_id ),
 				esc_attr( $shortcode ),

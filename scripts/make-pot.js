@@ -164,5 +164,25 @@ const out = entries.map((entry) => {
 	}
 	return kept.join('\n');
 });
-fs.writeFileSync(pot, out.filter((e) => e !== null).join('\n\n'));
-console.log('make-pot.js: ' + matched + ' strings tied to build files, ' + fallback + ' without a build reference, ' + dropped + ' dead strings dropped');
+const kept = out.filter((e) => e !== null);
+
+// 5. Texts that only exist in the build (the wording loader writes them in while bundling).
+const known = new Set();
+for (const entry of kept) {
+	const lines = entry.split(/\r?\n/);
+	const at = lines.findIndex((l) => l.startsWith('msgid '));
+	if (at < 0) continue;
+	const idLines = [lines[at].replace(/^msgid /, '')];
+	for (let j = at + 1; j < lines.length && lines[j].startsWith('"'); j++) idLines.push(lines[j]);
+	known.add(unescapePo(idLines));
+}
+const escapePo = (t) => t.split(BS).join(BS + BS).split('"').join(BS + '"').split('\n').join(BS + 'n').split('\t').join(BS + 't');
+let added = 0;
+for (const [text, files] of usedBy) {
+	if (!text.trim() || known.has(text)) continue;
+	kept.push('#: ' + [...files].join(' ') + '\nmsgid "' + escapePo(text) + '"\nmsgstr ""');
+	added++;
+}
+
+fs.writeFileSync(pot, kept.join('\n\n'));
+console.log('make-pot.js: ' + matched + ' strings tied to build files, ' + fallback + ' without a build reference, ' + dropped + ' dead strings dropped, ' + added + ' build-only strings added');

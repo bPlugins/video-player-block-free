@@ -1,3 +1,4 @@
+import { __ } from "@wordpress/i18n";
 import {
   videoPlayerIcon,
   reactVideoPlayerIcon,
@@ -28,7 +29,7 @@ export const dashboardInfo = (info) => {
     name: "Video Player Block",
     displayName: "Video Player Block - Embed and Play Videos in Custom Player",
     description:
-      "Enhance your WordPress site with professional video player blocks. Embed YouTube, Vimeo, or self-hosted videos with extensive customization. The Pro version adds 3 advanced engines (React, Video.js, and Vidstack), 7 Pro blocks (Gallery, Playlist, Lightbox, Reels, Comparison, Testimonial Card, and Transcript), plus HLS/DASH streaming and Mux integration.",
+      __("Enhance your WordPress site with professional video player blocks. Embed YouTube, Vimeo, or self-hosted videos with extensive customization. The Pro version adds 3 advanced engines (React, Video.js, and Vidstack), 7 Pro blocks (Gallery, Playlist, Lightbox, Reels, Comparison, Testimonial Card, and Transcript), plus HLS/DASH streaming and Mux integration.", "video-player-block"),
     slug,
     version,
     uninstallNonce,
@@ -55,7 +56,7 @@ export const dashboardInfo = (info) => {
       public_key: "pk_24433ae07b8acef1ebd1c99de9fa5",
     },
     startButton: {
-      label: "Start Now",
+      label: __("Start Now", "video-player-block"),
       url: `${adminUrl}post-new.php?post_type=video-player-block`,
       // url: `wp-admin/post-new.php?post_type=page&title=Video Gallery Block&content=<!-- wp:vgb/video-gallery /-->&nonce=${nonce}`,
     },
@@ -64,118 +65,118 @@ export const dashboardInfo = (info) => {
 
 export const welcomeInfo = (adminUrl = "") => ({
   // Hero card keyword chips
-  keywords: ["YouTube", "Vimeo", "Self-hosted"],
-  keywordsLabel: "Supports",
+  keywords: ["YouTube", "Vimeo", __("Self-hosted", "video-player-block")],
+  keywordsLabel: __("Supports", "video-player-block"),
 
   // Getting Started tabbed steps
   gettingStarted: {
     tabs: [
       {
         key: "gutenberg",
-        label: "Gutenberg",
+        label: __("Gutenberg", "video-player-block"),
         steps: [
           {
             num: 1,
-            title: "Add the Block",
-            body: "Open the block editor. Click <strong>+</strong> or type <strong>/Video Player</strong>.",
-            link: { url: `${adminUrl}post-new.php`, label: "Open Editor" },
+            title: __("Add the Block", "video-player-block"),
+            body: __("Open the block editor. Click <strong>+</strong> or type <strong>/Video Player</strong>.", "video-player-block"),
+            link: { url: `${adminUrl}post-new.php`, label: __("Open Editor", "video-player-block") },
           },
           {
             num: 2,
-            title: "Set Your Source",
-            body: "Paste a <strong>YouTube</strong>, <strong>Vimeo</strong>, or self-hosted URL.",
+            title: __("Set Your Source", "video-player-block"),
+            body: __("Paste a <strong>YouTube</strong>, <strong>Vimeo</strong>, or self-hosted URL.", "video-player-block"),
           },
           {
             num: 3,
-            title: "Customize the Player",
-            body: "Configure controls, autoplay, poster, and playback options.",
+            title: __("Customize the Player", "video-player-block"),
+            body: __("Configure controls, autoplay, poster, and playback options.", "video-player-block"),
           },
           {
             num: 4,
-            title: "Style & Publish",
-            body: "Adjust colors, border radius, and UI styling, then publish.",
+            title: __("Style & Publish", "video-player-block"),
+            body: __("Adjust colors, border radius, and UI styling, then publish.", "video-player-block"),
           },
         ],
       },
       {
         key: "shortcode",
-        label: "Shortcode",
+        label: __("Shortcode", "video-player-block"),
         steps: [
           {
             num: 1,
-            title: "Create a Player",
-            body: "Go to <strong>Video Player</strong> in your admin menu and click <strong>Add New</strong>.",
-            link: { url: `${adminUrl}post-new.php?post_type=video-player-block`, label: "Add New Player" },
+            title: __("Create a Player", "video-player-block"),
+            body: __("Go to <strong>Video Player</strong> in your admin menu and click <strong>Add New</strong>.", "video-player-block"),
+            link: { url: `${adminUrl}post-new.php?post_type=video-player-block`, label: __("Add New Player", "video-player-block") },
           },
           {
             num: 2,
-            title: "Customize & Publish",
-            body: "Add your video source, configure player settings, and <strong>Publish</strong> the post.",
+            title: __("Customize & Publish", "video-player-block"),
+            body: __("Add your video source, configure player settings, and <strong>Publish</strong> the post.", "video-player-block"),
           },
           {
             num: 3,
-            title: "Copy the Shortcode",
-            body: "Go to <strong>Video Player -> All Players</strong> to find and copy your player shortcode (e.g. <code>[vpbp_video_player id=\"123\"]</code>).",
-            link: { url: `${adminUrl}edit.php?post_type=video-player-block`, label: "All Players" },
+            title: __("Copy the Shortcode", "video-player-block"),
+            body: __("Go to <strong>Video Player -> All Players</strong> to find and copy your player shortcode (e.g. <code>[vpbp_video_player id=\"123\"]</code>).", "video-player-block"),
+            link: { url: `${adminUrl}edit.php?post_type=video-player-block`, label: __("All Players", "video-player-block") },
           },
           {
             num: 4,
-            title: "Paste & Display",
-            body: "Paste the copied shortcode into any post, page, widget, or page builder layout where you want the player to render.",
+            title: __("Paste & Display", "video-player-block"),
+            body: __("Paste the copied shortcode into any post, page, widget, or page builder layout where you want the player to render.", "video-player-block"),
           },
         ],
       },
       {
         key: "elementor",
-        label: "Elementor",
+        label: __("Elementor", "video-player-block"),
         steps: [
           {
             num: 1,
-            title: "Create a Player",
-            body: "Go to <strong>Video Player -> Add New</strong> to configure and publish a video player, then copy its shortcode.",
-            link: { url: `${adminUrl}post-new.php?post_type=video-player-block`, label: "Add New Player" },
+            title: __("Create a Player", "video-player-block"),
+            body: __("Go to <strong>Video Player -> Add New</strong> to configure and publish a video player, then copy its shortcode.", "video-player-block"),
+            link: { url: `${adminUrl}post-new.php?post_type=video-player-block`, label: __("Add New Player", "video-player-block") },
           },
           {
             num: 2,
-            title: "Edit with Elementor",
-            body: "Open any post or page in the <strong>Elementor</strong> editor.",
+            title: __("Edit with Elementor", "video-player-block"),
+            body: __("Open any post or page in the <strong>Elementor</strong> editor.", "video-player-block"),
           },
           {
             num: 3,
-            title: "Add Shortcode Widget",
-            body: "Search for the <strong>Shortcode</strong> widget in the Elementor elements panel and drag it into your layout.",
+            title: __("Add Shortcode Widget", "video-player-block"),
+            body: __("Search for the <strong>Shortcode</strong> widget in the Elementor elements panel and drag it into your layout.", "video-player-block"),
           },
           {
             num: 4,
-            title: "Paste Shortcode",
-            body: "Paste your player shortcode (e.g., <code>[vpbp_video_player id=\"123\"]</code>) into the widget input field and save your changes.",
+            title: __("Paste Shortcode", "video-player-block"),
+            body: __("Paste your player shortcode (e.g., <code>[vpbp_video_player id=\"123\"]</code>) into the widget input field and save your changes.", "video-player-block"),
           },
         ],
       },
       {
         key: "php",
-        label: "PHP",
+        label: __("PHP", "video-player-block"),
         steps: [
           {
             num: 1,
-            title: "Get Player ID",
-            body: "Go to <strong>Video Player -> All Players</strong> and note the <strong>ID</strong> of the player you want to embed.",
-            link: { url: `${adminUrl}edit.php?post_type=video-player-block`, label: "All Players" },
+            title: __("Get Player ID", "video-player-block"),
+            body: __("Go to <strong>Video Player -> All Players</strong> and note the <strong>ID</strong> of the player you want to embed.", "video-player-block"),
+            link: { url: `${adminUrl}edit.php?post_type=video-player-block`, label: __("All Players", "video-player-block") },
           },
           {
             num: 2,
-            title: "Copy PHP Function",
-            body: "Copy the WordPress <code>do_shortcode</code> function: <pre><code>&lt;?php echo do_shortcode('[vpbp_video_player id=\"YOUR_ID\"]'); ?&gt;</code></pre>",
+            title: __("Copy PHP Function", "video-player-block"),
+            body: __("Copy the WordPress <code>do_shortcode</code> function: <pre><code>&lt;?php echo do_shortcode('[vpbp_video_player id=\"YOUR_ID\"]'); ?&gt;</code></pre>", "video-player-block"),
           },
           {
             num: 3,
-            title: "Insert in Template",
-            body: "Open your theme or template files (e.g., <code>single.php</code>, <code>page.php</code>) in an editor.",
+            title: __("Insert in Template", "video-player-block"),
+            body: __("Open your theme or template files (e.g., <code>single.php</code>, <code>page.php</code>) in an editor.", "video-player-block"),
           },
           {
             num: 4,
-            title: "Replace ID & Save",
-            body: "Paste the code into your PHP file and replace <code>YOUR_ID</code> with the actual ID of your video player.",
+            title: __("Replace ID & Save", "video-player-block"),
+            body: __("Paste the code into your PHP file and replace <code>YOUR_ID</code> with the actual ID of your video player.", "video-player-block"),
           },
         ],
       },
@@ -309,76 +310,76 @@ export const welcomeInfo = (adminUrl = "") => ({
     },
   ],
   changelogsLimit: 6,
-  changelogsReadMoreLabel: "View More Changelogs",
+  changelogsReadMoreLabel: __("View More Changelogs", "video-player-block"),
 
   // Pro upsell bullets (free users only)
   proFeatures: [
-    "Advanced React, Video.js & Vidstack Player Engines",
-    "7 Pro Blocks: Gallery, Playlist, Lightbox, Reels, Comparison, Testimonial & Transcript",
-    "HLS (.m3u8) & DASH (.mpd) Streaming Support",
-    "Mux Video Integration for High-Performance Playback",
-    "Glassmorphism Controls, Advanced Shadow & Border Options",
-    "Google Cast / Chromecast",
+    __("Advanced React, Video.js & Vidstack Player Engines", "video-player-block"),
+    __("7 Pro Blocks: Gallery, Playlist, Lightbox, Reels, Comparison, Testimonial & Transcript", "video-player-block"),
+    __("HLS (.m3u8) & DASH (.mpd) Streaming Support", "video-player-block"),
+    __("Mux Video Integration for High-Performance Playback", "video-player-block"),
+    __("Glassmorphism Controls, Advanced Shadow & Border Options", "video-player-block"),
+    __("Google Cast / Chromecast", "video-player-block"),
   ],
 });
 
 export const demoInfo = {
-  allInOneLabel: "See All Demos",
+  allInOneLabel: __("See All Demos", "video-player-block"),
   allInOneLink: "https://bblockswp.com/demo/video-player-block-all-demos/",
   demos: [
     {
       icon: videoPlayerIcon,
-      title: "Video Player Default",
+      title: __("Video Player Default", "video-player-block"),
       url: "https://bblockswp.com/demo/video-player-block-default/",
     },
     {
       icon: reactVideoPlayerIcon,
-      title: "React Video Player (Pro)",
+      title: __("React Video Player (Pro)", "video-player-block"),
       url: "https://bblockswp.com/demo/video-player-block-react-video-player/",
     },
     {
       icon: videojsPlayerIcon,
-      title: "Video.js Player (Pro)",
+      title: __("Video.js Player (Pro)", "video-player-block"),
       url: "https://bblockswp.com/demo/video-player-block-videojs-player/",
     },
     {
       icon: vidstackPlayerIcon,
-      title: "VidStack Player (Pro)",
+      title: __("VidStack Player (Pro)", "video-player-block"),
       url: "https://bblockswp.com/demo/video-player-block-vidstack-player/",
     },
     {
       icon: videoGalleryIcon,
-      title: "Video Gallery (Pro)",
+      title: __("Video Gallery (Pro)", "video-player-block"),
       url: "https://bblockswp.com/demo/video-player-block-video-gallery/",
     },
     {
       icon: videoLightboxIcon,
-      title: "Video Lightbox (Pro)",
+      title: __("Video Lightbox (Pro)", "video-player-block"),
       url: "https://bblockswp.com/demo/video-player-block-video-lightbox/",
     },
     {
       icon: videoComparisonIcon,
-      title: "Video Comparison (Pro)",
+      title: __("Video Comparison (Pro)", "video-player-block"),
       url: "https://bblockswp.com/demo/video-player-block-video-comparison/",
     },
     {
       icon: videoTestimonialIcon,
-      title: "Video Testimonial Card (Pro)",
+      title: __("Video Testimonial Card (Pro)", "video-player-block"),
       url: "https://bblockswp.com/demo/video-player-block-video-testimonial-card/",
     },
     {
       icon: videoPlaylistIcon,
-      title: "Video Playlist (Pro)",
+      title: __("Video Playlist (Pro)", "video-player-block"),
       url: "https://bblockswp.com/demo/video-player-block-video-playlist/#video=0&t=10",
     },
     {
       icon: videoReelsIcon,
-      title: "Video Reels (Pro)",
+      title: __("Video Reels (Pro)", "video-player-block"),
       url: "https://bblockswp.com/demo/video-player-block-video-reels/#reel=0",
     },
     {
       icon: videoTranscriptIcon,
-      title: "Video Transcript (Pro)",
+      title: __("Video Transcript (Pro)", "video-player-block"),
       url: "https://bblockswp.com/demo/video-player-block-video-transcript/",
     },
   ],
@@ -391,7 +392,7 @@ export const pricingInfo = {
   planId: 33471,
   licenses: [1, 3, null],
   button: {
-    label: "Buy Now ➜",
+    label: __("Buy Now", "video-player-block"),
   },
   featured: {
     selected: 3, // choose from licenses item

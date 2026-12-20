@@ -9,14 +9,14 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-20T08:26:42+00:00\n"
+"POT-Creation-Date: 2026-12-20T08:53:31+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: video-player-block\n"
 
 #. Plugin Name of the plugin
 #: plugin.php
-#: plugin.php:177
+#: plugin.php:178
 msgid "Video Player Block"
 msgstr ""
 
@@ -113,7 +113,7 @@ msgid "A tutorial or course lesson, with Restart, Rewind and Fast-forward switch
 msgstr ""
 
 #: includes/patterns.php:315
-msgid "Lesson 3 — Building your first layout"
+msgid "Lesson 3: Building your first layout"
 msgstr ""
 
 #: includes/patterns.php:316
@@ -129,11 +129,11 @@ msgid "A video testimonial with the quote and attribution written out underneath
 msgstr ""
 
 #: includes/patterns.php:352
-msgid "We replaced three plugins with this one, and the pages load faster than they did before."
+msgid "Write what your customer said about you here."
 msgstr ""
 
 #: includes/patterns.php:353
-msgid "Emily Watson — Head of Operations, Meridian"
+msgid "Customer name, role and company"
 msgstr ""
 
 #: includes/patterns.php:360
@@ -145,7 +145,7 @@ msgid "A video episode with the title, date and show notes beneath it, and Pictu
 msgstr ""
 
 #: includes/patterns.php:364
-msgid "Episode 14 — Shipping on Fridays"
+msgid "Episode 14: Shipping on Fridays"
 msgstr ""
 
 #: includes/patterns.php:365
@@ -157,15 +157,15 @@ msgid "In this episode"
 msgstr ""
 
 #: includes/patterns.php:384
-msgid "02:10 — Why the deploy freeze never worked"
+msgid "02:10 - Why the deploy freeze never worked"
 msgstr ""
 
 #: includes/patterns.php:385
-msgid "14:45 — What we measure instead"
+msgid "14:45 - What we measure instead"
 msgstr ""
 
 #: includes/patterns.php:386
-msgid "31:20 — The rollback that changed our minds"
+msgid "31:20 - The rollback that changed our minds"
 msgstr ""
 
 #: includes/patterns.php:397
@@ -202,23 +202,23 @@ msgid "Rate ★★★★★"
 msgstr ""
 
 #. translators: %s: plugin name
-#: includes/review-notice.php:165
+#: includes/review-notice.php:167
 msgid "Enjoying %s?"
 msgstr ""
 
-#: includes/review-notice.php:170
+#: includes/review-notice.php:172
 msgid "A short review on WordPress.org helps other people find the plugin and tells us what to improve. It takes about a minute."
 msgstr ""
 
-#: includes/review-notice.php:173
+#: includes/review-notice.php:175
 msgid "Leave a review"
 msgstr ""
 
-#: includes/review-notice.php:174
+#: includes/review-notice.php:176
 msgid "Maybe later"
 msgstr ""
 
-#: includes/review-notice.php:175
+#: includes/review-notice.php:177
 msgid "I already did / don't show again"
 msgstr ""
 
@@ -231,6 +231,7 @@ msgid "Help & Demos"
 msgstr ""
 
 #: includes/rootPlugin/inc/CustomColumn.php:26
+#: build/admin/dashboard.js
 msgid "Shortcode"
 msgstr ""
 
@@ -468,6 +469,334 @@ msgstr ""
 
 #: build/admin/post.js build/blocks/video-player-block/index.js
 msgid "Copied Successfully!"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Enhance your WordPress site with professional video player blocks. Embed YouTube, Vimeo, or self-hosted videos with extensive customization. The Pro version adds 3 advanced engines (React, Video.js, and Vidstack), 7 Pro blocks (Gallery, Playlist, Lightbox, Reels, Comparison, Testimonial Card, and Transcript), plus HLS/DASH streaming and Mux integration."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Start Now"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Self-hosted"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Supports"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Gutenberg"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Add the Block"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Open the block editor. Click <strong>+</strong> or type <strong>/Video Player</strong>."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Open Editor"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Set Your Source"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Paste a <strong>YouTube</strong>, <strong>Vimeo</strong>, or self-hosted URL."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Customize the Player"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Configure controls, autoplay, poster, and playback options."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Style & Publish"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Adjust colors, border radius, and UI styling, then publish."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Create a Player"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Go to <strong>Video Player</strong> in your admin menu and click <strong>Add New</strong>."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Add New Player"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Customize & Publish"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Add your video source, configure player settings, and <strong>Publish</strong> the post."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Copy the Shortcode"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Go to <strong>Video Player -> All Players</strong> to find and copy your player shortcode (e.g. <code>[vpbp_video_player id=\"123\"]</code>)."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "All Players"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Paste & Display"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Paste the copied shortcode into any post, page, widget, or page builder layout where you want the player to render."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Elementor"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Go to <strong>Video Player -> Add New</strong> to configure and publish a video player, then copy its shortcode."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Edit with Elementor"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Open any post or page in the <strong>Elementor</strong> editor."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Add Shortcode Widget"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Search for the <strong>Shortcode</strong> widget in the Elementor elements panel and drag it into your layout."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Paste Shortcode"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Paste your player shortcode (e.g., <code>[vpbp_video_player id=\"123\"]</code>) into the widget input field and save your changes."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "PHP"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Get Player ID"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Go to <strong>Video Player -> All Players</strong> and note the <strong>ID</strong> of the player you want to embed."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Copy PHP Function"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Copy the WordPress <code>do_shortcode</code> function: <pre><code>&lt;?php echo do_shortcode('[vpbp_video_player id=\"YOUR_ID\"]'); ?&gt;</code></pre>"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Insert in Template"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Open your theme or template files (e.g., <code>single.php</code>, <code>page.php</code>) in an editor."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Replace ID & Save"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Paste the code into your PHP file and replace <code>YOUR_ID</code> with the actual ID of your video player."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "View More Changelogs"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Advanced React, Video.js & Vidstack Player Engines"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "7 Pro Blocks: Gallery, Playlist, Lightbox, Reels, Comparison, Testimonial & Transcript"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "HLS (.m3u8) & DASH (.mpd) Streaming Support"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Mux Video Integration for High-Performance Playback"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Glassmorphism Controls, Advanced Shadow & Border Options"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Google Cast / Chromecast"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "See All Demos"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Video Player Default"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "React Video Player (Pro)"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Video.js Player (Pro)"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "VidStack Player (Pro)"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Video Gallery (Pro)"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Video Lightbox (Pro)"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Video Comparison (Pro)"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Video Testimonial Card (Pro)"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Video Playlist (Pro)"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Video Reels (Pro)"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Video Transcript (Pro)"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Buy Now"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Default responsive HTML5 video player block."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Smooth Gutenberg editor block integration."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fully responsive video player layout design."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Show or hide basic video player controls."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Autoplay and Start Muted switches."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Lightweight player with fast page loading."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Embed unlimited video players on your site."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fully cross-browser and iOS device friendly."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Supports standard MP4, WebM, and Ogg files."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Add multiple VTT subtitle tracks globally."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Granular speed control from 0.5x to 2.0x."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Advanced Rewind and Fast-Forward buttons."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Granular control button show/hide options."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Create players using flexible shortcodes."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Option to easily disable media downloads."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Desktop and mobile autoplay/mute options."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Three premium player engines for modern web."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Professional HLS .m3u8 streaming support."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Glassmorphism controls, shadows & advanced border styling."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Preload media to optimize site speed."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Autoplay toggle with desktop/mobile settings."
 msgstr ""
 
 #: build/blocks/video-player-block/index.js build/blocks/video-player-block/view.js
@@ -1111,10 +1440,6 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "Can I upgrade my plan later?"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Yes - you can upgrade any time from your account. We prorate the difference automatically."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -1789,6 +2114,10 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "Get %s Pro"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Yes. You can upgrade any time from your account."
 msgstr ""
 
 #: build/admin/dashboard.js

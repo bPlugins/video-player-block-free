@@ -74,103 +74,101 @@ require_once VPBP_DIR_PATH . '/includes/review-notice.php';
 require_once VPBP_DIR_PATH . '/includes/plugin-links.php';
 
 // Main plugin class
-if (!class_exists('VPBPPlugin')) {
-    class VPBPPlugin {
-        public function __construct() {
-            add_action('init', [$this, 'registerAssets']);
-            add_action('enqueue_block_assets', [$this, 'enqueueBlockAssets']);
-            add_action('enqueue_block_editor_assets', [$this, 'vpbpEnqueueBlockEditorAssets']);
+class VPBP_Free_Plugin {
+    public function __construct() {
+        add_action('init', [$this, 'registerAssets']);
+        add_action('enqueue_block_assets', [$this, 'enqueueBlockAssets']);
+        add_action('enqueue_block_editor_assets', [$this, 'vpbpEnqueueBlockEditorAssets']);
 
-            // Redirect to the Help & Demos page on first activation.
-            register_activation_hook( __FILE__, [$this, 'onActivation'] );
-            add_action( 'admin_init', [$this, 'maybeRedirectAfterActivation'] );
+        // Redirect to the Help & Demos page on first activation.
+        register_activation_hook( __FILE__, [$this, 'onActivation'] );
+        add_action( 'admin_init', [$this, 'maybeRedirectAfterActivation'] );
+    }
+
+    /**
+     * Set a flag so we know a redirect is needed on the next admin page load.
+     */
+    public function onActivation( $network_wide = false ) {
+        // Only the first single-site activation redirects.
+        if ( $network_wide || get_option( 'vpbp_redirected_once' ) ) {
+            return;
+        }
+        update_option( 'vpbp_activation_redirect', true );
+    }
+
+    /**
+     * Redirect to the Help & Demos dashboard page once after activation.
+     */
+    public function maybeRedirectAfterActivation() {
+        if ( ! get_option( 'vpbp_activation_redirect', false ) ) {
+            return;
         }
 
-        /**
-         * Set a flag so we know a redirect is needed on the next admin page load.
-         */
-        public function onActivation( $network_wide = false ) {
-            // Only the first single-site activation redirects.
-            if ( $network_wide || get_option( 'vpbp_redirected_once' ) ) {
-                return;
-            }
-            update_option( 'vpbp_activation_redirect', true );
+        delete_option( 'vpbp_activation_redirect' );
+        update_option( 'vpbp_redirected_once', true );
+
+        if ( ! current_user_can( 'manage_options' ) || is_network_admin() ) {
+            return;
         }
 
-        /**
-         * Redirect to the Help & Demos dashboard page once after activation.
-         */
-        public function maybeRedirectAfterActivation() {
-            if ( ! get_option( 'vpbp_activation_redirect', false ) ) {
-                return;
-            }
-
-            delete_option( 'vpbp_activation_redirect' );
-            update_option( 'vpbp_redirected_once', true );
-
-            if ( ! current_user_can( 'manage_options' ) || is_network_admin() ) {
-                return;
-            }
-
-            // Don't redirect on bulk activate or WP-CLI.
-            // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-            $activate_multi = isset( $_GET['activate-multi'] ) ? sanitize_text_field( wp_unslash( $_GET['activate-multi'] ) ) : '';
-            if ( wp_doing_ajax() || ( defined( 'WP_CLI' ) && WP_CLI ) || ! empty( $activate_multi ) ) {
-                return;
-            }
-
-            wp_safe_redirect( admin_url( 'edit.php?post_type=video-player-block&page=vpbp-help-demo' ) );
-            exit;
+        // Don't redirect on bulk activate or WP-CLI.
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+        $activate_multi = isset( $_GET['activate-multi'] ) ? sanitize_text_field( wp_unslash( $_GET['activate-multi'] ) ) : '';
+        if ( wp_doing_ajax() || ( defined( 'WP_CLI' ) && WP_CLI ) || ! empty( $activate_multi ) ) {
+            return;
         }
 
-        // On the front end Plyr loads only with a player: the block lists it
-        // in its block.json style and viewScript.
-        public function registerAssets() {
-            wp_register_script('vpbp-plyr', VPBP_PUBLIC_DIR . 'js/plyr.js', [], '3.8.5', true);
-            wp_register_style('vpbp-plyr', VPBP_PUBLIC_DIR . 'css/plyr.css', [], '3.8.5');
-        }
+        wp_safe_redirect( admin_url( 'edit.php?post_type=video-player-block&page=vpbp-help-demo' ) );
+        exit;
+    }
 
-        // Editor: enqueue_block_assets so Plyr reaches the iframed canvas.
-        public function enqueueBlockAssets() {
-            if (!is_admin()) {
-                return;
+    // On the front end Plyr loads only with a player: the block lists it
+    // in its block.json style and viewScript.
+    public function registerAssets() {
+        wp_register_script('vpbp-plyr', VPBP_PUBLIC_DIR . 'js/plyr.js', [], '3.8.5', true);
+        wp_register_style('vpbp-plyr', VPBP_PUBLIC_DIR . 'css/plyr.css', [], '3.8.5');
+    }
+
+    // Editor: enqueue_block_assets so Plyr reaches the iframed canvas.
+    public function enqueueBlockAssets() {
+        if (!is_admin()) {
+            return;
+        }
+        wp_enqueue_script('vpbp-plyr');
+        wp_enqueue_style('vpbp-plyr');
+    }
+
+    /**
+     * Parent frame only (admin chrome around the iframe).
+     * Plyr here is NOT accessible to iframeWindow.Plyr, but is
+     * needed for: parent-frame fallback, sprite copy source,
+     * and editor sidebar previews.
+     */
+    public function vpbpEnqueueBlockEditorAssets() {
+        wp_enqueue_script('vpbp-plyr');
+        wp_enqueue_style('vpbp-plyr');
+
+        wp_add_inline_style(
+            'wp-block-editor',
+            '
+            .dashicons-vpbp-categories-icon,
+            .dashicons.dashicons-media-video.vpbp-categories-icon {
+                color: #136EF5 !important;
             }
-            wp_enqueue_script('vpbp-plyr');
-            wp_enqueue_style('vpbp-plyr');
-        }
+            '
+        );
 
-        /**
-         * Parent frame only (admin chrome around the iframe).
-         * Plyr here is NOT accessible to iframeWindow.Plyr, but is
-         * needed for: parent-frame fallback, sprite copy source,
-         * and editor sidebar previews.
-         */
-        public function vpbpEnqueueBlockEditorAssets() {
-            wp_enqueue_script('vpbp-plyr');
-            wp_enqueue_style('vpbp-plyr');
+        $handle = 'vpbp-video-player-block-editor-script';
+        wp_set_script_translations($handle, 'video-player-block', VPBP_DIR_PATH . 'languages'); 
 
-            wp_add_inline_style(
-                'wp-block-editor',
-                '
-                .dashicons-vpbp-categories-icon,
-                .dashicons.dashicons-media-video.vpbp-categories-icon {
-                    color: #136EF5 !important;
-                }
-                '
-            );
-
-            $handle = 'vpbp-video-player-block-editor-script';
-            wp_set_script_translations($handle, 'video-player-block', VPBP_DIR_PATH . 'languages'); 
-
-            wp_add_inline_script( 'vpbp-video-player-block-editor-script', sprintf(
+        wp_add_inline_script( 'vpbp-video-player-block-editor-script', sprintf(
 					'const vpbpPricingUrl = %s;',
 					wp_json_encode( admin_url( 'edit.php?post_type=video-player-block&page=vpbp-help-demo#pricing' ) )
 				), 'before' );
 
-        }
     }
-    new VPBPPlugin();
 }
+new VPBP_Free_Plugin();
 
 // Add custom block category
 add_filter('block_categories_all', function ($categories, $post) {

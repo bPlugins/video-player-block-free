@@ -104,17 +104,18 @@ class VPBP_Free_Plugin {
             return;
         }
 
-        delete_option( 'vpbp_activation_redirect' );
-        update_option( 'vpbp_redirected_once', true );
-
-        if ( ! current_user_can( 'manage_options' ) || is_network_admin() ) {
+        // Wait for a real admin page load, so a background request cannot use up the redirect.
+        if ( wp_doing_ajax() || ! current_user_can( 'manage_options' ) || is_network_admin() ) {
             return;
         }
+
+        delete_option( 'vpbp_activation_redirect' );
+        update_option( 'vpbp_redirected_once', true );
 
         // Don't redirect on bulk activate or WP-CLI.
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended
         $activate_multi = isset( $_GET['activate-multi'] ) ? sanitize_text_field( wp_unslash( $_GET['activate-multi'] ) ) : '';
-        if ( wp_doing_ajax() || ( defined( 'WP_CLI' ) && WP_CLI ) || ! empty( $activate_multi ) ) {
+        if ( ( defined( 'WP_CLI' ) && WP_CLI ) || ! empty( $activate_multi ) ) {
             return;
         }
 

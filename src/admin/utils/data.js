@@ -262,7 +262,7 @@ export const welcomeInfo = (adminUrl = "") => ({
         "<strong>New:</strong> Added HLS (.m3u8) and DASH (.mpd) streaming support (Pro).",
         "<strong>New:</strong> Added Mux video integration and external source support (Amazon S3, DigitalOcean Spaces, BunnyCDN) (Pro).",
         "<strong>New:</strong> Added lazy loading (free), and preloading and Google Cast / Chromecast support (Pro).",
-        "<strong>Improve:</strong> Improved player styling — glassmorphism controls, advanced shadow and border options (Pro).",
+        "<strong>Improve:</strong> Improved player styling: glassmorphism controls, advanced shadow and border options (Pro).",
         "<strong>Improve:</strong> General performance improvements and bug fixes.",
       ],
     },

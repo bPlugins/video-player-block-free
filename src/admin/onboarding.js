@@ -62,7 +62,7 @@ const cptEditorSteps = [
     popover: {
       title: __("1. Fill in the video", "video-player-block"),
       description: __(
-        "The video block is already here — you don't insert anything. Click it and add your video URL (YouTube, Vimeo or a direct file).",
+        "The video block is already here, so you don't insert anything. Click it and add your video URL (YouTube, Vimeo or a direct file).",
         "video-player-block",
       ),
       side: "top",
@@ -77,7 +77,7 @@ const cptEditorSteps = [
     popover: {
       title: __("2. Customize it", "video-player-block"),
       description: __(
-        "Open Settings to style the player — controls, colors, aspect ratio and more.",
+        "Open Settings to style the player: controls, colors, aspect ratio and more.",
         "video-player-block",
       ),
       side: "bottom",
@@ -93,7 +93,7 @@ const cptEditorSteps = [
     popover: {
       title: __("3. Publish it", "video-player-block"),
       description: __(
-        "Give it a title and Publish. Then go to “All Video Players” — each published player has a shortcode you can copy.",
+        "Give it a title and Publish. Then go to \"All Video Players\". Each published player has a shortcode you can copy.",
         "video-player-block",
       ),
       side: "bottom",
@@ -116,7 +116,7 @@ const cptListSteps = [
     popover: {
       title: __("Your Video Players library", "video-player-block"),
       description: __(
-        "Every reusable player you save lives here — each one gets a shortcode you can reuse across your site.",
+        "Every reusable player you save lives here. Each one gets a shortcode you can reuse across your site.",
         "video-player-block",
       ),
     },
@@ -138,7 +138,7 @@ const cptListSteps = [
     popover: {
       title: __("2. Copy the shortcode", "video-player-block"),
       description: __(
-        "Each player shows a shortcode in this column — click it to copy [vpbp_video_player id=…] to your clipboard.",
+        "Each player shows a shortcode in this column. Click it to copy [vpbp_video_player id=123] to your clipboard.",
         "video-player-block",
       ),
       side: "left",
@@ -148,7 +148,7 @@ const cptListSteps = [
     popover: {
       title: __("3. Paste it anywhere", "video-player-block"),
       description: __(
-        "Edit any post or page, add a Shortcode block (or paste into a paragraph), and drop the shortcode in. The player renders on the frontend — reuse the same one in as many places as you like.",
+        "Edit any post or page, add a Shortcode block (or paste into a paragraph), and drop the shortcode in. The player renders on the frontend. Reuse the same one in as many places as you like.",
         "video-player-block",
       ),
     },
@@ -160,7 +160,7 @@ const dashboardSteps = [
     popover: {
       title: __("Your Video Player Block dashboard", "video-player-block"),
       description: __(
-        "Everything about the plugin lives on this page — a quick tour of the sections.",
+        "Everything about the plugin lives on this page. Here is a quick tour of the sections.",
         "video-player-block",
       ),
     },
@@ -170,7 +170,7 @@ const dashboardSteps = [
     popover: {
       title: __("1. Navigate the dashboard", "video-player-block"),
       description: __(
-        "Switch between sections here — each opens below without leaving the page.",
+        "Switch between sections here. Each opens below without leaving the page.",
         "video-player-block",
       ),
       side: "bottom",
@@ -193,7 +193,7 @@ const dashboardSteps = [
     popover: {
       title: __("3. Explore the demos", "video-player-block"),
       description: __(
-        "See every block in action before you use it — galleries, playlists, reels and more.",
+        "See every block in action before you use it: galleries, playlists, reels and more.",
         "video-player-block",
       ),
       side: "bottom",

@@ -9,14 +9,14 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-20T08:53:31+00:00\n"
+"POT-Creation-Date: 2026-12-20T09:08:28+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: video-player-block\n"
 
 #. Plugin Name of the plugin
 #: plugin.php
-#: plugin.php:178
+#: plugin.php:179
 msgid "Video Player Block"
 msgstr ""
 
@@ -344,7 +344,7 @@ msgid "1. Fill in the video"
 msgstr ""
 
 #: build/admin/onboarding.js
-msgid "The video block is already here — you don't insert anything. Click it and add your video URL (YouTube, Vimeo or a direct file)."
+msgid "The video block is already here, so you don't insert anything. Click it and add your video URL (YouTube, Vimeo or a direct file)."
 msgstr ""
 
 #: build/admin/onboarding.js
@@ -352,7 +352,7 @@ msgid "2. Customize it"
 msgstr ""
 
 #: build/admin/onboarding.js
-msgid "Open Settings to style the player — controls, colors, aspect ratio and more."
+msgid "Open Settings to style the player: controls, colors, aspect ratio and more."
 msgstr ""
 
 #: build/admin/onboarding.js
@@ -360,7 +360,7 @@ msgid "3. Publish it"
 msgstr ""
 
 #: build/admin/onboarding.js
-msgid "Give it a title and Publish. Then go to “All Video Players” — each published player has a shortcode you can copy."
+msgid "Give it a title and Publish. Then go to \"All Video Players\". Each published player has a shortcode you can copy."
 msgstr ""
 
 #: build/admin/onboarding.js
@@ -376,7 +376,7 @@ msgid "Your Video Players library"
 msgstr ""
 
 #: build/admin/onboarding.js
-msgid "Every reusable player you save lives here — each one gets a shortcode you can reuse across your site."
+msgid "Every reusable player you save lives here. Each one gets a shortcode you can reuse across your site."
 msgstr ""
 
 #: build/admin/onboarding.js
@@ -392,7 +392,7 @@ msgid "2. Copy the shortcode"
 msgstr ""
 
 #: build/admin/onboarding.js
-msgid "Each player shows a shortcode in this column — click it to copy [vpbp_video_player id=…] to your clipboard."
+msgid "Each player shows a shortcode in this column. Click it to copy [vpbp_video_player id=123] to your clipboard."
 msgstr ""
 
 #: build/admin/onboarding.js
@@ -400,7 +400,7 @@ msgid "3. Paste it anywhere"
 msgstr ""
 
 #: build/admin/onboarding.js
-msgid "Edit any post or page, add a Shortcode block (or paste into a paragraph), and drop the shortcode in. The player renders on the frontend — reuse the same one in as many places as you like."
+msgid "Edit any post or page, add a Shortcode block (or paste into a paragraph), and drop the shortcode in. The player renders on the frontend. Reuse the same one in as many places as you like."
 msgstr ""
 
 #: build/admin/onboarding.js
@@ -408,7 +408,7 @@ msgid "Your Video Player Block dashboard"
 msgstr ""
 
 #: build/admin/onboarding.js
-msgid "Everything about the plugin lives on this page — a quick tour of the sections."
+msgid "Everything about the plugin lives on this page. Here is a quick tour of the sections."
 msgstr ""
 
 #: build/admin/onboarding.js
@@ -416,7 +416,7 @@ msgid "1. Navigate the dashboard"
 msgstr ""
 
 #: build/admin/onboarding.js
-msgid "Switch between sections here — each opens below without leaving the page."
+msgid "Switch between sections here. Each opens below without leaving the page."
 msgstr ""
 
 #: build/admin/onboarding.js
@@ -432,7 +432,7 @@ msgid "3. Explore the demos"
 msgstr ""
 
 #: build/admin/onboarding.js
-msgid "See every block in action before you use it — galleries, playlists, reels and more."
+msgid "See every block in action before you use it: galleries, playlists, reels and more."
 msgstr ""
 
 #: build/admin/onboarding.js
@@ -1312,10 +1312,6 @@ msgid "one-time"
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "Loading feature comparison…"
-msgstr ""
-
-#: build/admin/dashboard.js
 msgid "Compare"
 msgstr ""
 
@@ -1384,6 +1380,10 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "Not included"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Loading feature comparison…"
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -1757,10 +1757,6 @@ msgstr ""
 msgid "Plugin active"
 msgstr ""
 
-#: build/admin/dashboard.js
-msgid "Free Plan"
-msgstr ""
-
 #. translators: %s: Current user's first name.
 #: build/admin/dashboard.js
 msgid "Hi <strong>%s</strong>,"
@@ -1776,6 +1772,10 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "View Demos"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Free Plan"
 msgstr ""
 
 #: build/admin/dashboard.js

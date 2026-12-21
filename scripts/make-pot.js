@@ -144,7 +144,15 @@ const out = entries.map((entry) => {
 		for (let j = pluralAt + 1; j < lines.length && lines[j].startsWith('"'); j++) pluralLines.push(lines[j]);
 		lookup = unescapePo(pluralLines);
 	}
-	const files = usedBy.get(lookup);
+	let files = usedBy.get(lookup);
+	// In built code the plural is followed by the count, not the domain, so find the literal itself.
+	if (pluralAt >= 0 && !(files && files.size)) {
+		files = new Set();
+		for (const f of built) {
+			const src = fs.readFileSync(path.join(root, f), 'utf8');
+			if (["'", '"', '`'].some((q) => src.includes(q + lookup + q))) files.add(f);
+		}
+	}
 	const kept = [];
 	for (const l of lines) {
 		if (!l.startsWith('#: ')) {

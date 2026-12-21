@@ -60,6 +60,23 @@
     box-shadow: 0 0 0 8px #fff;
   }
 
+  // Newer WordPress turns the tab text near black and draws a small round grey
+  // box on hover. Keep the brand blue and tint the whole tab instead.
+  > .components-tab-panel__tabs .components-tab-panel__tabs-item {
+    &:not(:disabled) {
+      color: var(--vpb-accent);
+    }
+
+    &::before {
+      inset: 0;
+      border-radius: 0;
+    }
+
+    &:hover:not(.activeTab)::before {
+      background-color: rgba(20, 110, 245, 0.08);
+    }
+  }
+
   // --- Panels ----------------------------------------------------------------
   .components-panel__body {
     > * + * {

@@ -163,10 +163,13 @@ class VPBP_Free_Plugin {
         $handle = generate_block_asset_handle( 'vpb/video', 'editorScript', 0 );
         wp_set_script_translations( $handle, 'video-player-block', VPBP_DIR_PATH . 'languages' );
 
-        wp_add_inline_script( $handle, sprintf(
-            'const vpbpPricingUrl = %s;',
-            wp_json_encode( admin_url( 'edit.php?post_type=video-player-block&page=vpbp-help-demo#/pricing' ) )
-        ), 'before' );
+        // The dashboard needs manage_options; other roles keep the public pricing page.
+        if ( current_user_can( 'manage_options' ) ) {
+            wp_add_inline_script( $handle, sprintf(
+                'const vpbpPricingUrl = %s;',
+                wp_json_encode( admin_url( 'edit.php?post_type=video-player-block&page=vpbp-help-demo#/pricing' ) )
+            ), 'before' );
+        }
 
     }
 }

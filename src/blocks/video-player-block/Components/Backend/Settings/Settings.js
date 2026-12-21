@@ -13,7 +13,7 @@ import { ColorControl } from "../../../../../../../bpl-tools/Components/ColorCon
 import { pxUnit, perUnit, emUnit } from "../../../utils/units";
 import AdvertiseCard from "./AdvertiseCard";
 import { pricingUrl } from "../../../utils/data";
-import { isYoutube, isVimeo } from "../../../utils/functions";
+import { isYoutube, isVimeo, safePoster } from "../../../utils/functions";
 import { CONTROL_PRESETS, activeControlPreset } from "../../../utils/controlPresets";
 import { Fragment } from "@wordpress/element";
 import Captions from "./Captions";
@@ -60,7 +60,7 @@ const Settings = ({ attributes, setAttributes }) => {
   } = attributes;
 
   // A poster the same shape as the player has nothing to crop: no Position.
-  const posterSameShape = posterFitsPlayer(usePosterRatio(poster), ratio);
+  const posterSameShape = posterFitsPlayer(usePosterRatio(safePoster(poster)), ratio);
 
   const isYT = isYoutube(source);
   const isVM = isVimeo(source);
@@ -278,7 +278,7 @@ const Settings = ({ attributes, setAttributes }) => {
 
                 <HelpPanel
                   slug="video-player-block"
-                  docsLink="https://bblockswp.com/docs/video-player-block"
+                  docsLink="https://bplugins.com/docs/video-player-block/"
                 />
               </>
             )}

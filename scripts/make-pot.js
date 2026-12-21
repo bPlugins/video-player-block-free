@@ -136,7 +136,15 @@ const out = entries.map((entry) => {
 	const isSrcRef = (l) => l.startsWith('#: ') && l.slice(3).split(' ').some(isJsSrc);
 	if (!lines.some(isSrcRef)) return entry;
 
-	const files = usedBy.get(text);
+	// For _n() the literal before the domain is the plural, so look that one up.
+	const pluralAt = lines.findIndex((l) => l.startsWith('msgid_plural '));
+	let lookup = text;
+	if (pluralAt >= 0) {
+		const pluralLines = [lines[pluralAt].replace(/^msgid_plural /, '')];
+		for (let j = pluralAt + 1; j < lines.length && lines[j].startsWith('"'); j++) pluralLines.push(lines[j]);
+		lookup = unescapePo(pluralLines);
+	}
+	const files = usedBy.get(lookup);
 	const kept = [];
 	for (const l of lines) {
 		if (!l.startsWith('#: ')) {
@@ -153,10 +161,10 @@ const out = entries.map((entry) => {
 		kept.splice(at < 0 ? kept.length : at, 0, '#: ' + [...files].join(' '));
 	} else {
 		fallback++;
-		// A plain string that no built file uses and no PHP file uses is dead. Plural and
-		// context strings are kept: their text is not the literal before the domain.
+		// A string that no built file uses and no PHP file uses is dead. Context strings
+		// are kept: their text is not the literal before the domain.
 		const hasOther = kept.some((l) => l.startsWith('#: '));
-		const special = lines.some((l) => l.startsWith('msgid_plural ') || l.startsWith('msgctxt '));
+		const special = lines.some((l) => l.startsWith('msgctxt '));
 		if (!hasOther && !special) {
 			dropped++;
 			return null;

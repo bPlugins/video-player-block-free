@@ -253,7 +253,7 @@ const CanvasEmbedFrame = ({
       "*,*:before,*:after{box-sizing:border-box;}",
       ".wp-block-vpb-video{width:100%;height:100%;position:relative;overflow:visible!important;}",
       ".vpbVideoPlayer{container-type:inline-size;width:100%;height:100%;position:relative;overflow:hidden;margin:0 auto;max-width:100%;}",
-      ".vpbVideoPlayer .videoWrapper{width:100%;height:100%;position:relative;overflow:visible!important;}",
+      ".vpbVideoPlayer .vpbp-video-wrapper{width:100%;height:100%;position:relative;overflow:visible!important;}",
       "#vpb-stage{position:relative;width:100%;height:100%;overflow:hidden;}",
       "#vpb-stage .plyr,#vpb-stage .plyr__video-wrapper,#vpb-stage .plyr__video-embed,#vpb-stage .plyr__video-embed__container{position:absolute;inset:0;width:100%!important;min-width:0!important;height:100%!important;padding:0!important;transform:none!important;}",
       "#vpb-stage iframe{border:0;position:absolute;inset:0;width:100%;height:100%;}",
@@ -338,7 +338,7 @@ const CanvasEmbedFrame = ({
           (viewCssUrl ? `<link rel="stylesheet" href="${viewCssUrl}">` : "") +
           `<style>${css}</style></head><body>` +
           `<div id="sprite-plyr" hidden style="display:none">${PLYR_SPRITE}</div>` +
-          `<div class="wp-block-vpb-video" style="width:100%;height:100%;position:relative;overflow:visible!important;"><div class="vpbVideoPlayer" style="width:100%;height:100%;container-type:inline-size;position:relative;overflow:hidden;"><div class="videoWrapper" style="width:100%;height:100%;position:relative;"><div id="vpb-stage" style="position:relative;width:100%;height:100%;overflow:hidden;"><div id="vpb-target" data-plyr-provider="${escapeHtmlAttr(
+          `<div class="wp-block-vpb-video" style="width:100%;height:100%;position:relative;overflow:visible!important;"><div class="vpbVideoPlayer" style="width:100%;height:100%;container-type:inline-size;position:relative;overflow:hidden;"><div class="vpbp-video-wrapper" style="width:100%;height:100%;position:relative;"><div id="vpb-stage" style="position:relative;width:100%;height:100%;overflow:hidden;"><div id="vpb-target" data-plyr-provider="${escapeHtmlAttr(
             provider,
           )}" data-plyr-embed-id="${escapeHtmlAttr(
             embedId,

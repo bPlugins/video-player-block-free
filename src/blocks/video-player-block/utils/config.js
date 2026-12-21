@@ -140,7 +140,8 @@ export const plyrConfig = (attributes) => {
   // still switch Vimeo subtitles on (in a random language) from there.
   const providerCaptionsOff =
     (isYT && !youtubeCaptions) || (isVM && !vimeoCaptions);
-  const ratioProps = ratio ? { ratio } : {};
+  // Plyr throws on a ratio that is not W:H.
+  const ratioProps = /^\d+(\.\d+)?:\d+(\.\d+)?$/.test(ratio || "") ? { ratio } : {};
 
   let currentOrigin = typeof window !== "undefined" ? window.location.origin : "*";
   if (currentOrigin === "null" || currentOrigin === "about:blank") {

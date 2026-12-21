@@ -7,7 +7,7 @@ import { cssAspectRatio } from "./providerPlayer";
  *
  * @param {string} ratio  The block's Aspect Ratio ("16:9", "" for Auto...).
  * @param {string} poster Poster image URL, optional.
- * @return {Object} Inline style for the .videoWrapper.
+ * @return {Object} Inline style for the .vpbp-video-wrapper.
  */
 export const lazyPlaceholderStyle = (ratio, poster) => ({
   aspectRatio: cssAspectRatio(ratio),
@@ -28,7 +28,7 @@ export const lazyPlaceholderStyle = (ratio, poster) => ({
  * @param {Element} node The player element (<video> or the provider <div>).
  */
 export const releaseLazyPlaceholder = (node) => {
-  const wrapper = node?.closest?.(".videoWrapper");
+  const wrapper = node?.closest?.(".vpbp-video-wrapper");
   if (wrapper) {
     ["aspect-ratio", "background-color", "background-image", "background-size", "background-position"].forEach(
       (prop) => wrapper.style.removeProperty(prop),

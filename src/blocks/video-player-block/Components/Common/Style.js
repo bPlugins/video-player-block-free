@@ -23,7 +23,7 @@ const Style = ({ attributes: rawAttributes, id }) => {
 			overflow: hidden;
 		}
 		#${id} .${prefix} .plyr,
-		#${id} .${prefix} .videoWrapper {
+		#${id} .${prefix} .vpbp-video-wrapper {
 			border-radius: ${radius};
 		}
 		${videoFitCss(`#${id} .${prefix} `, videoFit)}

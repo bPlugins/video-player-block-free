@@ -20,7 +20,13 @@ const mountPlayers = () => {
     ".wp-block-vpb-video",
   );
 	videoEls.forEach(videoEl => {
-		const attributes = JSON.parse(videoEl.dataset.attributes);
+		// One player with unreadable data must not stop the ones after it.
+		let attributes;
+		try {
+			attributes = JSON.parse(videoEl.dataset.attributes);
+		} catch (e) {
+			return;
+		}
 
 		createRoot(videoEl).render(<>
 			<Style attributes={attributes} id={videoEl.id} />
@@ -172,7 +178,7 @@ const RenderVideo = ({ attributes }) => {
 	// (The effect above finds no node and does nothing.)
 	if (usesProviderPlayer(attributes)) {
 		return <div className={prefix}>
-			<div className='videoWrapper'>
+			<div className='vpbp-video-wrapper'>
 				<ProviderPlayer attributes={attributes} />
 			</div>
 		</div>;
@@ -185,7 +191,7 @@ const RenderVideo = ({ attributes }) => {
 	const lazyWait = Boolean(lazyLoad) && typeof IntersectionObserver !== 'undefined';
 
 	return <div className={prefix}>
-		<div className='videoWrapper' style={lazyWait ? lazyPlaceholderStyle(ratio, poster) : undefined}>
+		<div className='vpbp-video-wrapper' style={lazyWait ? lazyPlaceholderStyle(ratio, poster) : undefined}>
 			{isYT || isVM ? (
 				<div
 					ref={videoEl}

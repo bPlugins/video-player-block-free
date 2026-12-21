@@ -168,7 +168,7 @@ ${videoFitCss("", attributes.videoFit)}`;
    * Plyr initialises fine here, provided its SVG icon sprite is in the canvas
    * document (the bundled one, see ensurePlyrSprite below).
    *
-   * `playerKey` is used both as the React key on .videoWrapper and in the
+   * `playerKey` is used both as the React key on .vpbp-video-wrapper and in the
    * effect deps, so any settings change tears the wrapper down to a brand-new,
    * empty node before we rebuild Plyr — avoiding stale DOM / async-destroy
    * races that otherwise leave the control bar showing the previous config.
@@ -212,8 +212,8 @@ ${videoFitCss("", attributes.videoFit)}`;
     // YouTube/Vimeo are handled by the click-to-play portal façade, not here.
     if (isYoutube(source) || isVimeo(source)) return;
 
-    const videoWrapper = element.querySelector(".videoWrapper");
-    const videoTemplate = element.querySelector(".videoTemplate .media-source");
+    const videoWrapper = element.querySelector(".vpbp-video-wrapper");
+    const videoTemplate = element.querySelector(".vpbp-video-template .vpbp-media-source");
     if (!videoWrapper || !videoTemplate) return;
 
     // Always render the native <video> first (its `controls` attr already
@@ -341,7 +341,7 @@ ${videoFitCss("", attributes.videoFit)}`;
 
             <div className={prefix} ref={wrapperRef}>
               {isYoutube(source) || isVimeo(source) ? (
-                <div className="videoWrapper">
+                <div className="vpbp-video-wrapper">
                   {/* The frame is absolutely positioned, so this box carries
                       the player size (Aspect Ratio and Round Corner apply). */}
                   <div
@@ -376,16 +376,16 @@ ${videoFitCss("", attributes.videoFit)}`;
                 </div>
               ) : (
                 /* HTML5/self-hosted: a hidden <video> template is copied into
-                   the React-empty .videoWrapper, where the effect above drives
+                   the React-empty .vpbp-video-wrapper, where the effect above drives
                    Plyr (styled control bar reflecting the Controls toggles).
                    The template keeps native `controls` as a fallback in case
                    Plyr can't init in the canvas. */
                 <>
-                  <div className="videoWrapper" key={playerKey} />
-                  <div className="videoTemplate" style={{ display: "none" }}>
+                  <div className="vpbp-video-wrapper" key={playerKey} />
+                  <div className="vpbp-video-template" style={{ display: "none" }}>
                     {/* eslint-disable-next-line react/no-unknown-property */}
                     <video
-                      className="media-source"
+                      className="vpbp-media-source"
                       playsInline
                       {...(captions?.length
                         ? { crossOrigin: "anonymous" }

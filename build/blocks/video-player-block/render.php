@@ -26,6 +26,9 @@ if ( isset( $attributes['captions'] ) && is_array( $attributes['captions'] ) ) {
     }
 }
 
+// Old posts still carry this flag; the player does not use it.
+unset( $attributes['isSetup'] );
+
 // No video yet: render nothing. An empty <video src=""> resolves to the page
 // URL, so the browser downloaded the page again and showed a broken player.
 if ( '' === trim( (string) ( $attributes['source'] ?? '' ) ) ) {
@@ -39,7 +42,9 @@ if ( empty( $GLOBALS['vpbp_plyr_sprite_rendered'] ) ) {
     $vpbp_sprite_file = VPBP_DIR_PATH . 'public/images/plyr.svg';
     if ( file_exists( $vpbp_sprite_file ) ) {
         // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- trusted local Plyr SVG sprite
-        echo '<div id="sprite-plyr" hidden style="display:none">' . file_get_contents( $vpbp_sprite_file ) . '</div>';
+        // The file starts with an XML header and a DOCTYPE, which do not belong inside a page.
+        $vpbp_sprite = preg_replace( '/^.*?(?=<svg)/s', '', (string) file_get_contents( $vpbp_sprite_file ), 1 );
+        echo '<div id="sprite-plyr" hidden style="display:none">' . $vpbp_sprite . '</div>';
     }
 }
 ?>

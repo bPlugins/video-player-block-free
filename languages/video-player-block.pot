@@ -9,14 +9,14 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-20T10:40:24+00:00\n"
+"POT-Creation-Date: 2026-12-21T06:04:02+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: video-player-block\n"
 
 #. Plugin Name of the plugin
 #: plugin.php
-#: plugin.php:179
+#: plugin.php:182
 msgid "Video Player Block"
 msgstr ""
 
@@ -1228,6 +1228,7 @@ msgid "Unlimited Sites"
 msgstr ""
 
 #. translators: %d: Number of sites.
+#: build/admin/dashboard.js
 msgid "%d Site"
 msgid_plural "%d Sites"
 msgstr[0] ""
@@ -1257,35 +1258,33 @@ msgstr ""
 msgid "Free"
 msgstr ""
 
-#. translators: %d: Number of features in the free version.
-msgid "Show %d feature Free already has"
-msgid_plural "Show %d features Free already has"
-msgstr[0] ""
-msgstr[1] ""
-
 #: build/admin/dashboard.js
 msgid "Loading the latest pricing…"
 msgstr ""
 
 #. translators: 1: Number of demos, 2: Demo category name. <search /> is replaced with the search term.
+#: build/admin/dashboard.js
 msgid "<strong>%1$d</strong> demo in %2$s matching \"<search />\""
 msgid_plural "<strong>%1$d</strong> demos in %2$s matching \"<search />\""
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: Number of demos, 2: Demo category name.
+#: build/admin/dashboard.js
 msgid "<strong>%1$d</strong> demo in %2$s"
 msgid_plural "<strong>%1$d</strong> demos in %2$s"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: Number of demos. <search /> is replaced with the search term.
+#: build/admin/dashboard.js
 msgid "<strong>%d</strong> demo matching \"<search />\""
 msgid_plural "<strong>%d</strong> demos matching \"<search />\""
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: Number of demos.
+#: build/admin/dashboard.js
 msgid "<strong>%d</strong> demo"
 msgid_plural "<strong>%d</strong> demos"
 msgstr[0] ""
@@ -1365,6 +1364,7 @@ msgid "See what Pro adds to the free plugin."
 msgstr ""
 
 #. translators: %d: Number of Pro-only features.
+#: build/admin/dashboard.js
 msgid "<strong>%d</strong> feature is exclusive to Pro."
 msgid_plural "<strong>%d</strong> features are exclusive to Pro."
 msgstr[0] ""
@@ -1536,18 +1536,6 @@ msgstr ""
 #: build/admin/dashboard.js
 msgid "Close"
 msgstr ""
-
-#. translators: %d: Number of plugins. <search /> is replaced with the search term.
-msgid "<strong>%d</strong> plugin matching \"<search />\""
-msgid_plural "<strong>%d</strong> plugins matching \"<search />\""
-msgstr[0] ""
-msgstr[1] ""
-
-#. translators: %d: Number of plugins.
-msgid "<strong>%d</strong> plugin"
-msgid_plural "<strong>%d</strong> plugins"
-msgstr[0] ""
-msgstr[1] ""
 
 #: build/admin/dashboard.js
 msgid "Need any Assistance?"

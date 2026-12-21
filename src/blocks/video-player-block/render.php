@@ -10,28 +10,29 @@ if (!defined('ABSPATH')) {
 }
 
 // Only web URLs reach the player. The stored attributes stay as they are.
+$vpbp_attrs = $attributes;
 foreach ( array( 'source', 'poster' ) as $vpbp_key ) {
-    if ( isset( $attributes[ $vpbp_key ] ) && is_string( $attributes[ $vpbp_key ] ) ) {
-        $attributes[ $vpbp_key ] = esc_url_raw(
-            $attributes[ $vpbp_key ],
+    if ( isset( $vpbp_attrs[ $vpbp_key ] ) && is_string( $vpbp_attrs[ $vpbp_key ] ) ) {
+        $vpbp_attrs[ $vpbp_key ] = esc_url_raw(
+            $vpbp_attrs[ $vpbp_key ],
             'poster' === $vpbp_key ? array( 'http', 'https', 'data' ) : array( 'http', 'https' )
         );
     }
 }
-if ( isset( $attributes['captions'] ) && is_array( $attributes['captions'] ) ) {
-    foreach ( $attributes['captions'] as $vpbp_i => $vpbp_track ) {
+if ( isset( $vpbp_attrs['captions'] ) && is_array( $vpbp_attrs['captions'] ) ) {
+    foreach ( $vpbp_attrs['captions'] as $vpbp_i => $vpbp_track ) {
         if ( is_array( $vpbp_track ) && isset( $vpbp_track['src'] ) && is_string( $vpbp_track['src'] ) ) {
-            $attributes['captions'][ $vpbp_i ]['src'] = esc_url_raw( $vpbp_track['src'], array( 'http', 'https' ) );
+            $vpbp_attrs['captions'][ $vpbp_i ]['src'] = esc_url_raw( $vpbp_track['src'], array( 'http', 'https' ) );
         }
     }
 }
 
 // Old posts still carry this flag; the player does not use it.
-unset( $attributes['isSetup'] );
+unset( $vpbp_attrs['isSetup'] );
 
 // No video yet: render nothing. An empty <video src=""> resolves to the page
 // URL, so the browser downloaded the page again and showed a broken player.
-if ( '' === trim( (string) ( $attributes['source'] ?? '' ) ) ) {
+if ( '' === trim( (string) ( $vpbp_attrs['source'] ?? '' ) ) ) {
     return;
 }
 $vpbp_id    = wp_unique_id( 'vpbpVideoPlayer-' );
@@ -41,9 +42,9 @@ if ( empty( $GLOBALS['vpbp_plyr_sprite_rendered'] ) ) {
     $GLOBALS['vpbp_plyr_sprite_rendered'] = true;
     $vpbp_sprite_file = VPBP_DIR_PATH . 'public/images/plyr.svg';
     if ( file_exists( $vpbp_sprite_file ) ) {
-        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- trusted local Plyr SVG sprite
         // The file starts with an XML header and a DOCTYPE, which do not belong inside a page.
         $vpbp_sprite = preg_replace( '/^.*?(?=<svg)/s', '', (string) file_get_contents( $vpbp_sprite_file ), 1 );
+        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- trusted local Plyr SVG sprite
         echo '<div id="sprite-plyr" hidden style="display:none">' . $vpbp_sprite . '</div>';
     }
 }
@@ -52,5 +53,5 @@ if ( empty( $GLOBALS['vpbp_plyr_sprite_rendered'] ) ) {
     <?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() is properly escaped ?>
 	<?php echo get_block_wrapper_attributes(); ?>
     id='<?php echo esc_attr( $vpbp_id ); ?>'
-    data-attributes='<?php echo esc_attr( wp_json_encode( $attributes, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) ); ?>'
+    data-attributes='<?php echo esc_attr( wp_json_encode( $vpbp_attrs, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) ); ?>'
 ></div>

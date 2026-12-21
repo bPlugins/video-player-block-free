@@ -33,7 +33,7 @@ const dropGoogleFontImports = {
 // Rules for the Pro badge, the header upgrade button, the sale and inspector-info boxes, the video
 // modal, the demo gallery, the license switcher and a few other classes are dropped too: this
 // plugin renders none of them.
-const OWN_PANELS = ":is(.vpb-inspector, .bPlDropdownPopover, .vpb-advertise)";
+const OWN_PANELS = ":is(.vpb-inspector, .bPlDropdownPopover)";
 const UNUSED_SELECTOR = /\.(planBadge\.isPro|bPlButton\.upgrade|onSale|bPlInspectorInfo|bPlNowEditing|bPlVideoModal|bPlDashboardDemosGallery|bPlDashboardButtons|bPlDashboardContainer|pricingLicenseSwitcher|pricingLicenseBtn|pricingMultiPlanFeatures|pricingFeatureCheck|bPlToolbar|bPlAutoTab|helpTooltip|actions)\b/;
 const scopeBplToolsStyles = {
   postcssPlugin: "scope-bpl-tools-styles",

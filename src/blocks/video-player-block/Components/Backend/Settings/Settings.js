@@ -409,7 +409,7 @@ const Settings = ({ attributes, setAttributes }) => {
         )}
       </TabPanel>
 
-      <AdvertiseCard className="vpb-advertise" planLink={pricingUrl} />
+      <AdvertiseCard planLink={pricingUrl} />
     </InspectorControls>
   );
 };

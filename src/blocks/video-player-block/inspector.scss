@@ -393,10 +393,69 @@
   }
 }
 
-// bpl-tools AdvertiseCard renders outside the tab panel; sharp corners too.
-.bPlAdvertiseCard.vpb-advertise,
-.bPlAdvertiseCard.vpb-advertise * {
-  border-radius: 0 !important;
+// "Go for Pro" card at the bottom of the inspector. Sharp corners.
+.vpbp-advertise {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px;
+  text-align: center;
+  background: #eff6ff;
+  border: 1px solid #e5e7eb;
+
+  &:hover {
+    background: #fdfdfd;
+    border-color: #d1d5db;
+  }
+
+  &,
+  * {
+    border-radius: 0 !important;
+  }
+
+  .vpbp-advertise-badge {
+    margin: 0 0 12px;
+    padding: 2px 8px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: #fff;
+    background: #146ef5;
+  }
+
+  h4 {
+    margin: 0 0 8px !important;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.75;
+    color: #070127;
+  }
+
+  p {
+    margin: 0 0 20px !important;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: #146ef5;
+  }
+
+  .bPlButton {
+    justify-content: center;
+    width: 100%;
+    margin: 0 !important;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 4px 6px -1px #0000001a, 0 2px 4px -1px #0000000f;
+    transition: transform 0.15s ease, filter 0.15s ease;
+
+    &:hover {
+      filter: brightness(110%);
+      transform: translateY(-1px);
+    }
+  }
 }
 
 // Slash inserter: the selected row is blue, so the block icon turns white

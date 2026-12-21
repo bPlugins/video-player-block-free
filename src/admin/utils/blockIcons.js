@@ -29,29 +29,29 @@ const outlineIcon = (className, children) => (
   </svg>
 );
 
-export const videoPlayerIcon = outlineIcon("video-player-icon", <>
+export const videoPlayerIcon = outlineIcon("vpbp-video-player-icon", <>
     <rect x="2" y="6" width="13" height="12" />
     <polygon points="15,10.5 22,7 22,17 15,13.5" />
   </>);
 
-export const reactVideoPlayerIcon = outlineIcon("react-video-player-icon", <>
+export const reactVideoPlayerIcon = outlineIcon("vpbp-react-video-player-icon", <>
     <rect x="2" y="3" width="20" height="18" />
     <line x1="2" y1="8" x2="22" y2="8" />
     <polygon points="10,11.5 10,17.5 15,14.5" {...solid} />
   </>);
 
-export const videojsPlayerIcon = outlineIcon("videojs-player-icon", <>
+export const videojsPlayerIcon = outlineIcon("vpbp-videojs-player-icon", <>
     <circle cx="12" cy="12" r="10" />
     <polygon points="10,8 10,16 16,12" {...solid} />
   </>);
 
-export const vidstackPlayerIcon = outlineIcon("vidstack-icon", <>
+export const vidstackPlayerIcon = outlineIcon("vpbp-vidstack-icon", <>
     <rect x="2" y="4" width="20" height="16" />
     <polygon points="10,7.5 10,12.5 14,10" {...solid} />
     <line x1="5" y1="16" x2="19" y2="16" />
   </>);
 
-export const videoGalleryIcon = outlineIcon("video-gallery-icon", <>
+export const videoGalleryIcon = outlineIcon("vpbp-video-gallery-icon", <>
     <rect x="3" y="3" width="7" height="7" />
     <rect x="14" y="3" width="7" height="7" />
     <rect x="3" y="14" width="7" height="7" />
@@ -60,27 +60,27 @@ export const videoGalleryIcon = outlineIcon("video-gallery-icon", <>
     <polygon points="17,16.5 17,18.5 18.5,17.5" {...solid} />
   </>);
 
-export const videoLightboxIcon = outlineIcon("video-lightbox-icon", <>
+export const videoLightboxIcon = outlineIcon("vpbp-video-lightbox-icon", <>
     <rect x="2" y="4" width="20" height="16" />
     <circle cx="12" cy="12" r="5" {...solid} />
     <polygon points="11,10 11,14 14,12" fill="#ffffff" stroke="none" />
   </>);
 
-export const videoComparisonIcon = outlineIcon("video-comparison-icon", <>
+export const videoComparisonIcon = outlineIcon("vpbp-video-comparison-icon", <>
     <rect x="2" y="4" width="20" height="16" />
     <line x1="12" y1="4" x2="12" y2="20" />
     <polyline points="9,9 6,12 9,15" />
     <polyline points="15,9 18,12 15,15" />
   </>);
 
-export const videoTestimonialIcon = outlineIcon("video-testimonial-icon", <>
+export const videoTestimonialIcon = outlineIcon("vpbp-video-testimonial-icon", <>
     <rect x="2" y="3" width="20" height="14" />
     <polygon points="10,7 10,13 15,10" {...solid} />
     <circle cx="6" cy="20" r="1.5" {...solid} />
     <line x1="10" y1="20" x2="22" y2="20" strokeWidth="1.5" />
   </>);
 
-export const videoPlaylistIcon = outlineIcon("video-playlist-icon", <>
+export const videoPlaylistIcon = outlineIcon("vpbp-video-playlist-icon", <>
     <rect x="2" y="4" width="13" height="14" />
     <polygon points="7,8 7,14 12,11" {...solid} />
     <line x1="18" y1="6" x2="22" y2="6" />
@@ -89,7 +89,7 @@ export const videoPlaylistIcon = outlineIcon("video-playlist-icon", <>
     <line x1="18" y1="18" x2="20" y2="18" />
   </>);
 
-export const videoReelsIcon = outlineIcon("video-reels-icon", <>
+export const videoReelsIcon = outlineIcon("vpbp-video-reels-icon", <>
     <rect x="7" y="2" width="10" height="20" />
     <polygon points="10,8 10,16 15,12" {...solid} />
     <line x1="3" y1="8" x2="4" y2="8" />
@@ -100,7 +100,7 @@ export const videoReelsIcon = outlineIcon("video-reels-icon", <>
     <line x1="20" y1="16" x2="21" y2="16" />
   </>);
 
-export const videoTranscriptIcon = outlineIcon("video-transcript-icon", <>
+export const videoTranscriptIcon = outlineIcon("vpbp-video-transcript-icon", <>
     <rect x="2" y="3" width="9" height="14" />
     <polygon points="5.5,7.5 5.5,12.5 9,10" {...solid} />
     <line x1="14" y1="5" x2="22" y2="5" />

@@ -8,11 +8,19 @@ const FrontShortCode = ({ postType, shortCode, currentPostType }) => {
   const inputRef = useRef(null);
   const tooltip = useRef(null);
 
+  // navigator.clipboard only exists on https and localhost; plain http sites use execCommand.
+  const copyText = () =>
+    navigator.clipboard
+      ? navigator.clipboard.writeText(shortCode)
+      : new Promise((resolve, reject) =>
+          document.execCommand("copy") ? resolve() : reject(),
+        );
+
   const handleCopyShortCode = () => {
     const input = inputRef.current;
     if (input) {
       input.select();
-      navigator.clipboard.writeText(shortCode).then(() => {
+      copyText().then(() => {
         if (tooltip.current) {
           tooltip.current.textContent = __(
             "Copied Successfully!",
@@ -27,7 +35,7 @@ const FrontShortCode = ({ postType, shortCode, currentPostType }) => {
             }
           }, 1500);
         }
-      });
+      }).catch(() => {});
     }
   };
 

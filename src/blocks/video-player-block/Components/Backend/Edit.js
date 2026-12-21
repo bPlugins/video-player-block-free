@@ -302,28 +302,6 @@ ${videoFitCss("", attributes.videoFit)}`;
   const isPlayerPostType = ["video-player-block"].includes(currentPostType);
 
 
-  // useEffect(() => {
-  //   if (
-  //     typeof vpbpPipecheck !== "undefined" &&
-  //     !vpbpPipecheck &&
-  //     isPlayerPostType &&
-  //     !isSetup
-  //   ) {
-  //     setAttributes({ isSetup: true });
-  //   }
-  // }, [vpbpPipecheck, isPlayerPostType, isSetup]);
-
-  // if (isPlayerPostType && !isSetup) {
-  //   return (
-  //     <div>
-  //       <FrontShortCode
-  //         postType={currentPostType}
-  //         shortCode={`[vpbp_video_player id=${currentPostId}]`}
-  //       />
-  //     </div>
-  //   );
-  // }
-
   return (
     <>
       <Settings attributes={attributes} setAttributes={setAttributes} id={id} />

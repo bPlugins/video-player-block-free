@@ -67,6 +67,7 @@ const Captions = ({ captions = [], setAttributes }) => {
   // The row title is worked out here and stripped again before saving.
   const titled = captions.map((c, i) => ({
     ...c,
+    // translators: %d is the position of the caption track in the list.
     title: c.label || c.srclang || sprintf(__("Track %d", "video-player-block"), i + 1),
   }));
   const save = (next) =>

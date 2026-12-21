@@ -195,7 +195,10 @@ export const welcomeInfo = (adminUrl = "") => ({
         "<strong>Update:</strong> Removed the offers page.",
         "<strong>Update:</strong> Plyr 3.8.5 is bundled and loads only on pages that have a video player.",
         "<strong>Tweak:</strong> The admin dashboard makes no remote calls and installs no plugins.",
+        "<strong>Tweak:</strong> Added prefixed shortcode tags. The old ones keep working.",
+        "<strong>Tweak:</strong> The plugin says why it turns itself off next to the Pro plugin, and uninstall keeps your data while Pro is installed.",
         "<strong>Fix:</strong> The Help & Demos page opens only after the first activation.",
+        "<strong>Fix:</strong> A Vimeo video with no poster no longer sends a broken image request in the editor.",
       ],
     },
     {

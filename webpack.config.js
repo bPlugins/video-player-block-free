@@ -30,15 +30,17 @@ const dropGoogleFontImports = {
 // core editor: the .mt10 / .gap0 style spacing classes, a full-width block rule, a dashicon
 // rule and a rule on the core editor canvas, and an icon colour rule. Here they are limited to this plugin's own panels
 // and blocks, and the canvas rule is dropped (bpl-tools is untouched).
-// Rules for the Pro badge, the header upgrade button and the sale and inspector-info boxes are
-// dropped too: this plugin renders none of them.
+// Rules for the Pro badge, the header upgrade button, the sale and inspector-info boxes, the video
+// modal, the demo gallery, the license switcher and a few other classes are dropped too: this
+// plugin renders none of them.
 const OWN_PANELS = ":is(.vpb-inspector, .bPlDropdownPopover, .vpb-advertise)";
-const UNUSED_SELECTOR = /\.(planBadge\.isPro|bPlButton\.upgrade|onSale|bPlInspectorInfo|bPlNowEditing)\b/;
+const UNUSED_SELECTOR = /\.(planBadge\.isPro|bPlButton\.upgrade|onSale|bPlInspectorInfo|bPlNowEditing|bPlVideoModal|bPlDashboardDemosGallery|bPlDashboardButtons|bPlDashboardContainer|pricingLicenseSwitcher|pricingLicenseBtn|pricingMultiPlanFeatures|pricingFeatureCheck|bPlToolbar|bPlAutoTab|helpTooltip|actions)\b/;
 const scopeBplToolsStyles = {
   postcssPlugin: "scope-bpl-tools-styles",
   Once(root, { result }) {
     const file = String(root.source?.input?.file || result.opts?.from || "");
-    if (!/bpl-tools[\\/].*\.scss$/.test(file)) {
+    // dashboard.scss pulls bpl-tools' admin styles in with @import, so it counts too
+    if (!/(bpl-tools[\\/].*|src[\\/]admin[\\/]dashboard)\.scss$/.test(file)) {
       return;
     }
     const isEditorStyles = /bpl-tools[\\/]Components[\\/]style\.scss/.test(file);
@@ -73,6 +75,20 @@ const scopeBplToolsStyles = {
         return;
       }
       node.selectors = Array.from(new Set(selectors));
+    });
+    // The same unused rules inside @media blocks
+    root.walkAtRules("media", (atRule) => {
+      atRule.walkRules((rule) => {
+        const selectors = rule.selectors.filter((selector) => !UNUSED_SELECTOR.test(selector));
+        if (!selectors.length) {
+          rule.remove();
+        } else {
+          rule.selectors = selectors;
+        }
+      });
+      if (!atRule.nodes.length) {
+        atRule.remove();
+      }
     });
   },
 };

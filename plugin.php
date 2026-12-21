@@ -89,8 +89,8 @@ class VPBP_Free_Plugin {
      * Set a flag so we know a redirect is needed on the next admin page load.
      */
     public function onActivation( $network_wide = false ) {
-        // Only the first single-site activation redirects.
-        if ( $network_wide || get_option( 'vpbp_redirected_once' ) ) {
+        // Only the first single-site activation redirects, and not one from WP-CLI.
+        if ( $network_wide || ( defined( 'WP_CLI' ) && WP_CLI ) || get_option( 'vpbp_redirected_once' ) ) {
             return;
         }
         update_option( 'vpbp_activation_redirect', true );
@@ -112,10 +112,10 @@ class VPBP_Free_Plugin {
         delete_option( 'vpbp_activation_redirect' );
         update_option( 'vpbp_redirected_once', true );
 
-        // Don't redirect on bulk activate or WP-CLI.
+        // Don't redirect on bulk activate.
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended
         $activate_multi = isset( $_GET['activate-multi'] ) ? sanitize_text_field( wp_unslash( $_GET['activate-multi'] ) ) : '';
-        if ( ( defined( 'WP_CLI' ) && WP_CLI ) || ! empty( $activate_multi ) ) {
+        if ( ! empty( $activate_multi ) ) {
             return;
         }
 

@@ -48,12 +48,13 @@ delete_option( 'vpbp_review_state' );
 delete_option( 'vpbp_activation_redirect' );
 delete_option( 'vpbp_redirected_once' );
 delete_option( 'vpbp_sdk_entry_cleaned' );
+delete_option( 'vpbp_old_leftovers_cleaned' );
 // Left behind by the Freemius SDK that older versions bundled.
 delete_option( 'video-player-block-opt_in' );
 delete_option( 'video-player-block-marketing-allowed' );
 delete_option( 'video-player-block-redirect' );
 
 // 3. Delete per-user onboarding-tour dismissal flags.
-foreach ( [ 'vpbp_onboarding_dismissed', 'vpbp_onboarding_dashboard_dismissed', 'vpbp_onboarding_adminmenu_dismissed', 'vpbp_onboarding_cpteditor_dismissed', 'vpbp_onboarding_cptlist_dismissed' ] as $vpbp_meta_key ) {
+foreach ( [ 'bpl_bfcm2026_video_player_block_dismissed', 'vpbp_onboarding_dismissed', 'vpbp_onboarding_dashboard_dismissed', 'vpbp_onboarding_adminmenu_dismissed', 'vpbp_onboarding_cpteditor_dismissed', 'vpbp_onboarding_cptlist_dismissed' ] as $vpbp_meta_key ) {
 	delete_metadata( 'user', 0, $vpbp_meta_key, '', true );
 }

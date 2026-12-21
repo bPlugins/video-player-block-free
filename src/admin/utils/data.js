@@ -16,6 +16,7 @@ import { videoPlayerBanner } from "../assets/banner";
 import { videoPlayerLogo } from "../assets/logo";
 
 const slug = "video-player-block";
+const allDemosUrl = "https://bblockswp.com/demo/video-player-block-all-demos/";
 
 export const dashboardInfo = (info) => {
   const {
@@ -46,7 +47,7 @@ export const dashboardInfo = (info) => {
     },
     pages: {
       org: `https://wordpress.org/plugins/${slug}/`,
-      landing: `https://bplugins.com/products/${slug}/`,
+      landing: allDemosUrl, // the "View Demos" button
       docs: `https://bplugins.com/docs/${slug}/`,
       pricing: `https://bplugins.com/products/${slug}/pricing`,
     },
@@ -328,7 +329,7 @@ export const welcomeInfo = (adminUrl = "") => ({
 
 export const demoInfo = {
   allInOneLabel: __("See All Demos", "video-player-block"),
-  allInOneLink: "https://bblockswp.com/demo/video-player-block-all-demos/",
+  allInOneLink: allDemosUrl,
   demos: [
     {
       icon: videoPlayerIcon,

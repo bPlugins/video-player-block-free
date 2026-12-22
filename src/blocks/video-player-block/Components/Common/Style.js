@@ -1,11 +1,13 @@
 import { prefix } from '../../utils/data';
 import { videoFitCss } from '../../utils/videoFit';
 import { posterFitCss } from '../../utils/posterFit';
+import { cssSafeId } from '../../../../Components/Common/utils/cssSafeId';
 import { sanitizeStyleTag } from '../../../../Components/Common/utils/sanitizeStyleTag';
 import { cssSafeAttributes } from '../../../../Components/Common/utils/cssSafeAttributes';
 import { safeColor, safeLength } from '../../../../Components/Common/utils/cssValue';
 
-const Style = ({ attributes: rawAttributes, id }) => {
+const Style = ({ attributes: rawAttributes, id: rawId }) => {
+	const id = cssSafeId(rawId);
 	const attributes = cssSafeAttributes(rawAttributes);
 	const { posterFit, posterPosition, videoFit } = attributes;
 	const width = safeLength(attributes.width, "100%");

@@ -239,6 +239,7 @@ This plugin uses the following third-party libraries:
 == Changelog ==
 
 = 2.3.2 - 20 December 2026 =
+* Security: Text typed into block markup can no longer add its own CSS to the page.
 * Security: A color saved in a block's Accent Color can no longer run a script in the editor.
 * Security: Video, poster and caption links are checked before they are shown, and the shortcode only shows Video Player posts.
 * Security: A caption name can no longer run a script.

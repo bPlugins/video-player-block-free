@@ -23,6 +23,7 @@ class Enqueue {
         if ('video-player-block' === $typenow) {
             $asset = $this->asset('post');
             wp_enqueue_script('vpbp-admin-post-js', VPBP_DIR_URL . 'build/admin/post.js', array_merge($asset['dependencies'], ['wp-i18n']), $asset['version'], true);
+            wp_set_script_translations( 'vpbp-admin-post-js', 'video-player-block', VPBP_DIR_PATH . 'languages' );
             wp_enqueue_style('vpbp-admin-post-css', VPBP_DIR_URL . 'build/admin/post.css', [], $asset['version']);
         }
         // For the dashboard page

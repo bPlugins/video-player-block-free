@@ -50,8 +50,6 @@ delete_option( 'vpbp_redirected_once' );
 delete_option( 'vpbp_sdk_entry_cleaned' );
 delete_option( 'vpbp_old_leftovers_cleaned' );
 // Left behind by the Freemius SDK that older versions bundled.
-delete_option( 'video-player-block-opt_in' );
-delete_option( 'video-player-block-marketing-allowed' );
 delete_option( 'video-player-block-redirect' );
 
 // 3. Delete per-user onboarding-tour dismissal flags.

@@ -92,9 +92,6 @@ export default () => ({
           title: __("Autoplay and Start Muted switches.", "video-player-block")
         },
         {
-          title: __("Desktop and mobile autoplay/mute options.", "video-player-block")
-        },
-        {
           title: __("Lightweight player with fast page loading.", "video-player-block")
         },
         {
@@ -131,7 +128,7 @@ export default () => ({
           title: __("Create players using flexible shortcodes.", "video-player-block")
         },
         {
-          title: __("Preload media to optimize site speed.", "video-player-block")
+          title: __("Preload setting: none, metadata or auto.", "video-player-block")
         },
         {
           title: __("Option to easily disable media downloads.", "video-player-block")

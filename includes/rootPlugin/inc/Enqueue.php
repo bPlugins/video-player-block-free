@@ -29,7 +29,7 @@ class Enqueue {
         // For the dashboard page
         if (false !== strpos($screen, "video-player-block_page_vpbp-help-demo")) {
             $asset = $this->asset('dashboard');
-            wp_enqueue_script('vpbp-admin-dashboard-js', VPBP_DIR_URL . 'build/admin/dashboard.js', array_merge($asset['dependencies'], ['wp-util']), $asset['version'], true);
+            wp_enqueue_script('vpbp-admin-dashboard-js', VPBP_DIR_URL . 'build/admin/dashboard.js', array_merge($asset['dependencies'], ['wp-util', 'wp-core-data']), $asset['version'], true);
             wp_register_style('vpbp-admin-fonts', VPBP_DIR_URL . 'public/admin-fonts.css', [], VPBP_PLUGIN_VERSION);
             wp_enqueue_style('vpbp-admin-dashboard-css', VPBP_DIR_URL . 'build/admin/dashboard.css', ['vpbp-admin-fonts'], $asset['version']);
             wp_set_script_translations( 'vpbp-admin-dashboard-js', 'video-player-block', VPBP_DIR_PATH . 'languages' );

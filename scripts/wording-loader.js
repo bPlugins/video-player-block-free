@@ -17,6 +17,10 @@ const REPLACEMENTS = {
 	// Pricing tab (a bare #pricing never matched a route of the hash router).
 	"`planBadge ${isPremium ? 'isPro' : 'isFree'}`": "'planBadge isFree'",
 	"{isPremium && crownIcon}": "",
+	// A crown on the upgrade link reads like a locked feature
+	"{crownIcon}": "",
+	// uninstall.php keeps everything while Pro is installed
+	"When enabled, every piece of %s data is wiped from your database the moment the plugin is uninstalled.": "When enabled, all %s data is deleted when the plugin is uninstalled, unless Video Player Pro is installed.",
 	"{isPremium ? __('Pro Plan') : __('Free Plan')}": "{__('Free Plan')}",
 	"href='#pricing'": "href='#/pricing'",
 };

@@ -1,3 +1,4 @@
+import { __ } from "@wordpress/i18n";
 import { useEffect, useRef } from "react";
 import { PLYR_SPRITE, ensurePlyrSprite } from "../../utils/sprite";
 import { applyLivePlayback, setupEmbedResetOnEnd } from "../../utils/config";
@@ -149,7 +150,7 @@ const CanvasEmbedFrame = ({
   config,
   fallbackSrc = "",
   accentColor = "",
-  title = "Video",
+  title = __("Video", "video-player-block"),
   rebuildKey = "",
   nativeSrc = "",
   poster = "",

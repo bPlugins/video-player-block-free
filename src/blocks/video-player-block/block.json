@@ -13,8 +13,7 @@
   "textdomain": "video-player-block",
   "attributes": {
     "align": {
-      "type": "string",
-      "default": ""
+      "type": "string"
     },
     "source": {
       "type": "string",

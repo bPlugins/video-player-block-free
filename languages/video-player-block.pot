@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-22T04:31:59+00:00\n"
+"POT-Creation-Date: 2026-12-22T04:43:44+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: video-player-block\n"
@@ -656,6 +656,210 @@ msgid "Paste the code into your PHP file and replace <code>YOUR_ID</code> with t
 msgstr ""
 
 #: build/admin/dashboard.js
+msgid "<strong>Security:</strong> A color saved in a block's Accent Color can no longer run a script in the editor."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Security:</strong> Video, poster and caption links are checked before they are shown, and the shortcode only shows Video Player posts."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Update:</strong> Removed the bundled Freemius SDK, so there is no opt-in screen."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Update:</strong> Removed the offers page."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Update:</strong> Plyr 3.8.5 is bundled and loads only on pages that have a video player."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Tweak:</strong> The admin dashboard makes no remote calls and installs no plugins."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Tweak:</strong> Added prefixed shortcode tags. The old ones keep working."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Tweak:</strong> The plugin says why it turns itself off next to the Pro plugin, and uninstall keeps your data while Pro is installed."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> The Help & Demos page opens only after the first activation."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> A Vimeo video with no poster no longer sends a broken image request in the editor."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Tweak:</strong> Added an offers page to the plugin menu."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>New:</strong> Video Fit (Fit / Fill), Poster Fit (Cover / Contain) and Poster Position (Top / Center / Bottom) as picture buttons."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>New:</strong> Caption tracks are a draggable list with copy and delete; adding the first caption file turns the CC button on."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>New:</strong> Live YouTube and Vimeo player in the editor: one click plays or pauses and selects the block; Vimeo quality menu; Lazy Load really defers the video."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Improve:</strong> A cleaner sidebar organised by importance, one-click Aspect Ratio and size units, new dashboard icons and accent color."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Improve:</strong> Phone players show the Picture-in-Picture, Download and Restart buttons when you turn them on."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> An empty player renders nothing; smaller editor bundle."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> The editor and the page now show the same YouTube thumbnail."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> YouTube captions stay off in the editor when the setting is off, also on a slow site."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Security:</strong> Block settings can no longer break out of the block's CSS; the [video_player id=…] shortcode only shows Video Player posts; the admin dashboard library is updated."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Tweak:</strong> The first-time tour only appears where it fits."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>New:</strong> Dashboard, Docs, Support and Rate links on the Plugins screen."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> Activating Pro now always turns Free off, whichever folder Free is installed in."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Security:</strong> Hardened block CSS output and video embed ID handling."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>New:</strong> Added polite, dismissible WordPress.org review request notice."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> Fixed unwanted bullet dots appearing on list items in dashboard settings danger zone."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Tweak:</strong> Improved data cleanup handling on plugin uninstall."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>New:</strong> Five ready-made sections under Video Players in the inserter. Each one comes finished with heading, copy, aspect ratio, corner radius, accent colour and the right controls."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> Every bundled section showed a black player. The poster images now load correctly."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> The block now has a working preview in the inserter, and it shows the poster instead of a black player."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> Two column sections now use the width of the section around them instead of about half of it."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>New:</strong> Added <strong>Caption</strong> feature."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>New:</strong> Added custom aspect ratios."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>New:</strong> Added Lazy load controls."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>New:</strong> Responsive design improved."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>New:</strong> UX Improved."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> Fixed some bugs."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>New:</strong> Added HLS (.m3u8) and DASH (.mpd) streaming support (Pro)."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>New:</strong> Added Mux video integration (Pro)."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>New:</strong> Added lazy loading (free), and preloading and Google Cast / Chromecast support (Pro)."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Improve:</strong> Improved player styling: glassmorphism, shadow and border controls on the React engine (Pro)."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Improve:</strong> General performance improvements and bug fixes."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>New:</strong> Add 3 new advanced video player blocks (React, Video.js, Vidstack) (Pro)."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> Fixed build error."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> Fixed multiple render issue."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> Fixed autoplay."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Improve:</strong> Avoid loading assets where the block is not added."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>New:</strong> Added translate feature."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Update:</strong> Reduced PHP code."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Improve:</strong> Performance improvement."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>New:</strong> Initial release."
+msgstr ""
+
+#: build/admin/dashboard.js
 msgid "View More Changelogs"
 msgstr ""
 
@@ -800,10 +1004,6 @@ msgid "Option to easily disable media downloads."
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "Desktop and mobile autoplay/mute options."
-msgstr ""
-
-#: build/admin/dashboard.js
 msgid "Three premium player engines for modern web."
 msgstr ""
 
@@ -816,7 +1016,11 @@ msgid "Glassmorphism, shadow and border controls on the React engine."
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "Preload media to optimize site speed."
+msgid "Preload setting: none, metadata or auto."
+msgstr ""
+
+#: build/blocks/video-player-block/index.js
+msgid "Video"
 msgstr ""
 
 #: build/blocks/video-player-block/index.js build/blocks/video-player-block/view.js
@@ -982,10 +1186,6 @@ msgstr ""
 
 #: build/blocks/video-player-block/index.js
 msgid "Style"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Video"
 msgstr ""
 
 #: build/blocks/video-player-block/index.js
@@ -1656,11 +1856,6 @@ msgstr ""
 msgid "Delete plugin data on uninstall"
 msgstr ""
 
-#. translators: %s: Plugin name.
-#: build/admin/dashboard.js
-msgid "When enabled, every piece of %s data is wiped from your database the moment the plugin is uninstalled."
-msgstr ""
-
 #: build/admin/dashboard.js
 msgid "What will be permanently deleted:"
 msgstr ""
@@ -1915,4 +2110,8 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "Yes. You can upgrade any time from your account."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "When enabled, all %s data is deleted when the plugin is uninstalled, unless Video Player Pro is installed."
 msgstr ""

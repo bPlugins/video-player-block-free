@@ -35,7 +35,7 @@ const dropGoogleFontImports = {
 // plugin renders none of them. The same goes for the media, color and button-group controls,
 // the date picker and the spacing classes that no code of this plugin uses (checked against the built script).
 const OWN_PANELS = ":is(.vpb-inspector, .bPlDropdownPopover)";
-const UNUSED_SELECTOR = /\.(planBadge\.isPro|bPlButton\.upgrade|onSale|bPlInspectorInfo|bPlNowEditing|bPlVideoModal|bPlDashboardDemosGallery|bPlDashboardButtons|bPlDashboardContainer|pricingLicenseSwitcher|pricingLicenseBtn|pricingMultiPlanFeatures|pricingFeatureCheck|bPlToolbar|bPlAutoTab|helpTooltip|actions|gap(?:3|5|10|15|20|35)|mt(?:0|3|5|30|35)|mb(?:0|3|10|20|30|35)|m[lr](?:0|3|5|10|15|20|30|35)|flex[1-6]|bPlDropdown|bPlBtnGroup|bPlColorPopover|bPlCustomPopoverWrapper|bPlCustomPopoverChildren|bPlInlineMediaUpload__help|bPlMediaArea|bplMediaAreaErrorMessage|mediaAreaContainer|mediaPlusBtnWrapper|mediaPlusBtnCircle|mediaButton|mediaDelete|mediaImage|rateUs|CalendarDay(?:__default|__selected)?|DayPickerNavigation_button__horizontalDefault)\b/;
+const UNUSED_SELECTOR = /\.(planBadge\.isPro|bPlButton\.upgrade|onSale|bPlInspectorInfo|bPlNowEditing|bPlVideoModal|bPlDashboardDemosGallery|bPlDashboardButtons|bPlDashboardContainer|pricingLicenseSwitcher|pricingLicenseBtn|pricingMultiPlanFeatures|pricingFeatureCheck|bPlToolbar|bPlAutoTab|helpTooltip|actions|gap(?:0|3|5|10|15|20|35)|mt(?:0|3|5|30|35)|mb(?:0|3|10|20|30|35)|m[lr](?:0|3|5|10|15|20|30|35)|flex[1-6]|bPlDropdown|bPlBtnGroup|bPlColorPopover|bPlCustomPopoverWrapper|bPlCustomPopoverChildren|bPlInlineMediaUpload__help|bPlMediaArea|bplMediaAreaErrorMessage|mediaAreaContainer|mediaPlusBtnWrapper|mediaPlusBtnCircle|mediaButton|mediaDelete|mediaImage|rateUs|videoBtn|CalendarDay(?:__default|__selected)?|DayPickerNavigation_button__horizontalDefault)\b/;
 const scopeBplToolsStyles = {
   postcssPlugin: "scope-bpl-tools-styles",
   Once(root, { result }) {
@@ -76,6 +76,12 @@ const scopeBplToolsStyles = {
         return;
       }
       node.selectors = Array.from(new Set(selectors));
+    });
+    // Animations of the video button and modal that are no longer styled
+    root.walkAtRules("keyframes", (atRule) => {
+      if (/^bPlVideo(?:FadeIn|Pop|BtnSlideIn(?:Left|Right))$/.test(atRule.params)) {
+        atRule.remove();
+      }
     });
     // The same unused rules inside @media blocks
     root.walkAtRules("media", (atRule) => {

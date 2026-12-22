@@ -59,8 +59,6 @@ define('VPBP_DIR_URL', plugin_dir_url(__FILE__));
 define('VPBP_PUBLIC_DIR', VPBP_DIR_URL . 'public/');
 define('VPBP_DIR_PATH', plugin_dir_path(__FILE__));
 
-// Drops this plugin's old entry from the Freemius SDK list (admin only, once).
-require_once VPBP_DIR_PATH . '/includes/legacy-sdk-cleanup.php';
 require_once VPBP_DIR_PATH . '/includes/rootPlugin/plugin.php';
 require_once VPBP_DIR_PATH . '/includes/Onboarding.php';
 

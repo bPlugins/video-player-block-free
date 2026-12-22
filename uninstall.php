@@ -47,8 +47,6 @@ delete_option( 'vpbp_delete_data_on_uninstall' );
 delete_option( 'vpbp_review_state' );
 delete_option( 'vpbp_activation_redirect' );
 delete_option( 'vpbp_redirected_once' );
-delete_option( 'vpbp_sdk_entry_cleaned' );
-delete_option( 'vpbp_old_leftovers_cleaned' );
 // Left behind by the Freemius SDK that older versions bundled.
 delete_option( 'video-player-block-redirect' );
 

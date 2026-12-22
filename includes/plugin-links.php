@@ -39,6 +39,6 @@ add_filter( 'plugin_row_meta', function ( $meta, $file ) {
 
 	$meta[] = $link( 'https://bplugins.com/docs/video-player-block/', __( 'Docs', 'video-player-block' ) );
 	$meta[] = $link( 'https://wordpress.org/support/plugin/video-player-block/', __( 'Support', 'video-player-block' ) );
-	$meta[] = $link( 'https://wordpress.org/support/plugin/video-player-block/reviews/#new-post', __( 'Rate ★★★★★', 'video-player-block' ) );
+	$meta[] = $link( 'https://wordpress.org/support/plugin/video-player-block/reviews/#new-post', __( 'Rate this plugin', 'video-player-block' ) );
 	return $meta;
 }, 10, 2 );

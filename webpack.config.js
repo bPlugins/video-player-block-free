@@ -86,6 +86,13 @@ const scopeBplToolsStyles = {
         atRule.remove();
       }
     });
+    // bpl-tools folds the dashboard menu into a hamburger below a 1350px header, even on a
+    // 1440px screen. This header has no upgrade button, so the menu fits down to 920px.
+    root.walkAtRules("container", (atRule) => {
+      if (atRule.params === "(max-width: 1350px)") {
+        atRule.params = "(max-width: 920px)";
+      }
+    });
     // The same unused rules inside @media blocks
     root.walkAtRules("media", (atRule) => {
       atRule.walkRules((rule) => {
@@ -145,6 +152,11 @@ const rules = [
     test: /bpl-tools[\\/]Admin[\\/](Pricing|FeatureCompare|DealPage)[\\/]index\.js$/,
     enforce: "pre",
     use: path.resolve(__dirname, "scripts/local-product-loader.js"),
+  },
+  {
+    test: /bpl-tools[\\/]Components[\\/]ItemsPanel[\\/]Sortable\.js$/,
+    enforce: "pre",
+    use: path.resolve(__dirname, "scripts/sortable-keyboard-loader.js"),
   },
   {
     test: /bpl-tools[\\/].*\.jsx?$/,

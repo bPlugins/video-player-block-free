@@ -34,3 +34,31 @@ jobs:
           slug: video-player-block
           exclude-directories: 'src,scripts,tests,node_modules,.github'
           exclude-files: '.eslintrc.js,.gitignore,.prettierrc,phpcs.xml.dist'
+
+  build:
+    name: Build matches src
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: video-player-block
+      # The plugin imports from bpl-tools next to it (same tag as the readme)
+      - uses: actions/checkout@v4
+        with:
+          repository: bPlugins/bpl-tools
+          ref: v3.1.2
+          path: bpl-tools
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: video-player-block/package-lock.json
+      - run: npm ci
+        working-directory: video-player-block
+      - run: npm run build
+        working-directory: video-player-block
+      - name: Fail if the committed build is stale
+        working-directory: video-player-block
+        run: |
+          git diff --stat -- build
+          test -z "$(git status --porcelain -- build)"

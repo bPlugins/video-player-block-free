@@ -97,6 +97,7 @@ const Captions = ({ captions = [], setAttributes }) => {
         arrKey="captions"
         title="title"
         itemLabel={__("Track", "video-player-block")}
+        reorderLabel={__("Reorder track with the up and down arrow keys", "video-player-block")}
         minItem={0}
         newItem={{ src: "", label: "", srclang: "", default: false }}
         handleCopy={copy}

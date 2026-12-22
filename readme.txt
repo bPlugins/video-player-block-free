@@ -248,6 +248,7 @@ This plugin uses the following third-party libraries:
 * Tweak: Added prefixed shortcode tags. The old ones keep working.
 * Tweak: The plugin says why it turns itself off next to the Pro plugin, and uninstall keeps your data while Pro is installed.
 * Fix: The Help & Demos page opens only after the first activation.
+* Tweak: Caption tracks can be reordered with the keyboard, and the dashboard menu stays visible on laptop screens.
 * Fix: A Vimeo video with no poster no longer sends a broken image request in the editor.
 
 = 2.3.1 - 2 December 2026 =

@@ -199,6 +199,7 @@ export const welcomeInfo = (adminUrl = "") => ({
         __("<strong>Tweak:</strong> Added prefixed shortcode tags. The old ones keep working.", "video-player-block"),
         __("<strong>Tweak:</strong> The plugin says why it turns itself off next to the Pro plugin, and uninstall keeps your data while Pro is installed.", "video-player-block"),
         __("<strong>Fix:</strong> The Help & Demos page opens only after the first activation.", "video-player-block"),
+        __("<strong>Tweak:</strong> Caption tracks can be reordered with the keyboard, and the dashboard menu stays visible on laptop screens.", "video-player-block"),
         __("<strong>Fix:</strong> A Vimeo video with no poster no longer sends a broken image request in the editor.", "video-player-block"),
       ],
     },

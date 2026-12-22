@@ -89,3 +89,6 @@ export const getYoutubePoster = (id) => new Promise((resolve) => {
 	};
 	next();
 });
+
+// Plyr writes a track label into its menu as HTML.
+export const plainText = (value) => String(value || '').replace(/[<>]/g, '');

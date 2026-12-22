@@ -4,7 +4,7 @@ import { __ } from '@wordpress/i18n';
 
 import './style.scss';
 import Style from './Components/Common/Style';
-import { getExtension, isYoutube, isVimeo, getYoutubeId, getVimeoId, getVimeoHash, getYoutubePoster, hideNativeVimeoCaptions } from './utils/functions';
+import { getExtension, isYoutube, isVimeo, getYoutubeId, getVimeoId, getVimeoHash, getYoutubePoster, hideNativeVimeoCaptions, plainText } from './utils/functions';
 import { plyrConfig, setupEmbedResetOnEnd } from './utils/config';
 import { prefix } from './utils/data';
 import { ensurePlyrSprite } from './utils/sprite';
@@ -206,7 +206,7 @@ const RenderVideo = ({ attributes }) => {
 					{__( "Your browser does not support the video tag.", "video-player-block" )}
 					<source src={source} type={`video/${getExtension(source) || 'mp4'}`} />
 					{captions?.map((cap, index) => cap.src ? (
-						<track key={index} kind='captions' src={cap.src} label={cap.label} srcLang={cap.srclang} default={!!cap.default} />
+						<track key={index} kind='captions' src={cap.src} label={plainText(cap.label)} srcLang={plainText(cap.srclang)} default={!!cap.default} />
 					) : null)}
 				</video>
 			)}

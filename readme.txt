@@ -241,6 +241,7 @@ This plugin uses the following third-party libraries:
 = 2.3.2 - 20 December 2026 =
 * Security: A color saved in a block's Accent Color can no longer run a script in the editor.
 * Security: Video, poster and caption links are checked before they are shown, and the shortcode only shows Video Player posts.
+* Security: A caption name can no longer run a script.
 * Update: Removed the bundled Freemius SDK, so there is no opt-in screen.
 * Update: Removed the offers page.
 * Update: Plyr 3.8.5 is bundled and loads only on pages that have a video player.

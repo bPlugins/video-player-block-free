@@ -16,6 +16,7 @@ import {
   getVimeoId,
   controlsHandler,
   hideNativeVimeoCaptions,
+  plainText,
 } from "../../utils/functions";
 import { plyrConfig, applyLivePlayback } from "../../utils/config";
 import { ensurePlyrSprite } from "../../utils/sprite";
@@ -386,8 +387,8 @@ ${videoFitCss("", attributes.videoFit)}`;
                             key={index}
                             kind="captions"
                             src={cap.src}
-                            label={cap.label}
-                            srcLang={cap.srclang}
+                            label={plainText(cap.label)}
+                            srcLang={plainText(cap.srclang)}
                             default={!!cap.default}
                           />
                         ) : null,

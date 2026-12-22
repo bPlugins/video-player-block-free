@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-22T03:10:24+00:00\n"
+"POT-Creation-Date: 2026-12-22T04:31:59+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: video-player-block\n"
@@ -736,6 +736,10 @@ msgid "Buy Now"
 msgstr ""
 
 #: build/admin/dashboard.js
+msgid "Same powerful features on every plan, just choose how many sites you need."
+msgstr ""
+
+#: build/admin/dashboard.js
 msgid "Default responsive HTML5 video player block."
 msgstr ""
 
@@ -813,10 +817,6 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "Preload media to optimize site speed."
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Autoplay toggle with desktop/mobile settings."
 msgstr ""
 
 #: build/blocks/video-player-block/index.js build/blocks/video-player-block/view.js
@@ -1181,6 +1181,10 @@ msgstr ""
 
 #: build/blocks/video-player-block/index.js build/blocks/video-player-block/view.js
 msgid "Fill"
+msgstr ""
+
+#: build/blocks/video-player-block/index.js build/blocks/video-player-block/view.js
+msgid "HD"
 msgstr ""
 
 #: build/blocks/video-player-block/index.js

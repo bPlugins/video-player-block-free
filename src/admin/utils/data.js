@@ -401,4 +401,8 @@ export const pricingInfo = {
   featured: {
     selected: 3, // choose from licenses item
   },
+  // The plans are lifetime only, so the default line about downgrading does not fit
+  hero: {
+    description: __("Same powerful features on every plan, just choose how many sites you need.", "video-player-block"),
+  },
 };

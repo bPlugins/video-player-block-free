@@ -32,10 +32,13 @@ const dropGoogleFontImports = {
 // and blocks, and the canvas rule is dropped (bpl-tools is untouched).
 // Rules for the Pro badge, the header upgrade button, the sale and inspector-info boxes, the video
 // modal, the demo gallery, the license switcher and a few other classes are dropped too: this
-// plugin renders none of them. The same goes for the media, color and button-group controls,
+// plugin renders none of them. The same goes for the hashed @wordpress/components classes, the media, color and button-group controls,
 // the date picker and the spacing classes that no code of this plugin uses (checked against the built script).
 const OWN_PANELS = ":is(.vpb-inspector, .bPlDropdownPopover)";
-const UNUSED_SELECTOR = /\.(planBadge\.isPro|bPlButton\.upgrade|onSale|bPlInspectorInfo|bPlNowEditing|bPlVideoModal|bPlDashboardDemosGallery|bPlDashboardButtons|bPlDashboardContainer|pricingLicenseSwitcher|pricingLicenseBtn|pricingMultiPlanFeatures|pricingFeatureCheck|bPlToolbar|bPlAutoTab|bPlTabPanel\.(?:mini|small)|helpTooltip|actions|gap(?:0|3|5|10|15|20|35)|mt(?:0|3|5|30|35)|mb(?:0|3|10|20|30|35)|m[lr](?:0|3|5|10|15|20|30|35)|flex[1-6]|bPlDropdown|bPlBtnGroup|bPlColorPopover|bPlCustomPopoverWrapper|bPlCustomPopoverChildren|bPlInlineMediaUpload__help|bPlMediaArea|bplMediaAreaErrorMessage|mediaAreaContainer|mediaPlusBtnWrapper|mediaPlusBtnCircle|mediaButton|mediaDelete|mediaImage|rateUs|videoBtn|CalendarDay(?:__default|__selected)?|DayPickerNavigation_button__horizontalDefault)\b/;
+const UNUSED_SELECTOR = /\.(planBadge\.isPro|bPlButton\.upgrade|onSale|bPlInspectorInfo|bPlNowEditing|bPlVideoModal|bPlDashboardDemosGallery|bPlDashboardButtons|bPlDashboardContainer|pricingLicenseSwitcher|pricingLicenseBtn|pricingMultiPlanFeatures|pricingFeatureCheck|helpItem|css-[a-z0-9]+-\w+|bPlToolbar|bPlAutoTab|bPlTabPanel\.(?:mini|small)|helpTooltip|actions|gap(?:0|3|5|10|15|20|35)|mt(?:0|3|5|30|35)|mb(?:0|3|10|20|30|35)|m[lr](?:0|3|5|10|15|20|30|35)|flex[1-6]|bPlDropdown|bPlBtnGroup|bPlColorPopover|bPlCustomPopoverWrapper|bPlCustomPopoverChildren|bPlInlineMediaUpload__help|bPlMediaArea|bplMediaAreaErrorMessage|mediaAreaContainer|mediaPlusBtnWrapper|mediaPlusBtnCircle|mediaButton|mediaDelete|mediaImage|rateUs|videoBtn|CalendarDay(?:__default|__selected)?|DayPickerNavigation_button__horizontalDefault)\b/;
+// Button looks this plugin never asks for: it only renders the default primary button
+const UNUSED_BUTTON = /\.bPlButton[^\s,]*\.(variant-(secondary|danger)|outline|white|size-(small|medium))\b/;
+const isUnused = (selector) => UNUSED_SELECTOR.test(selector) || UNUSED_BUTTON.test(selector);
 const scopeBplToolsStyles = {
   postcssPlugin: "scope-bpl-tools-styles",
   Once(root, { result }) {
@@ -49,7 +52,7 @@ const scopeBplToolsStyles = {
       if (node.type !== "rule") {
         return;
       }
-      const selectors = node.selectors.filter((selector) => !UNUSED_SELECTOR.test(selector)).map((selector) => {
+      const selectors = node.selectors.filter((selector) => !isUnused(selector)).map((selector) => {
         if (!isEditorStyles) {
           return selector;
         }
@@ -86,7 +89,7 @@ const scopeBplToolsStyles = {
     // The same unused rules inside @media blocks
     root.walkAtRules("media", (atRule) => {
       atRule.walkRules((rule) => {
-        const selectors = rule.selectors.filter((selector) => !UNUSED_SELECTOR.test(selector));
+        const selectors = rule.selectors.filter((selector) => !isUnused(selector));
         if (!selectors.length) {
           rule.remove();
         } else {

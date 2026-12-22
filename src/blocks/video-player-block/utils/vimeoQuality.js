@@ -1,3 +1,5 @@
+import { __ } from "@wordpress/i18n";
+
 /**
  * Sets up Vimeo quality selector inside Plyr's settings menu.
  *
@@ -127,7 +129,7 @@ export const setupVimeoQuality = (player) => {
       if (!isNaN(resNum) && resNum >= 720) {
         const badge = doc.createElement("span");
         badge.className = "plyr__badge";
-        badge.textContent = "HD";
+        badge.textContent = __("HD", "video-player-block");
         badge.style.marginLeft = "6px";
         span.appendChild(badge);
       }

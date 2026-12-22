@@ -135,9 +135,6 @@ export default () => ({
         },
         {
           title: __("Option to easily disable media downloads.", "video-player-block")
-        },
-        {
-          title: __("Autoplay toggle with desktop/mobile settings.", "video-player-block")
         }
       ]
     }

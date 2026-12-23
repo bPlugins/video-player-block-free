@@ -20,7 +20,6 @@ Extend your video player with **Video Player Block Pro**:
 - **Advanced Player Engines**: React Video Player, Video.js, and Vidstack engines.
 - **Pro Video Blocks**: Video Gallery, Playlist, Lightbox, Reels, Comparison, Testimonial Card, and Transcript.
 - **HLS & DASH Streaming**: Professional HLS (.m3u8) and DASH (.mpd) streaming support.
-- **External Video Sources**: Support for Amazon S3, DigitalOcean Spaces, BunnyCDN, and other external hosting services.
 - **Google Cast & Chromecast**: Wirelessly stream video content to any Chromecast-enabled TV.
 - **Priority Support**: Access to expert assistance and regular updates.
 

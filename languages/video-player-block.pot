@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-23T02:18:42+00:00\n"
+"POT-Creation-Date: 2026-12-23T04:29:47+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: video-player-block\n"
@@ -1849,10 +1849,6 @@ msgid "Your data is protected"
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "All plugin data will be permanently removed if the plugin is uninstalled."
-msgstr ""
-
-#: build/admin/dashboard.js
 msgid "Even if you deactivate or uninstall the plugin, your settings and data stay intact."
 msgstr ""
 
@@ -1898,10 +1894,6 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "Enable data deletion on uninstall?"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Switching this on means that the next time this plugin is uninstalled, all data, configurations, and settings will be permanently removed from your database."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -2121,5 +2113,13 @@ msgid "Yes. You can upgrade any time from your account."
 msgstr ""
 
 #: build/admin/dashboard.js
+msgid "All plugin data is removed on uninstall, unless Video Player Pro is installed."
+msgstr ""
+
+#: build/admin/dashboard.js
 msgid "When enabled, all %s data is deleted when the plugin is uninstalled, unless Video Player Pro is installed."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Switching this on means that the next time this plugin is uninstalled, its data and settings will be permanently removed from your database, unless Video Player Pro is installed."
 msgstr ""

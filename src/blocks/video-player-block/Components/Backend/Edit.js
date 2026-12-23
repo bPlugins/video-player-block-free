@@ -382,7 +382,7 @@ ${videoFitCss("", attributes.videoFit)}`;
                         type={`video/${getExtension(source) || "mp4"}`}
                       />
                       {captions?.map((cap, index) =>
-                        cap.src ? (
+                        cap?.src ? (
                           <track
                             key={index}
                             kind="captions"

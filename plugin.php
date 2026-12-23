@@ -87,8 +87,8 @@ class VPBP_Free_Plugin {
      * Set a flag so we know a redirect is needed on the next admin page load.
      */
     public function onActivation( $network_wide = false ) {
-        // Only the first single-site activation redirects, and not one from WP-CLI.
-        if ( $network_wide || ( defined( 'WP_CLI' ) && WP_CLI ) || get_option( 'vpbp_redirected_once' ) ) {
+        // Only the first single-site activation redirects, and not one from WP-CLI or the REST API.
+        if ( $network_wide || ( defined( 'WP_CLI' ) && WP_CLI ) || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) || get_option( 'vpbp_redirected_once' ) ) {
             return;
         }
         update_option( 'vpbp_activation_redirect', true );

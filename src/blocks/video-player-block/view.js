@@ -205,7 +205,7 @@ const RenderVideo = ({ attributes }) => {
 				<video controls playsinline {...crossOriginProps} data-poster={poster} preload={lazyWait ? 'none' : 'metadata'} {...autoplayProps} {...mutedProps} ref={videoEl}>
 					{__( "Your browser does not support the video tag.", "video-player-block" )}
 					<source src={source} type={`video/${getExtension(source) || 'mp4'}`} />
-					{captions?.map((cap, index) => cap.src ? (
+					{captions?.map((cap, index) => cap?.src ? (
 						<track key={index} kind='captions' src={cap.src} label={plainText(cap.label)} srcLang={plainText(cap.srclang)} default={!!cap.default} />
 					) : null)}
 				</video>

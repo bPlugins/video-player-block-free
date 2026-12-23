@@ -21,6 +21,8 @@ const REPLACEMENTS = {
 	"{crownIcon}": "",
 	// uninstall.php keeps everything while Pro is installed
 	"When enabled, every piece of %s data is wiped from your database the moment the plugin is uninstalled.": "When enabled, all %s data is deleted when the plugin is uninstalled, unless Video Player Pro is installed.",
+	"All plugin data will be permanently removed if the plugin is uninstalled.": "All plugin data is removed on uninstall, unless Video Player Pro is installed.",
+	"all data, configurations, and settings will be permanently removed from your database.": "its data and settings will be permanently removed from your database, unless Video Player Pro is installed.",
 	"{isPremium ? __('Pro Plan') : __('Free Plan')}": "{__('Free Plan')}",
 	"href='#pricing'": "href='#/pricing'",
 };

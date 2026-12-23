@@ -83,14 +83,6 @@
       margin-top: 18px;
     }
 
-    > .components-panel__body-title + * {
-      margin-top: 16px;
-    }
-
-    > .components-panel__body-title button {
-      font-weight: 600;
-    }
-
     // Legacy spacing utility: let the rhythm above own the spacing.
     .mt15 {
       margin-top: 0;
@@ -131,8 +123,7 @@
       background: #e0e0e0;
     }
 
-    &:first-child,
-    .components-panel__body-title + & {
+    &:first-child {
       margin-top: 16px;
     }
   }
@@ -257,8 +248,7 @@
 
   // One selected look for every one-click choice (WordPress makes a pressed
   // button black; segmented rows use the accent color).
-  .vpb-control-presets,
-  .vpb-choice-grid {
+  .vpb-control-presets {
     .components-button.is-pressed {
       box-shadow: none;
       background: var(--vpb-accent);
@@ -318,24 +308,6 @@
     }
   }
 
-  // ChoiceControl when one row is too narrow: equal buttons in a grid.
-  .vpb-choice-grid {
-    display: grid;
-    grid-template-columns: repeat(var(--vpb-choice-columns, 3), 1fr);
-    gap: 4px;
-
-    .components-button {
-      justify-content: center;
-      min-width: 0;
-      height: 32px;
-      padding: 0 6px;
-      box-shadow: inset 0 0 0 1px #949494;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-  }
-
   // --- Size fields (_shared/SizeControl.js) -----------------------------------
   // Number and one-click unit buttons on one row.
   .vpb-size-row {
@@ -346,11 +318,6 @@
     > :first-child {
       flex: 1 1 auto;
       min-width: 0;
-    }
-
-    > .components-toggle-group-control {
-      flex: 0 0 auto;
-      width: auto;
     }
   }
 

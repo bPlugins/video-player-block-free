@@ -150,7 +150,7 @@ function vpbp_free_review_notice() {
 	$GLOBALS['bplugins_review_notice_shown'] = true; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 
 	$link = function ( $action ) use ( $cfg ) {
-		return esc_url( wp_nonce_url( add_query_arg( $cfg['param'], $action ), $cfg['param'] . '_' . $action ) );
+		return wp_nonce_url( add_query_arg( $cfg['param'], $action ), $cfg['param'] . '_' . $action );
 	};
 	?>
 	<div class="notice notice-info" style="padding:12px 16px;">
@@ -166,9 +166,9 @@ function vpbp_free_review_notice() {
 			<?php esc_html_e( 'A short review on WordPress.org helps other people find the plugin and tells us what to improve. It takes about a minute.', 'video-player-block' ); ?>
 		</p>
 		<p style="margin:0;">
-			<a class="button button-primary" href="<?php echo $link( 'review' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in $link(). ?>" target="_blank" rel="noopener" onclick="this.closest('.notice').style.display='none'"><?php esc_html_e( 'Leave a review', 'video-player-block' ); ?></a>
-			<a class="button" href="<?php echo $link( 'later' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in $link(). ?>"><?php esc_html_e( 'Maybe later', 'video-player-block' ); ?></a>
-			<a class="button-link" style="margin-left:8px;" href="<?php echo $link( 'done' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in $link(). ?>"><?php esc_html_e( "I already did / don't show again", 'video-player-block' ); ?></a>
+			<a class="button button-primary" href="<?php echo esc_url( $link( 'review' ) ); ?>" target="_blank" rel="noopener" onclick="this.closest('.notice').style.display='none'"><?php esc_html_e( 'Leave a review', 'video-player-block' ); ?></a>
+			<a class="button" href="<?php echo esc_url( $link( 'later' ) ); ?>"><?php esc_html_e( 'Maybe later', 'video-player-block' ); ?></a>
+			<a class="button-link" style="margin-left:8px;" href="<?php echo esc_url( $link( 'done' ) ); ?>"><?php esc_html_e( "I already did / don't show again", 'video-player-block' ); ?></a>
 		</p>
 	</div>
 	<?php

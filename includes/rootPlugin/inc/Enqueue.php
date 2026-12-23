@@ -20,7 +20,7 @@ class Enqueue {
     function adminEnqueueScripts($screen) {
         global $typenow;
         // For post type screens (post.js reads wp.i18n as a global, so the build does not list it)
-        if ('video-player-block' === $typenow) {
+        if ('video-player-block' === $typenow && false === strpos($screen, 'vpbp-help-demo')) {
             $asset = $this->asset('post');
             wp_enqueue_script('vpbp-admin-post-js', VPBP_DIR_URL . 'build/admin/post.js', array_merge($asset['dependencies'], ['wp-i18n']), $asset['version'], true);
             wp_set_script_translations( 'vpbp-admin-post-js', 'video-player-block', VPBP_DIR_PATH . 'languages' );

@@ -44,8 +44,14 @@ if ( empty( $GLOBALS['vpbp_plyr_sprite_rendered'] ) ) {
     if ( file_exists( $vpbp_sprite_file ) ) {
         // The file starts with an XML header and a DOCTYPE, which do not belong inside a page.
         $vpbp_sprite = preg_replace( '/^.*?(?=<svg)/s', '', (string) file_get_contents( $vpbp_sprite_file ), 1 );
-        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- trusted local Plyr SVG sprite
-        echo '<div id="sprite-plyr" hidden style="display:none">' . $vpbp_sprite . '</div>';
+        // wp_kses matches attribute names in lower case and prints them as written.
+        $vpbp_allowed = array(
+            'svg'    => array( 'xmlns' => true, 'xmlns:xlink' => true ),
+            'defs'   => array(),
+            'symbol' => array( 'id' => true, 'viewbox' => true ),
+            'path'   => array( 'd' => true, 'fill-rule' => true, 'fill-opacity' => true ),
+        );
+        echo '<div id="sprite-plyr" hidden style="display:none">' . wp_kses( $vpbp_sprite, $vpbp_allowed ) . '</div>';
     }
 }
 ?>

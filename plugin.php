@@ -196,11 +196,11 @@ new VPBP_Free_Plugin();
 
 // Add custom block category
 add_filter('block_categories_all', function ($categories, $post) {
-    array_unshift($categories, [
+    $categories[] = [
         'slug'  => 'vpbpblocks',
         'title' => __('Video Player Block', 'video-player-block'),
         'icon' => 'vpbp-categories-icon dashicons dashicons-media-video',
-    ]);
+    ];
     return $categories;
 }, 10, 2);
 

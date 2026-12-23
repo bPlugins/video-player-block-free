@@ -9,14 +9,14 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-23T05:30:10+00:00\n"
+"POT-Creation-Date: 2026-12-23T07:06:12+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: video-player-block\n"
 
 #. Plugin Name of the plugin
 #: plugin.php
-#: plugin.php:199
+#: plugin.php:201
 msgid "Video Player Block"
 msgstr ""
 
@@ -307,11 +307,11 @@ msgstr ""
 msgid "Upgrade"
 msgstr ""
 
-#: plugin.php:56
+#: plugin.php:58
 msgid "Video Player Block was not activated because its Pro version is active and already includes all of its features."
 msgstr ""
 
-#: plugin.php:57
+#: plugin.php:59
 msgid "Video Player Block was turned off because its Pro version is active and already includes all of its features."
 msgstr ""
 
@@ -656,11 +656,19 @@ msgid "Paste the code into your PHP file and replace <code>YOUR_ID</code> with t
 msgstr ""
 
 #: build/admin/dashboard.js
+msgid "<strong>Security:</strong> Text typed into block markup can no longer add its own CSS to the page."
+msgstr ""
+
+#: build/admin/dashboard.js
 msgid "<strong>Security:</strong> A color saved in a block's Accent Color can no longer run a script in the editor."
 msgstr ""
 
 #: build/admin/dashboard.js
 msgid "<strong>Security:</strong> Video, poster and caption links are checked before they are shown, and the shortcode only shows Video Player posts."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Security:</strong> A caption name can no longer run a script."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -705,6 +713,10 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "<strong>Tweak:</strong> Entries that older versions left in the database are removed after the update."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Tweak:</strong> Removed unused editor and dashboard styles."
 msgstr ""
 
 #: build/admin/dashboard.js

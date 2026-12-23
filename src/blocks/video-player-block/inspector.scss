@@ -37,13 +37,9 @@
   .components-tab-panel__tabs button,
   .components-input-control__backdrop,
   .components-text-control__input,
-  .components-select-control__input,
   input[type="text"],
   input[type="url"],
   input[type="number"],
-  select,
-  textarea,
-  .components-notice,
   .bPlColorButton,
   .bPlColorButtonContainer {
     border-radius: 0 !important;
@@ -151,10 +147,6 @@
   // --- Controls --------------------------------------------------------------
   .components-toggle-control .components-base-control__field > label {
     line-height: 1.4;
-  }
-
-  .components-range-control {
-    margin-bottom: 0;
   }
 
   .components-toggle-group-control {

@@ -25,6 +25,8 @@ const REPLACEMENTS = {
 	"all data, configurations, and settings will be permanently removed from your database.": "its data and settings will be permanently removed from your database, unless Video Player Pro is installed.",
 	"{isPremium ? __('Pro Plan') : __('Free Plan')}": "{__('Free Plan')}",
 	"href='#pricing'": "href='#/pricing'",
+	// Every plan is lifetime only, so Pricing and Feature Comparison need no billing cycle switch
+	"{cycles.length > 1 && <div": "{false && <div",
 };
 
 module.exports = function wordingLoader(source) {

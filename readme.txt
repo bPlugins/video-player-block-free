@@ -248,6 +248,7 @@ This plugin uses the following third-party libraries:
 * Update: Plyr 3.8.5 is bundled and loads only on pages that have a video player.
 * Tweak: The admin dashboard makes no remote calls and installs no plugins.
 * Tweak: Added prefixed shortcode tags. The old ones keep working.
+* Tweak: Removed unused editor and dashboard styles.
 * Tweak: The plugin says why it turns itself off next to the Pro plugin, and uninstall keeps your data while Pro is installed.
 * Fix: The Help & Demos page opens only after the first activation.
 * Tweak: Caption tracks can be reordered with the keyboard, and the dashboard menu stays visible on laptop screens.

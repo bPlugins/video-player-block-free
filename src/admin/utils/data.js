@@ -1,4 +1,5 @@
 import { __ } from "@wordpress/i18n";
+import { safeHTML } from "@wordpress/dom";
 import {
   videoPlayerIcon,
   reactVideoPlayerIcon,
@@ -64,7 +65,20 @@ export const dashboardInfo = (info) => {
   };
 };
 
-export const welcomeInfo = (adminUrl = "") => ({
+// Step texts and changelog lines are printed as HTML, translations included
+const withSafeHtml = ({ gettingStarted, changelogs, ...info }) => ({
+  ...info,
+  gettingStarted: {
+    ...gettingStarted,
+    tabs: gettingStarted.tabs.map((tab) => ({
+      ...tab,
+      steps: tab.steps.map((step) => ({ ...step, body: safeHTML(step.body) })),
+    })),
+  },
+  changelogs: changelogs.map((log) => ({ ...log, list: log.list.map((item) => safeHTML(item)) })),
+});
+
+export const welcomeInfo = (adminUrl = "") => withSafeHtml({
   // Hero card keyword chips
   keywords: ["YouTube", "Vimeo", __("Self-hosted", "video-player-block")],
   keywordsLabel: __("Supports", "video-player-block"),
@@ -190,8 +204,10 @@ export const welcomeInfo = (adminUrl = "") => ({
       version: "2.3.2 - 20 Dec 26",
       type: "update",
       list: [
+        __("<strong>Security:</strong> Text typed into block markup can no longer add its own CSS to the page.", "video-player-block"),
         __("<strong>Security:</strong> A color saved in a block's Accent Color can no longer run a script in the editor.", "video-player-block"),
         __("<strong>Security:</strong> Video, poster and caption links are checked before they are shown, and the shortcode only shows Video Player posts.", "video-player-block"),
+        __("<strong>Security:</strong> A caption name can no longer run a script.", "video-player-block"),
         __("<strong>Update:</strong> Removed the bundled Freemius SDK, so there is no opt-in screen.", "video-player-block"),
         __("<strong>Update:</strong> Removed the offers page.", "video-player-block"),
         __("<strong>Update:</strong> Plyr 3.8.5 is bundled and loads only on pages that have a video player.", "video-player-block"),
@@ -203,6 +219,7 @@ export const welcomeInfo = (adminUrl = "") => ({
         __("<strong>Fix:</strong> A Vimeo video with no poster no longer sends a broken image request in the editor.", "video-player-block"),
         __("<strong>Fix:</strong> An empty caption entry no longer breaks the player.", "video-player-block"),
         __("<strong>Tweak:</strong> Entries that older versions left in the database are removed after the update.", "video-player-block"),
+        __("<strong>Tweak:</strong> Removed unused editor and dashboard styles.", "video-player-block"),
       ],
     },
     {

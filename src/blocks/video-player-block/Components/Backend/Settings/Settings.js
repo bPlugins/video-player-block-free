@@ -352,7 +352,6 @@ const Settings = ({ attributes, setAttributes }) => {
                 {!usesProviderPlayer(attributes) ? (
                   <ChoiceControl
                     label={__("Video Fit", "video-player-block")}
-                    labelPosition="left"
                     value={videoFit || "contain"}
                     options={videoFitOptions}
                     onChange={(val) => setAttributes({ videoFit: val })}

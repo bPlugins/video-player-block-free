@@ -1,5 +1,6 @@
 const defaultConfig = require("@wordpress/scripts/config/webpack.config");
 const ESLintPlugin = require("eslint-webpack-plugin");
+const TerserPlugin = require("terser-webpack-plugin");
 const path = require("path");
 
 const plugins = defaultConfig.plugins.filter((p) => {
@@ -35,10 +36,19 @@ const dropGoogleFontImports = {
 // plugin renders none of them. The same goes for the hashed @wordpress/components classes, the media, color and button-group controls,
 // the date picker and the spacing classes that no code of this plugin uses (checked against the built script).
 const OWN_PANELS = ":is(.vpb-inspector, .bPlDropdownPopover)";
-const UNUSED_SELECTOR = /\.(planBadge\.isPro|bPlButton\.upgrade|onSale|bPlInspectorInfo|bPlNowEditing|bPlVideoModal|bPlDashboardDemosGallery|bPlDashboardButtons|bPlDashboardContainer|pricingLicenseSwitcher|pricingLicenseBtn|pricingMultiPlanFeatures|pricingFeatureCheck|helpItem|css-[a-z0-9]+-\w+|bPlToolbar|bPlAutoTab|bPlTabPanel\.(?:mini|small)|helpTooltip|actions|gap(?:0|3|5|10|15|20|35)|mt(?:0|3|5|30|35)|mb(?:0|3|10|20|30|35)|m[lr](?:0|3|5|10|15|20|30|35)|flex[1-6]|bPlDropdown|bPlBtnGroup|bPlColorPopover|bPlCustomPopoverWrapper|bPlCustomPopoverChildren|bPlInlineMediaUpload__help|bPlMediaArea|bplMediaAreaErrorMessage|mediaAreaContainer|mediaPlusBtnWrapper|mediaPlusBtnCircle|mediaButton|mediaDelete|mediaImage|rateUs|videoBtn|CalendarDay(?:__default|__selected)?|DayPickerNavigation_button__horizontalDefault)\b/;
+const UNUSED_SELECTOR = /\.(planBadge\.isPro|bPlButton\.upgrade|onSale|bPlInspectorInfo|bPlNowEditing|bPlVideoModal|bPlDashboardDemosGallery|bPlDashboardButtons|bPlDashboardContainer|pricingLicenseSwitcher|pricingLicenseBtn|pricingMultiPlanFeatures|pricingFeatureCheck|helpItem|css-[a-z0-9]+-\w+|bPlToolbar|bPlAutoTab|bPlTabPanel\.(?:mini|small)|helpTooltip|actions|gap(?:0|3|5|10|15|20|35)|mt(?:0|3|5|30|35)|mb(?:0|3|10|20|30|35)|m[lr](?:0|3|5|10|15|20|30|35)|flex[1-6]|bPlDropdown|bPlBtnGroup|bPlColorPopover|bPlCustomPopoverWrapper|bPlCustomPopoverChildren|bPlInlineMediaUpload__help|bPlMediaArea|bplMediaAreaErrorMessage|mediaAreaContainer|mediaPlusBtnWrapper|mediaPlusBtnCircle|mediaButton|mediaDelete|mediaImage|rateUs|videoBtn|CalendarDay(?:__default|__selected)?|DayPickerNavigation_button__horizontalDefault|pricingCycle\w*|fcCycle\w*|pricingSave|fcSave)\b/;
 // Button looks this plugin never asks for: it only renders the default primary button
 const UNUSED_BUTTON = /\.bPlButton[^\s,]*\.(variant-(secondary|danger)|outline|white|size-(small|medium))\b/;
-const isUnused = (selector) => UNUSED_SELECTOR.test(selector) || UNUSED_BUTTON.test(selector);
+// Editor styles for controls the plugin never renders. The dashboard has its own toggles and
+// notices, so these only apply to bpl-tools' Components styles. Range and number inputs stay in the
+// popover: the colour picker uses them for RGB and HSL.
+const UNUSED_CONTROL = /\.(components-(notice|datetime|radio-control|checkbox-control|circular-option-picker|form-token-field|unit-control)|bPlColorPalette|itemAction \.(removeItem|duplicateItem)|bplItemTitle)/;
+const UNUSED_IN_POPOVER = /\.components-popover__content .*(\.components-(toggle-control|form-toggle|toggle-group-control)|\.addItem)/;
+const UNUSED_IN_PANEL = /^\.bPlPanelBody .*\.components-(range|number)-control/;
+const isUnused = (selector, file) =>
+  UNUSED_SELECTOR.test(selector) ||
+  UNUSED_BUTTON.test(selector) ||
+  (/bpl-tools[\\/]Components[\\/]/.test(file) && [UNUSED_CONTROL, UNUSED_IN_POPOVER, UNUSED_IN_PANEL].some((re) => re.test(selector)));
 const scopeBplToolsStyles = {
   postcssPlugin: "scope-bpl-tools-styles",
   Once(root, { result }) {
@@ -52,7 +62,7 @@ const scopeBplToolsStyles = {
       if (node.type !== "rule") {
         return;
       }
-      const selectors = node.selectors.filter((selector) => !isUnused(selector)).map((selector) => {
+      const selectors = node.selectors.filter((selector) => !isUnused(selector, file)).map((selector) => {
         if (!isEditorStyles) {
           return selector;
         }
@@ -96,7 +106,7 @@ const scopeBplToolsStyles = {
     // The same unused rules inside @media blocks
     root.walkAtRules("media", (atRule) => {
       atRule.walkRules((rule) => {
-        const selectors = rule.selectors.filter((selector) => !isUnused(selector));
+        const selectors = rule.selectors.filter((selector) => !isUnused(selector, file));
         if (!selectors.length) {
           rule.remove();
         } else {
@@ -219,5 +229,13 @@ module.exports = {
   // webpack's logger; they come from the build tools, not from anything we can fix here.
   infrastructureLogging: { level: "error" },
   stats: { logging: "error" },
-  optimization: {},
+  optimization: {
+    // Keep the translators comments so make-pot can read them from the built files
+    minimizer: [
+      new TerserPlugin({
+        extractComments: false,
+        terserOptions: { compress: { passes: 2 }, format: { comments: /translators:|@preserve|@license|@cc_on|^\**!/i } },
+      }),
+    ],
+  },
 };

@@ -16,6 +16,7 @@
 import { __ } from "@wordpress/i18n";
 import apiFetch from "@wordpress/api-fetch";
 import domReady from "@wordpress/dom-ready";
+import { safeHTML } from "@wordpress/dom";
 import { driver } from "driver.js";
 import "driver.js/dist/driver.css";
 import "./onboarding.scss";
@@ -242,6 +243,16 @@ const readySelectorByContext = {
 };
 const readySelector = readySelectorByContext[context] || readySelectorByContext["cpt-editor"];
 
+// driver.js prints titles and texts as HTML, translations included
+const withSafeHtml = (step) => ({
+  ...step,
+  popover: {
+    ...step.popover,
+    title: safeHTML(step.popover.title),
+    description: safeHTML(step.popover.description),
+  },
+});
+
 domReady(() => {
   // Give up waiting after ~10s and run anyway — unmatched steps degrade to
   // centered popovers.
@@ -262,7 +273,7 @@ domReady(() => {
       doneBtnText: __("Get started", "video-player-block"),
       progressText: "{{current}} / {{total}}",
       onDestroyed: dismiss,
-      steps: stepsByContext[context] || cptEditorSteps,
+      steps: (stepsByContext[context] || cptEditorSteps).map(withSafeHtml),
     }).drive();
   }, 250);
 });

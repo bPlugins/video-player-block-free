@@ -201,6 +201,8 @@ export const welcomeInfo = (adminUrl = "") => ({
         __("<strong>Fix:</strong> The Help & Demos page opens only after the first activation.", "video-player-block"),
         __("<strong>Tweak:</strong> Caption tracks can be reordered with the keyboard, and the dashboard menu stays visible on laptop screens.", "video-player-block"),
         __("<strong>Fix:</strong> A Vimeo video with no poster no longer sends a broken image request in the editor.", "video-player-block"),
+        __("<strong>Fix:</strong> An empty caption entry no longer breaks the player.", "video-player-block"),
+        __("<strong>Tweak:</strong> Entries that older versions left in the database are removed after the update.", "video-player-block"),
       ],
     },
     {

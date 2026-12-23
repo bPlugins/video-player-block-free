@@ -252,6 +252,8 @@ This plugin uses the following third-party libraries:
 * Fix: The Help & Demos page opens only after the first activation.
 * Tweak: Caption tracks can be reordered with the keyboard, and the dashboard menu stays visible on laptop screens.
 * Fix: A Vimeo video with no poster no longer sends a broken image request in the editor.
+* Fix: An empty caption entry no longer breaks the player.
+* Tweak: Entries that older versions left in the database are removed after the update.
 
 = 2.3.1 - 2 December 2026 =
 * Tweak: Added an offers page to the plugin menu.

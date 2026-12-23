@@ -9,14 +9,14 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-23T04:29:47+00:00\n"
+"POT-Creation-Date: 2026-12-23T05:09:44+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: video-player-block\n"
 
 #. Plugin Name of the plugin
 #: plugin.php
-#: plugin.php:180
+#: plugin.php:183
 msgid "Video Player Block"
 msgstr ""
 
@@ -697,6 +697,14 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "<strong>Fix:</strong> A Vimeo video with no poster no longer sends a broken image request in the editor."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> An empty caption entry no longer breaks the player."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Tweak:</strong> Entries that older versions left in the database are removed after the update."
 msgstr ""
 
 #: build/admin/dashboard.js

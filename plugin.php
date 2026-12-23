@@ -19,7 +19,9 @@ if (!defined('ABSPATH')) {
 
 // When the Pro plugin is active, this free plugin does nothing and switches itself off.
 $vpbp_pro_file   = 'video-player-block-pro/plugin.php';
-$vpbp_pro_active = in_array($vpbp_pro_file, (array) get_option('active_plugins', []), true)
+// VPBP_HAS_PRO: Pro has already loaded, whatever its folder is called.
+$vpbp_pro_active = defined('VPBP_HAS_PRO')
+    || in_array($vpbp_pro_file, (array) get_option('active_plugins', []), true)
     || (is_multisite() && isset(get_site_option('active_sitewide_plugins', [])[$vpbp_pro_file]));
 
 if ($vpbp_pro_active) {

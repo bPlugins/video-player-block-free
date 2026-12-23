@@ -23,6 +23,12 @@ $vpbp_pro_active = in_array($vpbp_pro_file, (array) get_option('active_plugins',
     || (is_multisite() && isset(get_site_option('active_sitewide_plugins', [])[$vpbp_pro_file]));
 
 if ($vpbp_pro_active) {
+    // Network active here but Pro only on this site: stay idle, or every other site would lose its players.
+    $vpbp_network = is_multisite() ? get_site_option('active_sitewide_plugins', []) : [];
+    if ( isset( $vpbp_network[ plugin_basename( __FILE__ ) ] ) && ! isset( $vpbp_network[ $vpbp_pro_file ] ) ) {
+        return;
+    }
+
     // Switched on a moment ago: remember it, so the page after WordPress's redirect can say so.
     add_action( 'activated_plugin', static function ( $plugin ) {
         if ( plugin_basename( __FILE__ ) === $plugin ) {
@@ -52,6 +58,16 @@ if ($vpbp_pro_active) {
         echo '<div class="notice notice-warning is-dismissible"><p>' . esc_html( $message ) . '</p></div>';
     } );
 } else {
+
+// The released Pro plugin returns early when vpb_fs() exists. Without it, activating Pro loads it
+// on top of this plugin and stops with a fatal error. The next admin page turns this plugin off.
+if ( ! function_exists( 'vpb_fs' ) ) {
+    function vpb_fs() {
+        return new class() {
+            public function set_basename() {}
+        };
+    }
+}
 
 // Constants
 define('VPBP_PLUGIN_VERSION', '2.3.2');

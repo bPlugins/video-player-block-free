@@ -187,7 +187,7 @@ They make no requests on their own: the plans and features on the Pricing pages 
 The non-minified source code for this plugin is available on our public repository:
 [GitHub Repository](https://github.com/bPlugins/video-player-block-free)
 
-Every release is tagged in the repository as vX.Y.Z, so the source of an installed version is the tag with the same number as its Stable tag.
+Releases from version 2.3.1 on are tagged in the repository as vX.Y.Z, so the source of an installed version is the tag with the same number as its Stable tag.
 
 == Build Process ==
 

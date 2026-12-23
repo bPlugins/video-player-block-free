@@ -51,21 +51,23 @@ class ShortCode {
 	}
 
 	function displayContent( $post ) {
-		// Keep only this plugin's block; this also drops freeform entries from non-block content.
-		$blocks = array_values(
-			array_filter(
-				parse_blocks( $post->post_content ),
-				function( $block ) {
-					return isset( $block['blockName'] ) && 'vpb/video' === $block['blockName'];
-				}
-			)
-		);
-
-		if ( empty( $blocks ) ) {
-			return '';
-		}
+		$block = $this->findPlayer( parse_blocks( $post->post_content ) );
 
 		// render_block() output is trusted WordPress core output — no need for wp_kses_post().
-		return render_block( $blocks[0] );
+		return $block ? render_block( $block ) : '';
+	}
+
+	// The first player, also when it sits inside a Group or Columns.
+	private function findPlayer( $blocks ) {
+		foreach ( $blocks as $block ) {
+			if ( 'vpb/video' === $block['blockName'] ) {
+				return $block;
+			}
+			$found = $this->findPlayer( $block['innerBlocks'] );
+			if ( $found ) {
+				return $found;
+			}
+		}
+		return null;
 	}
 }

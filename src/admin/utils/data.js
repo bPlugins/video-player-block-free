@@ -220,6 +220,7 @@ export const welcomeInfo = (adminUrl = "") => withSafeHtml({
         __("<strong>Fix:</strong> An empty caption entry no longer breaks the player.", "video-player-block"),
         __("<strong>Tweak:</strong> Entries that older versions left in the database are removed after the update.", "video-player-block"),
         __("<strong>Tweak:</strong> Removed unused editor and dashboard styles.", "video-player-block"),
+        __("<strong>Tweak:</strong> The refund texts on the Pricing and Feature Comparison pages match our refund policy.", "video-player-block"),
       ],
     },
     {
@@ -411,6 +412,7 @@ export const pricingInfo = {
   },
   featured: {
     selected: 3, // choose from licenses item
+    text: __("Recommended", "video-player-block"),
   },
   // The plans are lifetime only, so the default line about downgrading does not fit
   hero: {

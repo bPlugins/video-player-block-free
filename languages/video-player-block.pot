@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-24T09:44:13+00:00\n"
+"POT-Creation-Date: 2026-12-24T10:51:06+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: video-player-block\n"
@@ -720,6 +720,10 @@ msgid "<strong>Tweak:</strong> Removed unused editor and dashboard styles."
 msgstr ""
 
 #: build/admin/dashboard.js
+msgid "<strong>Tweak:</strong> The refund texts on the Pricing and Feature Comparison pages match our refund policy."
+msgstr ""
+
+#: build/admin/dashboard.js
 msgid "<strong>Tweak:</strong> Added an offers page to the plugin menu."
 msgstr ""
 
@@ -939,6 +943,10 @@ msgstr ""
 msgid "Buy Now"
 msgstr ""
 
+#: build/admin/dashboard.js build/blocks/video-player-block/index.js
+msgid "Recommended"
+msgstr ""
+
 #: build/admin/dashboard.js
 msgid "Same powerful features on every plan, just choose how many sites you need."
 msgstr ""
@@ -1029,10 +1037,6 @@ msgstr ""
 
 #: build/blocks/video-player-block/index.js
 msgid "Upload or paste a video URL to get started"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Recommended"
 msgstr ""
 
 #: build/blocks/video-player-block/index.js
@@ -1522,10 +1526,6 @@ msgid "Want the Pro features?"
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "Upgrade to Pro and get every feature, future updates, and priority support — backed by a 14 days money-back guarantee."
-msgstr ""
-
-#: build/admin/dashboard.js
 msgid "Get Pro now →"
 msgstr ""
 
@@ -1622,10 +1622,6 @@ msgid "Pick the plan that fits your project"
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "Same powerful features on every plan — just choose how many sites you need. Upgrade or downgrade any time."
-msgstr ""
-
-#: build/admin/dashboard.js
 msgid "Same on every plan"
 msgstr ""
 
@@ -1635,14 +1631,6 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "Every feature is available on every license tier. The only difference is how many sites you can activate the plugin on."
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "14 days money back"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Risk-free purchase"
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -1695,10 +1683,6 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "Do you offer refunds?"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Absolutely. Every plan is backed by a 14 days no-questions-asked money-back guarantee."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -2084,7 +2068,27 @@ msgid "Apply"
 msgstr ""
 
 #: build/admin/dashboard.js
+msgid "Same powerful features on every plan — just choose how many sites you need. You can move to a bigger plan any time."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "14-day refund policy"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "For full-price purchases"
+msgstr ""
+
+#: build/admin/dashboard.js
 msgid "Yes. You can upgrade any time from your account."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Yes. You can request a refund within 14 days of a full-price purchase if the plugin does not work as described and our support team cannot fix it. Details: bplugins.com/refund-policy"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Upgrade to Pro and get every feature, future updates, and priority support."
 msgstr ""
 
 #: build/admin/dashboard.js

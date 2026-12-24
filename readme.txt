@@ -255,6 +255,7 @@ This plugin uses the following third-party libraries:
 * Fix: A Vimeo video with no poster no longer sends a broken image request in the editor.
 * Fix: An empty caption entry no longer breaks the player.
 * Tweak: Entries that older versions left in the database are removed after the update.
+* Tweak: The refund texts on the Pricing and Feature Comparison pages match our refund policy.
 
 = 2.3.1 - 2 December 2026 =
 * Tweak: Added an offers page to the plugin menu.

@@ -1,5 +1,4 @@
-// Plans shown on the Pricing and Feature Comparison tabs. The build hands this to those pages
-// instead of asking api.bplugins.com (see scripts/local-product-loader.js).
+// Plans shown on the Pricing and Feature Comparison pages.
 import { __ } from "@wordpress/i18n";
 
 export default () => ({

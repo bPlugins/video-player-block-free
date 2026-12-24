@@ -336,15 +336,6 @@ export const welcomeInfo = (adminUrl = "") => withSafeHtml({
   changelogsLimit: 6,
   changelogsReadMoreLabel: __("View More Changelogs", "video-player-block"),
 
-  // Pro upsell bullets (free users only)
-  proFeatures: [
-    __("Advanced React, Video.js & Vidstack Player Engines", "video-player-block"),
-    __("7 Pro Blocks: Gallery, Playlist, Lightbox, Reels, Comparison, Testimonial & Transcript", "video-player-block"),
-    __("HLS (.m3u8) & DASH (.mpd) Streaming Support", "video-player-block"),
-    __("Mux Video Integration for High-Performance Playback", "video-player-block"),
-    __("Glassmorphism, Shadow & Border Controls on the React Engine", "video-player-block"),
-    __("Google Cast / Chromecast", "video-player-block"),
-  ],
 });
 
 export const demoInfo = {

@@ -27,16 +27,10 @@ const dropGoogleFontImports = {
   },
 };
 
-// bpl-tools' editor stylesheet has generic rules that would restyle other plugins and the
-// core editor: the .mt10 / .gap0 style spacing classes, a full-width block rule, a dashicon
-// rule and a rule on the core editor canvas, and an icon colour rule. Here they are limited to this plugin's own panels
-// and blocks, and the canvas rule is dropped (bpl-tools is untouched).
-// Rules for the Pro badge, the header upgrade button, the sale and inspector-info boxes, the video
-// modal, the demo gallery, the license switcher and a few other classes are dropped too: this
+// Rules for the Pro badge, the header upgrade button, the inspector-info box, the demo gallery, block icon colours, the license switcher and a few other classes are dropped too: this
 // plugin renders none of them. The same goes for the hashed @wordpress/components classes, the media, color and button-group controls,
 // the date picker and the spacing classes that no code of this plugin uses (checked against the built script).
-const OWN_PANELS = ":is(.vpb-inspector, .bPlDropdownPopover)";
-const UNUSED_SELECTOR = /\.(planBadge\.isPro|bPlButton\.upgrade|onSale|bPlInspectorInfo|bPlNowEditing|bPlVideoModal|bPlDashboardDemosGallery|bPlDashboardButtons|bPlDashboardContainer|pricingLicenseSwitcher|pricingLicenseBtn|pricingMultiPlanFeatures|pricingFeatureCheck|helpItem|css-[a-z0-9]+-\w+|bPlToolbar|bPlAutoTab|bPlTabPanel\.(?:mini|small)|helpTooltip|actions|gap(?:0|3|5|10|15|20|35)|mt(?:0|3|5|30|35)|mb(?:0|3|10|20|30|35)|m[lr](?:0|3|5|10|15|20|30|35)|flex[1-6]|bPlDropdown|bPlBtnGroup|bPlColorPopover|bPlCustomPopoverWrapper|bPlCustomPopoverChildren|bPlInlineMediaUpload__help|bPlMediaArea|bplMediaAreaErrorMessage|mediaAreaContainer|mediaPlusBtnWrapper|mediaPlusBtnCircle|mediaButton|mediaDelete|mediaImage|rateUs|videoBtn|CalendarDay(?:__default|__selected)?|DayPickerNavigation_button__horizontalDefault|pricingCycle\w*|fcCycle\w*|pricingSave|fcSave)\b/;
+const UNUSED_SELECTOR = /\.(planBadge\.isPro|bPlButton\.upgrade|bPlInspectorInfo|bPlNowEditing|bPlBlockIcon|bPlDashboardDemosGallery|bPlDashboardButtons|bPlDashboardContainer|pricingLicenseSwitcher|pricingLicenseBtn|pricingMultiPlanFeatures|pricingFeatureCheck|helpItem|css-[a-z0-9]+-\w+|bPlToolbar|bPlAutoTab|bPlTabPanel\.(?:mini|small)|helpTooltip|actions|bPlGap(?:0|3|5|10|15|20|35)|bPlMT(?:0|3|5|30|35)|bPlMB(?:0|3|10|20|30|35)|bPlM[LR](?:0|3|5|10|15|20|30|35)|flex[1-6]|bPlDropdown|bPlBtnGroup|bPlColorPopover|bPlCustomPopoverWrapper|bPlCustomPopoverChildren|bPlMediaArea|bplMediaAreaErrorMessage|mediaAreaContainer|mediaPlusBtnWrapper|mediaPlusBtnCircle|mediaButton|mediaDelete|mediaImage|rateUs|videoBtn|CalendarDay(?:__default|__selected)?|DayPickerNavigation_button__horizontalDefault|pricingCycle\w*|fcCycle\w*|pricingSave|fcSave)\b/;
 // Button looks this plugin never asks for: it only renders the default primary button
 const UNUSED_BUTTON = /\.bPlButton[^\s,]*\.(variant-(secondary|danger)|outline|white|size-(small|medium))\b/;
 // Editor styles for controls the plugin never renders. The dashboard has its own toggles and
@@ -49,52 +43,24 @@ const isUnused = (selector, file) =>
   UNUSED_SELECTOR.test(selector) ||
   UNUSED_BUTTON.test(selector) ||
   (/bpl-tools[\\/]Components[\\/]/.test(file) && [UNUSED_CONTROL, UNUSED_IN_POPOVER, UNUSED_IN_PANEL].some((re) => re.test(selector)));
-const scopeBplToolsStyles = {
-  postcssPlugin: "scope-bpl-tools-styles",
+const dropUnusedBplStyles = {
+  postcssPlugin: "drop-unused-bpl-styles",
   Once(root, { result }) {
     const file = String(root.source?.input?.file || result.opts?.from || "");
     // dashboard.scss pulls bpl-tools' admin styles in with @import, so it counts too
     if (!/(bpl-tools[\\/].*|src[\\/]admin[\\/]dashboard)\.scss$/.test(file)) {
       return;
     }
-    const isEditorStyles = /bpl-tools[\\/]Components[\\/]style\.scss/.test(file);
     root.each((node) => {
       if (node.type !== "rule") {
         return;
       }
-      const selectors = node.selectors.filter((selector) => !isUnused(selector, file)).map((selector) => {
-        if (!isEditorStyles) {
-          return selector;
-        }
-        if (selector === ".edit-post-visual-editor .editor-styles-wrapper") {
-          return null;
-        }
-        // This plugin has no such icon; the rule would recolour other plugins' block icons
-        if (selector.includes("bPlBlockIcon")) {
-          return null;
-        }
-        if (/^\.(gap|mt|mb|ml|mr)\d+$/.test(selector)) {
-          return OWN_PANELS + " " + selector;
-        }
-        if (/^(\.block-editor-block-list__block|\.wp-block)\[data-align=.?full.?\]$/.test(selector)) {
-          return '.wp-block[data-type^="vpb/"][data-align=full]';
-        }
-        if (selector === ".components-button.has-icon .dashicon") {
-          return OWN_PANELS + " " + selector;
-        }
-        return selector;
-      }).filter(Boolean);
+      const selectors = node.selectors.filter((selector) => !isUnused(selector, file));
       if (!selectors.length) {
         node.remove();
         return;
       }
-      node.selectors = Array.from(new Set(selectors));
-    });
-    // Animations of the video button and modal that are no longer styled
-    root.walkAtRules("keyframes", (atRule) => {
-      if (/^bPlVideo(?:FadeIn|Pop|BtnSlideIn(?:Left|Right))$/.test(atRule.params)) {
-        atRule.remove();
-      }
+      node.selectors = selectors;
     });
     // bpl-tools folds the dashboard menu into a hamburger below a 1350px header, even on a
     // 1440px screen. This header has no upgrade button, so the menu fits down to 920px.
@@ -148,7 +114,7 @@ const withFontImportsDropped = (loader) => {
       ...loader.options,
       postcssOptions: {
         ...postcssOptions,
-        plugins: [...(postcssOptions.plugins || []), dropGoogleFontImports, scopeBplToolsStyles, renameDriverKeyframes],
+        plugins: [...(postcssOptions.plugins || []), dropGoogleFontImports, dropUnusedBplStyles, renameDriverKeyframes],
       },
     },
   };
@@ -158,11 +124,6 @@ const rules = [
   ...defaultConfig.module.rules.map((rule) =>
     Array.isArray(rule.use) ? { ...rule, use: rule.use.map(withFontImportsDropped) } : rule,
   ),
-  {
-    test: /bpl-tools[\\/]Admin[\\/](Pricing|FeatureCompare|DealPage)[\\/]index\.js$/,
-    enforce: "pre",
-    use: path.resolve(__dirname, "scripts/local-product-loader.js"),
-  },
   {
     test: /bpl-tools[\\/]Components[\\/]ItemsPanel[\\/]Sortable\.js$/,
     enforce: "pre",

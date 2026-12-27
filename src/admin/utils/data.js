@@ -218,6 +218,7 @@ export const welcomeInfo = (adminUrl = "") => withSafeHtml({
         __("<strong>Tweak:</strong> Caption tracks can be reordered with the keyboard, and the dashboard menu stays visible on laptop screens.", "video-player-block"),
         __("<strong>Fix:</strong> A Vimeo video with no poster no longer sends a broken image request in the editor.", "video-player-block"),
         __("<strong>Fix:</strong> An empty caption entry no longer breaks the player.", "video-player-block"),
+        __("<strong>Fix:</strong> Video Fit 'Fill' no longer zooms in too far on Vimeo videos.", "video-player-block"),
         __("<strong>Tweak:</strong> Entries that older versions left in the database are removed after the update.", "video-player-block"),
         __("<strong>Tweak:</strong> Removed unused editor and dashboard styles.", "video-player-block"),
         __("<strong>Tweak:</strong> The refund texts on the Pricing and Feature Comparison pages match our refund policy.", "video-player-block"),

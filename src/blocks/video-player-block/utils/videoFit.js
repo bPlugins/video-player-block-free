@@ -17,11 +17,19 @@ export const videoObjectFitCss = (selector, fit) =>
 /**
  * CSS for Plyr players. Self-hosted video takes object-fit; a YouTube/Vimeo
  * iframe is scaled up (16:9, centred, at least the box) and clipped by the
- * player. Only Fill needs rules: Fit is how every player already behaves.
+ * player. Plyr makes the Vimeo container much taller than the player, so Fill
+ * sets it back to the player box first. Only Fill needs rules: Fit is how every
+ * player already behaves.
  */
 export const videoFitCss = (scope, fit) =>
   fit === "cover"
     ? `${videoObjectFitCss(`${scope}.plyr video`, fit)}
+  ${scope}.plyr--vimeo .plyr__video-embed__container {
+    position: absolute !important;
+    inset: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+  }
   ${scope}.plyr--youtube .plyr__video-embed iframe,
   ${scope}.plyr--vimeo .plyr__video-embed iframe {
     position: absolute !important;

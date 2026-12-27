@@ -254,6 +254,7 @@ This plugin uses the following third-party libraries:
 * Tweak: Caption tracks can be reordered with the keyboard, and the dashboard menu stays visible on laptop screens.
 * Fix: A Vimeo video with no poster no longer sends a broken image request in the editor.
 * Fix: An empty caption entry no longer breaks the player.
+* Fix: Video Fit "Fill" no longer zooms in too far on Vimeo videos.
 * Tweak: Entries that older versions left in the database are removed after the update.
 * Tweak: The refund texts on the Pricing and Feature Comparison pages match our refund policy.
 

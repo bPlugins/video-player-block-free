@@ -201,7 +201,7 @@ export const welcomeInfo = (adminUrl = "") => withSafeHtml({
   // Changelogs — each list item starts with <strong>Type:</strong> for badges
   changelogs: [
     {
-      version: "2.3.2 - 20 Dec 26",
+      version: "2.3.2 - 27 Dec 26",
       type: "update",
       list: [
         __("<strong>Security:</strong> Text typed into block markup can no longer add its own CSS to the page.", "video-player-block"),

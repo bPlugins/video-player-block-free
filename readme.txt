@@ -1,4 +1,4 @@
-=== Video Player Block ===
+=== Video Player Block – play videos beautifully on any device ===
 Contributors: bplugins, abuhayat, himur98
 Tags: video player, video embed, html5 video, youtube video, video block
 Tested up to: 7.2
@@ -238,7 +238,7 @@ This plugin uses the following third-party libraries:
 
 == Changelog ==
 
-= 2.3.2 - 20 December 2026 =
+= 2.3.2 - 27 December 2026 =
 * Security: Text typed into block markup can no longer add its own CSS to the page.
 * Security: A color saved in a block's Accent Color can no longer run a script in the editor.
 * Security: Video, poster and caption links are checked before they are shown, and the shortcode only shows Video Player posts.

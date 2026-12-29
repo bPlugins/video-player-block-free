@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: Video Player Block
+ * Plugin Name: Video Player Block - play videos beautifully on any device
  * Plugin URI: https://bplugins.com/
  * Description: A Simple, accessible, Easy to Use & fully Customizable video player.
  * Version: 2.3.3

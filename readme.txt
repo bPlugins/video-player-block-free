@@ -1,4 +1,4 @@
-=== Video Player Block ===
+=== Video Player Block - play videos beautifully on any device ===
 Contributors: bplugins, abuhayat, himur98
 Tags: video player, video embed, html5 video, youtube video, video block
 Tested up to: 7.2

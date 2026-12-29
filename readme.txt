@@ -2,7 +2,7 @@
 Contributors: bplugins, abuhayat, himur98
 Tags: video player, video embed, html5 video, youtube video, video block
 Tested up to: 7.2
-Stable tag: 2.3.2
+Stable tag: 2.3.3
 Requires PHP: 7.4
 Requires at least: 6.5
 Donate link: https://www.buymeacoffee.com/abuhayat

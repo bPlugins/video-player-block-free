@@ -13,6 +13,15 @@ export const safePoster = (url) => (typeof url === 'string' && /^(https?:\/\/|da
 
 const VIDEO_TYPES = { mp4: 'video/mp4', m4v: 'video/mp4', webm: 'video/webm', ogv: 'video/ogg', ogg: 'video/ogg' };
 
+// Video and caption files: web URLs and site paths only.
+export const safeUrl = (url) => {
+	try {
+		return typeof url === 'string' && /^https?:$/.test(new URL(url, document.baseURI).protocol) ? url : '';
+	} catch (e) {
+		return '';
+	}
+};
+
 // Undefined for any other file: a type the browser does not know stops it from trying the video.
 export const getVideoType = (url) => VIDEO_TYPES[String(url || '').split(/[?#]/)[0].split('.').pop().toLowerCase()];
 

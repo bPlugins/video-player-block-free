@@ -131,8 +131,8 @@ export const welcomeInfo = (adminUrl = "") => withSafeHtml({
           {
             num: 3,
             title: __("Copy the Shortcode", "video-player-block"),
-            body: __("Go to <strong>Video Player -> All Players</strong> to find and copy your player shortcode (e.g. <code>[vpbp_video_player id=\"123\"]</code>).", "video-player-block"),
-            link: { url: `${adminUrl}edit.php?post_type=video-player-block`, label: __("All Players", "video-player-block") },
+            body: __("Go to <strong>Video Player -> All Video Players</strong> to find and copy your player shortcode (e.g. <code>[vpbp_video_player id=\"123\"]</code>).", "video-player-block"),
+            link: { url: `${adminUrl}edit.php?post_type=video-player-block`, label: __("All Video Players", "video-player-block") },
           },
           {
             num: 4,
@@ -175,8 +175,8 @@ export const welcomeInfo = (adminUrl = "") => withSafeHtml({
           {
             num: 1,
             title: __("Get Player ID", "video-player-block"),
-            body: __("Go to <strong>Video Player -> All Players</strong> and note the <strong>ID</strong> of the player you want to embed.", "video-player-block"),
-            link: { url: `${adminUrl}edit.php?post_type=video-player-block`, label: __("All Players", "video-player-block") },
+            body: __("Go to <strong>Video Player -> All Video Players</strong> and note the <strong>ID</strong> of the player you want to embed.", "video-player-block"),
+            link: { url: `${adminUrl}edit.php?post_type=video-player-block`, label: __("All Video Players", "video-player-block") },
           },
           {
             num: 2,
@@ -204,10 +204,13 @@ export const welcomeInfo = (adminUrl = "") => withSafeHtml({
       version: "2.3.3",
       type: "update",
       list: [
-        __("<strong>Security:</strong> Vimeo caption text is shown as plain text, so it can no longer run a script.", "video-player-block"),
-        __("<strong>Security:</strong> A saved alignment can only be one WordPress knows, and text in a post can no longer borrow the player's full-page style.", "video-player-block"),
+        __("<strong>Security:</strong> Vimeo caption text and track names are shown as plain text, so they can no longer run a script.", "video-player-block"),
+        __("<strong>Security:</strong> Text in a post can no longer borrow the player's full-page style.", "video-player-block"),
         __("<strong>Fix:</strong> Fullscreen now covers the whole screen on iPhone and other browsers without the Fullscreen API.", "video-player-block"),
         __("<strong>Fix:</strong> Video links with something after the file name (video.mp4?ver=1) and MOV and M4V files play when the browser supports them.", "video-player-block"),
+        __("<strong>Fix:</strong> The player keeps working when the Pro plugin's folder was removed by hand.", "video-player-block"),
+        __("<strong>Fix:</strong> Unlisted Vimeo videos play in the editor too.", "video-player-block"),
+        __("<strong>Fix:</strong> On a multisite network, \"Delete data on uninstall\" cleans every site that has it switched on.", "video-player-block"),
         __("<strong>Fix:</strong> The first step of the new player tour points at the editor.", "video-player-block"),
         __("<strong>Tweak:</strong> Video Player posts are no longer offered in Appearance > Menus, since they have no page of their own.", "video-player-block"),
         __("<strong>Tweak:</strong> Removed more unused editor and dashboard styles.", "video-player-block"),

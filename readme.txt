@@ -210,10 +210,12 @@ Build Tools Used: Webpack, Babel, PostCSS.
 
 This plugin uses the following third-party libraries:
 
+The licence texts are in `public/third-party-licenses.txt`.
+
 = Plyr 3.8.5 =
 * Source / GitHub: https://github.com/sampotts/plyr
 * License: MIT - https://github.com/sampotts/plyr/blob/master/LICENSE.md
-* Purpose: Media player control wrapper for YouTube, Vimeo, and self-hosted HTML5 video files. Version 3.8.5 is bundled at `public/js/plyr.js` and `public/css/plyr.css`, with two small changes: Vimeo caption text is shown as plain text, and the full-page style applies only inside this plugin's player.
+* Purpose: Media player control wrapper for YouTube, Vimeo, and self-hosted HTML5 video files. Version 3.8.5 is bundled at `public/js/plyr.js` and `public/css/plyr.css`, with two small changes: Vimeo caption text and track names are shown as plain text, and the full-page style applies only inside this plugin's player. `scripts/patch-plyr.js` in the plugin's repository makes both files from the published Plyr package and lists each change.
 
 = Other bundled libraries =
 * [React Router](https://github.com/remix-run/react-router) 7.18.8 - MIT License (compiled into the Help & Demos page script).
@@ -242,10 +244,13 @@ This plugin uses the following third-party libraries:
 == Changelog ==
 
 = 2.3.3 =
-* Security: Vimeo caption text is shown as plain text, so it can no longer run a script.
-* Security: A saved alignment can only be one WordPress knows, and text in a post can no longer borrow the player's full-page style.
+* Security: Vimeo caption text and track names are shown as plain text, so they can no longer run a script.
+* Security: Text in a post can no longer borrow the player's full-page style.
 * Fix: Fullscreen now covers the whole screen on iPhone and other browsers without the Fullscreen API.
 * Fix: Video links with something after the file name (video.mp4?ver=1) and MOV and M4V files play when the browser supports them.
+* Fix: The player keeps working when the Pro plugin's folder was removed by hand.
+* Fix: Unlisted Vimeo videos play in the editor too.
+* Fix: On a multisite network, "Delete data on uninstall" cleans every site that has it switched on.
 * Fix: The first step of the new player tour points at the editor.
 * Tweak: Video Player posts are no longer offered in Appearance > Menus, since they have no page of their own.
 * Tweak: Removed more unused editor and dashboard styles.

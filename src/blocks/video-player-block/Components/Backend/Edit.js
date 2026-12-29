@@ -14,6 +14,7 @@ import {
   isVimeo,
   getYoutubeId,
   getVimeoId,
+  getVimeoHash,
   controlsHandler,
   hideNativeVimeoCaptions,
   plainText,
@@ -338,12 +339,13 @@ ${videoFitCss("", attributes.videoFit)}`;
                       key={usesProviderPlayer(attributes) ? "provider" : "plyr"}
                       provider={isYoutube(source) ? "youtube" : "vimeo"}
                       embedId={isYoutube(source) ? getYoutubeId(source) : getVimeoId(source)}
+                      embedHash={isVimeo(source) ? getVimeoHash(source) || "" : ""}
                       config={editorEmbedConfig(attributes)}
                       accentColor={attributes.accentColor}
                       fallbackSrc={
                         isYoutube(source)
                           ? `https://www.youtube-nocookie.com/embed/${getYoutubeId(source)}?rel=0&modestbranding=1`
-                          : `https://player.vimeo.com/video/${getVimeoId(source)}?title=0&byline=0&portrait=0&dnt=1`
+                          : `https://player.vimeo.com/video/${getVimeoId(source)}?title=0&byline=0&portrait=0&dnt=1${getVimeoHash(source) ? `&h=${getVimeoHash(source)}` : ""}`
                       }
                       rebuildKey={embedRebuildKey}
                       nativeSrc={usesProviderPlayer(attributes) ? getProviderEmbedUrl(attributes) : ""}

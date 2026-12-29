@@ -20,9 +20,11 @@ if (!defined('ABSPATH')) {
 // When the Pro plugin is active, this free plugin does nothing and switches itself off.
 $vpbp_pro_file   = 'video-player-block-pro/plugin.php';
 // VPBP_HAS_PRO: Pro has already loaded, whatever its folder is called.
+// A Pro folder removed by hand stays in the list of active plugins, so look for the file too.
 $vpbp_pro_active = defined('VPBP_HAS_PRO')
-    || in_array($vpbp_pro_file, (array) get_option('active_plugins', []), true)
-    || (is_multisite() && isset(get_site_option('active_sitewide_plugins', [])[$vpbp_pro_file]));
+    || (file_exists(WP_PLUGIN_DIR . '/' . $vpbp_pro_file)
+        && (in_array($vpbp_pro_file, (array) get_option('active_plugins', []), true)
+            || (is_multisite() && isset(get_site_option('active_sitewide_plugins', [])[$vpbp_pro_file]))));
 
 if ($vpbp_pro_active) {
     // Network active here but Pro only on this site: stay idle, or every other site would lose its players.

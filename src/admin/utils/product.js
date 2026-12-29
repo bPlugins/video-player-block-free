@@ -40,7 +40,7 @@ export default () => ({
           title: __("Add multiple VTT subtitle tracks per player.", "video-player-block")
         },
         {
-          title: __("Granular speed control from 0.5x to 2.0x.", "video-player-block")
+          title: __("Granular speed control from 0.5x to 4x.", "video-player-block")
         },
         {
           title: __("Advanced Rewind and Fast-Forward buttons.", "video-player-block")
@@ -115,7 +115,7 @@ export default () => ({
           title: __("Add multiple VTT subtitle tracks per player.", "video-player-block")
         },
         {
-          title: __("Granular speed control from 0.5x to 2.0x.", "video-player-block")
+          title: __("Granular speed control from 0.5x to 4x.", "video-player-block")
         },
         {
           title: __("Advanced Rewind and Fast-Forward buttons.", "video-player-block")

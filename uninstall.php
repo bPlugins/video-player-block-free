@@ -13,12 +13,6 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit;
 }
 
-$vpbp_is_delete_data = get_option( 'vpbp_delete_data_on_uninstall', false );
-
-if ( ! $vpbp_is_delete_data ) {
-	return;
-}
-
 // Pro uses the same posts and options, and so does a second copy of this plugin.
 // Keep everything while another plugin with this text domain is installed, whatever its folder is called.
 if ( ! function_exists( 'get_plugins' ) ) {
@@ -30,26 +24,51 @@ foreach ( get_plugins() as $vpbp_file => $vpbp_data ) {
 	}
 }
 
-global $wpdb;
-
-// 1. Delete all 'video-player-block' custom post type posts and their meta/revisions efficiently.
-// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Direct query is required in uninstall.php; caching is irrelevant as data is being permanently deleted.
-$vpbp_post_ids = $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM $wpdb->posts WHERE post_type = %s", 'video-player-block' ) );
-
-if ( ! empty( $vpbp_post_ids ) ) {
-	foreach ( $vpbp_post_ids as $vpbp_post_id ) {
-		wp_delete_post( $vpbp_post_id, true ); // Force delete (bypass trash).
+/** Removes this site's players and options, if its own setting asks for it. */
+function vpbp_uninstall_site() {
+	if ( ! get_option( 'vpbp_delete_data_on_uninstall', false ) ) {
+		return false;
 	}
+
+	global $wpdb;
+
+	// 1. Delete all 'video-player-block' custom post type posts and their meta/revisions efficiently.
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Direct query is required in uninstall.php; caching is irrelevant as data is being permanently deleted.
+	$post_ids = $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM $wpdb->posts WHERE post_type = %s", 'video-player-block' ) );
+
+	if ( ! empty( $post_ids ) ) {
+		foreach ( $post_ids as $post_id ) {
+			wp_delete_post( $post_id, true ); // Force delete (bypass trash).
+		}
+	}
+
+	// 2. Delete plugin options.
+	delete_option( 'vpbp_delete_data_on_uninstall' );
+	delete_option( 'vpbp_review_state' );
+	delete_option( 'vpbp_activation_redirect' );
+	delete_option( 'vpbp_redirected_once' );
+	delete_option( 'vpbp_old_leftovers_cleaned' );
+	// Left behind by the Freemius SDK that older versions bundled.
+	delete_option( 'video-player-block-redirect' );
+
+	return true;
 }
 
-// 2. Delete plugin options.
-delete_option( 'vpbp_delete_data_on_uninstall' );
-delete_option( 'vpbp_review_state' );
-delete_option( 'vpbp_activation_redirect' );
-delete_option( 'vpbp_redirected_once' );
-delete_option( 'vpbp_old_leftovers_cleaned' );
-// Left behind by the Freemius SDK that older versions bundled.
-delete_option( 'video-player-block-redirect' );
+$vpbp_cleaned = false;
+if ( is_multisite() ) {
+	foreach ( get_sites( array( 'fields' => 'ids', 'number' => 0 ) ) as $vpbp_site_id ) {
+		switch_to_blog( $vpbp_site_id );
+		$vpbp_cleaned = vpbp_uninstall_site() || $vpbp_cleaned;
+		restore_current_blog();
+	}
+} else {
+	$vpbp_cleaned = vpbp_uninstall_site();
+}
+
+// Users are shared by the whole network, so this runs once.
+if ( ! $vpbp_cleaned ) {
+	return;
+}
 
 // 3. Delete per-user onboarding-tour dismissal flags.
 foreach ( [ 'bpl_bfcm2026_video_player_block_dismissed', 'vpbp_onboarding_dismissed', 'vpbp_onboarding_dashboard_dismissed', 'vpbp_onboarding_adminmenu_dismissed', 'vpbp_onboarding_cpteditor_dismissed', 'vpbp_onboarding_cptlist_dismissed' ] as $vpbp_meta_key ) {

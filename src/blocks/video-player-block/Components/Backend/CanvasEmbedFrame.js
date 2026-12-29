@@ -137,6 +137,7 @@ const injectSprite = (frameDoc) => {
  * @param {Object} props
  * @param {"youtube"|"vimeo"} props.provider
  * @param {string}  props.embedId      Provider video id.
+ * @param {string}  [props.embedHash]  Privacy hash of an unlisted Vimeo video.
  * @param {Object}  props.config       Plyr options (this block's plyrConfig()).
  * @param {string}  [props.fallbackSrc] Provider embed URL for the no-Plyr fallback.
  * @param {string}  [props.accentColor] Becomes `--plyr-color-main` inside the frame.
@@ -147,6 +148,7 @@ const injectSprite = (frameDoc) => {
 const CanvasEmbedFrame = ({
   provider,
   embedId,
+  embedHash = "",
   config,
   fallbackSrc = "",
   accentColor = "",
@@ -372,10 +374,11 @@ const CanvasEmbedFrame = ({
       // Custom poster (Settings > Poster / Thumbnail url), same as the front end.
       // Always written, empty when unset: with vimeo.premium Plyr copies it as
       // is, and a missing one becomes "null", which it then loads as an image.
+      const hashAttr = embedHash ? ` data-plyr-embed-hash="${escapeHtmlAttr(embedHash)}"` : "";
       const posterAttr = ` data-poster="${escapeHtmlAttr(poster || "")}"`;
       stage.innerHTML = `<div id="vpb-target" data-plyr-provider="${escapeHtmlAttr(
         provider,
-      )}" data-plyr-embed-id="${escapeHtmlAttr(embedId)}"${posterAttr}></div>`;
+      )}" data-plyr-embed-id="${escapeHtmlAttr(embedId)}"${hashAttr}${posterAttr}></div>`;
       const target = frameDoc.getElementById("vpb-target");
       if (!target) return;
 
@@ -498,6 +501,7 @@ const CanvasEmbedFrame = ({
   }, [
     provider,
     embedId,
+    embedHash,
     fallbackSrc,
     rebuildKey,
     nativeSrc,

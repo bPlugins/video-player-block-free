@@ -9,14 +9,14 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-29T05:37:14+00:00\n"
+"POT-Creation-Date: 2026-12-29T07:06:52+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: video-player-block\n"
 
 #. Plugin Name of the plugin
 #: plugin.php
-#: plugin.php:201
+#: plugin.php:203
 msgid "Video Player Block"
 msgstr ""
 
@@ -287,6 +287,7 @@ msgid "No Video Player found in Trash."
 msgstr ""
 
 #: includes/rootPlugin/inc/Init.php:28
+#: build/admin/dashboard.js
 msgid "All Video Players"
 msgstr ""
 
@@ -307,11 +308,11 @@ msgstr ""
 msgid "Upgrade"
 msgstr ""
 
-#: plugin.php:58
+#: plugin.php:60
 msgid "Video Player Block was not activated because its Pro version is active and already includes all of its features."
 msgstr ""
 
-#: plugin.php:59
+#: plugin.php:61
 msgid "Video Player Block was turned off because its Pro version is active and already includes all of its features."
 msgstr ""
 
@@ -572,11 +573,7 @@ msgid "Copy the Shortcode"
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "Go to <strong>Video Player -> All Players</strong> to find and copy your player shortcode (e.g. <code>[vpbp_video_player id=\"123\"]</code>)."
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "All Players"
+msgid "Go to <strong>Video Player -> All Video Players</strong> to find and copy your player shortcode (e.g. <code>[vpbp_video_player id=\"123\"]</code>)."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -628,7 +625,7 @@ msgid "Get Player ID"
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "Go to <strong>Video Player -> All Players</strong> and note the <strong>ID</strong> of the player you want to embed."
+msgid "Go to <strong>Video Player -> All Video Players</strong> and note the <strong>ID</strong> of the player you want to embed."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -656,11 +653,11 @@ msgid "Paste the code into your PHP file and replace <code>YOUR_ID</code> with t
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "<strong>Security:</strong> Vimeo caption text is shown as plain text, so it can no longer run a script."
+msgid "<strong>Security:</strong> Vimeo caption text and track names are shown as plain text, so they can no longer run a script."
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "<strong>Security:</strong> A saved alignment can only be one WordPress knows, and text in a post can no longer borrow the player's full-page style."
+msgid "<strong>Security:</strong> Text in a post can no longer borrow the player's full-page style."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -669,6 +666,18 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "<strong>Fix:</strong> Video links with something after the file name (video.mp4?ver=1) and MOV and M4V files play when the browser supports them."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> The player keeps working when the Pro plugin's folder was removed by hand."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> Unlisted Vimeo videos play in the editor too."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> On a multisite network, \"Delete data on uninstall\" cleans every site that has it switched on."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -1024,7 +1033,7 @@ msgid "Add multiple VTT subtitle tracks per player."
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "Granular speed control from 0.5x to 2.0x."
+msgid "Granular speed control from 0.5x to 4x."
 msgstr ""
 
 #: build/admin/dashboard.js

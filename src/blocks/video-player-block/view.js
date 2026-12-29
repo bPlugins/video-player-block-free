@@ -4,7 +4,7 @@ import { __ } from '@wordpress/i18n';
 
 import './style.scss';
 import Style from './Components/Common/Style';
-import { getVideoType, isYoutube, isVimeo, getYoutubeId, getVimeoId, getVimeoHash, getYoutubePoster, hideNativeVimeoCaptions, plainText } from './utils/functions';
+import { getVideoType, isYoutube, isVimeo, getYoutubeId, getVimeoId, getVimeoHash, getYoutubePoster, safePoster, safeUrl, hideNativeVimeoCaptions, plainText } from './utils/functions';
 import { plyrConfig, setupEmbedResetOnEnd } from './utils/config';
 import { prefix } from './utils/data';
 import { ensurePlyrSprite } from './utils/sprite';
@@ -14,6 +14,14 @@ import { setupFullscreenFallback } from './utils/fullscreenFallback';
 import { lazyPlaceholderStyle, releaseLazyPlaceholder } from './utils/lazyLoad';
 import ProviderPlayer from './Components/Common/ProviderPlayer';
 import { usesProviderPlayer } from './utils/providerPlayer';
+
+// render.php checks these too, but a player typed into the post as plain HTML skips it.
+const checkUrls = (attributes) => ({
+	...attributes,
+	source: safeUrl(attributes.source),
+	poster: safePoster(attributes.poster) || safeUrl(attributes.poster),
+	captions: (Array.isArray(attributes.captions) ? attributes.captions : []).map((cap) => ({ ...cap, src: safeUrl(cap?.src) })),
+});
 
 const mountPlayers = () => {
 	ensurePlyrSprite(document);
@@ -25,7 +33,7 @@ const mountPlayers = () => {
 		// One player with unreadable data must not stop the ones after it.
 		let attributes;
 		try {
-			attributes = JSON.parse(videoEl.dataset.attributes);
+			attributes = checkUrls(JSON.parse(videoEl.dataset.attributes));
 		} catch (e) {
 			return;
 		}
@@ -45,8 +53,7 @@ const mountPlayers = () => {
 };
 
 const RenderVideo = ({ attributes }) => {
-	const { source, poster, muted, autoplay, lazyLoad, youtubeCaptions, vimeoCaptions, ratio } = attributes;
-	const captions = Array.isArray(attributes.captions) ? attributes.captions : [];
+	const { source, poster, captions, muted, autoplay, lazyLoad, youtubeCaptions, vimeoCaptions, ratio } = attributes;
 
 	const videoEl = useRef(null);
 	const isYT = isYoutube(source);

@@ -1,28 +1,28 @@
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400" fill="none" role="img" aria-label="Video Player by bPlugins">
   <defs>
-    <linearGradient id="vpbBg" x1="0" y1="0" x2="600" y2="400" gradientUnits="userSpaceOnUse">
+    <linearGradient id="vpbpBg" x1="0" y1="0" x2="600" y2="400" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#0b1b33"/>
       <stop offset="0.52" stop-color="#17408a"/>
       <stop offset="1" stop-color="#146ef5"/>
     </linearGradient>
-    <linearGradient id="vpbGlass" x1="0" y1="0" x2="0" y2="1">
+    <linearGradient id="vpbpGlass" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/>
       <stop offset="1" stop-color="#ffffff" stop-opacity="0.07"/>
     </linearGradient>
-    <linearGradient id="vpbCard" x1="0" y1="0" x2="0" y2="1">
+    <linearGradient id="vpbpCard" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#ffffff"/>
       <stop offset="1" stop-color="#eaf1ff"/>
     </linearGradient>
-    <linearGradient id="vpbScreen" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="vpbpScreen" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#17408a"/>
       <stop offset="1" stop-color="#0b1b33"/>
     </linearGradient>
-    <filter id="vpbShadow" x="-25%" y="-25%" width="150%" height="150%">
+    <filter id="vpbpShadow" x="-25%" y="-25%" width="150%" height="150%">
       <feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="#04122b" flood-opacity="0.45"/>
     </filter>
   </defs>
 
-  <rect width="600" height="400" fill="url(#vpbBg)"/>
+  <rect width="600" height="400" fill="url(#vpbpBg)"/>
   <circle cx="70" cy="52" r="120" fill="#ffffff" opacity="0.06"/>
   <circle cx="548" cy="352" r="150" fill="#0a3f9e" opacity="0.32"/>
   <circle cx="522" cy="58" r="64" fill="#ffffff" opacity="0.05"/>
@@ -36,9 +36,9 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width
     <text x="108" y="73" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#ffffff">Video Player</text>
   </g>
 
-  <g filter="url(#vpbShadow)">
+  <g filter="url(#vpbpShadow)">
     <g transform="translate(52 172) rotate(-7)">
-      <rect width="152" height="104" rx="16" fill="url(#vpbGlass)"/>
+      <rect width="152" height="104" rx="16" fill="url(#vpbpGlass)"/>
       <rect x="14" y="14" width="124" height="46" rx="8" fill="#ffffff" opacity="0.2"/>
       <path d="M70 28 L70 46 L85 37 Z" fill="#ffffff" opacity="0.85" stroke="#ffffff" stroke-opacity="0.85" stroke-width="3" stroke-linejoin="round"/>
       <rect x="14" y="72" width="86" height="7" rx="3.5" fill="#ffffff" opacity="0.65"/>
@@ -46,7 +46,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width
       <rect x="14" y="86" width="70" height="5" rx="2.5" fill="#ffffff" opacity="0.55"/>
     </g>
     <g transform="translate(396 172) rotate(7)">
-      <rect width="152" height="104" rx="16" fill="url(#vpbGlass)"/>
+      <rect width="152" height="104" rx="16" fill="url(#vpbpGlass)"/>
       <rect x="14" y="14" width="124" height="46" rx="8" fill="#ffffff" opacity="0.2"/>
       <path d="M70 28 L70 46 L85 37 Z" fill="#ffffff" opacity="0.85" stroke="#ffffff" stroke-opacity="0.85" stroke-width="3" stroke-linejoin="round"/>
       <rect x="14" y="72" width="72" height="7" rx="3.5" fill="#ffffff" opacity="0.65"/>
@@ -54,8 +54,8 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width
       <rect x="14" y="86" width="94" height="5" rx="2.5" fill="#ffffff" opacity="0.55"/>
     </g>
     <g transform="translate(196 142)">
-      <rect width="208" height="158" rx="20" fill="url(#vpbCard)"/>
-      <rect x="14" y="14" width="180" height="88" rx="12" fill="url(#vpbScreen)"/>
+      <rect width="208" height="158" rx="20" fill="url(#vpbpCard)"/>
+      <rect x="14" y="14" width="180" height="88" rx="12" fill="url(#vpbpScreen)"/>
       <circle cx="104" cy="58" r="20" fill="#146ef5" opacity="0.4">
         <animate attributeName="r" values="20;34;34" keyTimes="0;0.7;1" dur="2s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0.4;0;0" keyTimes="0;0.7;1" dur="2s" repeatCount="indefinite"/>

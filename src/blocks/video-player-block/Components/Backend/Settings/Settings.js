@@ -141,7 +141,7 @@ const Settings = ({ attributes, setAttributes }) => {
   return (
     <InspectorControls>
       <TabPanel
-        className="bPlTabPanel vpb-inspector"
+        className="bPlTabPanel vpbp-inspector"
         activeClass="activeTab"
         tabs={[
           { name: "settings", title: __("Settings", "video-player-block") },
@@ -155,9 +155,9 @@ const Settings = ({ attributes, setAttributes }) => {
             {"settings" === tab.name && (
               <>
                 {/* No panel title: the tab already says "Settings". */}
-                <PanelBody className="bPlPanelBody vpb-main-panel">
+                <PanelBody className="bPlPanelBody vpbp-main-panel">
                   {/* The video first: it is what every player starts with. */}
-                  <div className="vpb-subhead">{__("Video", "video-player-block")}</div>
+                  <div className="vpbp-subhead">{__("Video", "video-player-block")}</div>
                   <InlineMediaUpload
                     value={source}
                     types={["video"]}
@@ -189,17 +189,12 @@ const Settings = ({ attributes, setAttributes }) => {
                     />
                   )}
 
-                  <div className="vpb-subhead">{__("Playback", "video-player-block")}</div>
+                  <div className="vpbp-subhead">{__("Playback", "video-player-block")}</div>
                   <ToggleControl
                     label={__("Autoplay", "video-player-block")}
                     checked={autoplay}
-                    onChange={(val) => {
-                      const next = val;
-                      setAttributes({ autoplay: next });
-                      if (next && !muted) {
-                        setAttributes({ muted: true });
-                      }
-                    }}
+                    // One change, so one Undo takes both back
+                    onChange={(val) => setAttributes(val ? { autoplay: true, muted: true } : { autoplay: false })}
                     help={
                       autoplay && !muted
                         ? __("Browsers block autoplay unless Start Muted is on.", "video-player-block")
@@ -228,7 +223,7 @@ const Settings = ({ attributes, setAttributes }) => {
                     />
                   )}
 
-                  <div className="vpb-subhead">{__("Display & Loading", "video-player-block")}</div>
+                  <div className="vpbp-subhead">{__("Display & Loading", "video-player-block")}</div>
                   {!nativePlayer && (
                     <ToggleControl
                       label={__("Auto-Hide Controls", "video-player-block")}
@@ -245,7 +240,7 @@ const Settings = ({ attributes, setAttributes }) => {
                   />
 
                   {/* Captions sit in the same panel: one click, no panel to open first. */}
-                  <div className="vpb-subhead">{__("Captions / Subtitles", "video-player-block")}</div>
+                  <div className="vpbp-subhead">{__("Captions / Subtitles", "video-player-block")}</div>
                   {isYT ? (
                     <ToggleControl
                       label={__("Show YouTube Captions", "video-player-block")}
@@ -284,9 +279,9 @@ const Settings = ({ attributes, setAttributes }) => {
             )}
 
             {"controls" === tab.name && (
-              <PanelBody className="bPlPanelBody vpb-main-panel">
+              <PanelBody className="bPlPanelBody vpbp-main-panel">
                 {/* One click sets the whole control bar; the toggles below fine-tune it. */}
-                <div className="vpb-control-presets" role="group" aria-label={__("Control Presets", "video-player-block")}>
+                <div className="vpbp-control-presets" role="group" aria-label={__("Control Presets", "video-player-block")}>
                   {CONTROL_PRESETS.map((preset) => (
                     <Button
                       key={preset.key}
@@ -297,7 +292,7 @@ const Settings = ({ attributes, setAttributes }) => {
                     </Button>
                   ))}
                 </div>
-                <p className="vpb-note">
+                <p className="vpbp-note">
                   {activePreset
                     ? __("Pick a set, or switch single buttons below.", "video-player-block")
                     : __("Custom set. Pick one above to start over.", "video-player-block")}
@@ -307,8 +302,8 @@ const Settings = ({ attributes, setAttributes }) => {
                     column, and each group reads as one block. */}
                 {controlGroups.map((group) => (
                   <Fragment key={group.title}>
-                    <div className="vpb-subhead">{group.title}</div>
-                    <div className="vpb-toggle-grid">
+                    <div className="vpbp-subhead">{group.title}</div>
+                    <div className="vpbp-toggle-grid">
                       {group.items.filter(Boolean).map((item) => (
                         <ToggleControl
                           key={item.key}
@@ -318,15 +313,15 @@ const Settings = ({ attributes, setAttributes }) => {
                         />
                       ))}
                     </div>
-                    {group.note && <p className="vpb-note">{group.note}</p>}
+                    {group.note && <p className="vpbp-note">{group.note}</p>}
                   </Fragment>
                 ))}
               </PanelBody>
             )}
 
             {"style" === tab.name && (
-              <PanelBody className="bPlPanelBody vpb-main-panel">
-                <div className="vpb-subhead">{__("Size", "video-player-block")}</div>
+              <PanelBody className="bPlPanelBody vpbp-main-panel">
+                <div className="vpbp-subhead">{__("Size", "video-player-block")}</div>
                 <SizeControl
                   label={__("Width", "video-player-block")}
                   labelPosition="left"
@@ -370,7 +365,7 @@ const Settings = ({ attributes, setAttributes }) => {
                 )}
                 {poster && (posterFit || "cover") === "cover" &&
                   (posterSameShape ? (
-                    <p className="vpb-note">
+                    <p className="vpbp-note">
                       {__("The poster is the same shape as the player, so there is nothing to move. Poster Position shows for a poster of another shape.", "video-player-block")}
                     </p>
                   ) : (
@@ -383,7 +378,7 @@ const Settings = ({ attributes, setAttributes }) => {
                     />
                   ))}
 
-                <div className="vpb-subhead">{__("Look", "video-player-block")}</div>
+                <div className="vpbp-subhead">{__("Look", "video-player-block")}</div>
                 <SizeControl
                   label={__("Round Corner", "video-player-block")}
                   labelPosition="left"

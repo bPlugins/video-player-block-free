@@ -1,5 +1,7 @@
 import { controlsHandler, isYoutube, isVimeo } from "./functions";
 import { blankVideo } from "./blankVideo";
+import { isRatio } from "./providerPlayer";
+import { plyrTexts } from "./plyrTexts";
 
 /**
  * Self-hosted video with a caption track marked "Set as Default": captions start
@@ -140,8 +142,7 @@ export const plyrConfig = (attributes) => {
   // still switch Vimeo subtitles on (in a random language) from there.
   const providerCaptionsOff =
     (isYT && !youtubeCaptions) || (isVM && !vimeoCaptions);
-  // Plyr throws on a ratio that is not W:H.
-  const ratioProps = /^\d+(\.\d+)?:\d+(\.\d+)?$/.test(ratio || "") ? { ratio } : {};
+  const ratioProps = isRatio(ratio) ? { ratio } : {};
 
   let currentOrigin = typeof window !== "undefined" ? window.location.origin : "*";
   if (currentOrigin === "null" || currentOrigin === "about:blank") {
@@ -154,6 +155,7 @@ export const plyrConfig = (attributes) => {
 
   return {
     blankVideo,
+    i18n: plyrTexts(),
     // The sprite is always on the page already (render.php, editor), so Plyr must not fetch it from cdn.plyr.io.
     loadSprite: false,
     // Plyr asks noembed.com for each YouTube video's title. Point that lookup at

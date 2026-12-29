@@ -23,7 +23,7 @@ const outlineIcon = (className, children) => (
     strokeWidth="2"
     strokeLinecap="square"
     strokeLinejoin="miter"
-    className={`vpb-block-icon ${className}`}
+    className={`vpbp-block-icon ${className}`}
     aria-hidden="true">
     {children}
   </svg>

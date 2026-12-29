@@ -20,6 +20,21 @@ export const srtToVtt = (srt) =>
     .trim() +
   "\n";
 
+// A .vtt file on another host: the browser reads it only when the whole player asks
+// for CORS, and then the video's host has to allow it too. Without such a file the
+// player must not ask, or a video host without CORS headers is refused.
+export const isForeignVtt = (src) => {
+  if (!src || isSrt(src)) return false;
+  try {
+    return new URL(src, document.baseURI).origin !== window.location.origin;
+  } catch (e) {
+    return false;
+  }
+};
+
+export const corsProps = (captions) =>
+  Array.isArray(captions) && captions.some((cap) => isForeignVtt(cap?.src)) ? { crossOrigin: "anonymous" } : {};
+
 export const convertSrtTracks = async (videoNode) => {
   if (!videoNode?.querySelectorAll) return;
   const tracks = [...videoNode.querySelectorAll("track")].filter((track) =>

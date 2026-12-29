@@ -4,14 +4,15 @@ import { __ } from '@wordpress/i18n';
 
 import './style.scss';
 import Style from './Components/Common/Style';
-import { getVideoType, isYoutube, isVimeo, getYoutubeId, getVimeoId, getVimeoHash, getYoutubePoster, safePoster, safeUrl, hideNativeVimeoCaptions, plainText } from './utils/functions';
+import { getVideoType, isYoutube, isVimeo, getYoutubeId, getVimeoId, getVimeoHash, hasNoVideoId, getYoutubePoster, safePoster, safeUrl, hideNativeVimeoCaptions, plainText } from './utils/functions';
 import { plyrConfig, setupEmbedResetOnEnd } from './utils/config';
 import { prefix } from './utils/data';
 import { ensurePlyrSprite } from './utils/sprite';
-import { convertSrtTracks } from './utils/srt';
+import { convertSrtTracks, corsProps } from './utils/srt';
 import { setupVimeoQuality } from './utils/vimeoQuality';
 import { setupFullscreenFallback } from './utils/fullscreenFallback';
 import { lazyPlaceholderStyle, releaseLazyPlaceholder } from './utils/lazyLoad';
+import { waitForPlyr } from './utils/waitForPlyr';
 import ProviderPlayer from './Components/Common/ProviderPlayer';
 import { usesProviderPlayer } from './utils/providerPlayer';
 
@@ -19,7 +20,7 @@ import { usesProviderPlayer } from './utils/providerPlayer';
 const checkUrls = (attributes) => ({
 	...attributes,
 	source: safeUrl(attributes.source),
-	poster: safePoster(attributes.poster) || safeUrl(attributes.poster),
+	poster: safePoster(attributes.poster),
 	captions: (Array.isArray(attributes.captions) ? attributes.captions : []).map((cap) => ({ ...cap, src: safeUrl(cap?.src) })),
 });
 
@@ -53,7 +54,7 @@ const mountPlayers = () => {
 };
 
 const RenderVideo = ({ attributes }) => {
-	const { source, poster, captions, muted, autoplay, lazyLoad, youtubeCaptions, vimeoCaptions, ratio } = attributes;
+	const { source, poster, captions, muted, autoplay, lazyLoad, youtubeCaptions, vimeoCaptions } = attributes;
 
 	const videoEl = useRef(null);
 	const isYT = isYoutube(source);
@@ -113,6 +114,8 @@ const RenderVideo = ({ attributes }) => {
 		};
 
 		const init = async () => {
+			const PlyrClass = await waitForPlyr(() => cancelled);
+			if (cancelled || !PlyrClass) return;
 			ensurePlyrSprite(node.ownerDocument || document);
 			// No custom poster: pin the current YouTube thumbnail (same as the
 			// editor) instead of leaving it to the embed, which can show a stale frame.
@@ -125,7 +128,7 @@ const RenderVideo = ({ attributes }) => {
 				await convertSrtTracks(node);
 				if (cancelled) return;
 			}
-			player = new Plyr(node, plyrConfig(attributes));
+			player = new PlyrClass(node, plyrConfig(attributes));
 			// Lazy Load: the player now sizes itself, so drop the reserved box and
 			// let a self-hosted file start loading (see the render below).
 			releaseLazyPlaceholder(node);
@@ -184,10 +187,9 @@ const RenderVideo = ({ attributes }) => {
 
 	const autoplayProps = autoplay ? { autoplay } : {};
 	const mutedProps = muted ? { muted } : {};
-	// Only request CORS when there are caption tracks (cross-origin <track> files
-	// need it). Setting it unconditionally blocks cross-origin videos whose host
-	// doesn't send CORS headers — the video fails to load and never plays.
-	const crossOriginProps = captions.length ? { crossOrigin: 'anonymous' } : {};
+
+	// Nothing to play, so nothing to ask YouTube or Vimeo for.
+	if (hasNoVideoId(source)) return null;
 
 	// "Use YouTube's / Vimeo's own player": no Plyr, the provider's player as is.
 	// (The effect above finds no node and does nothing.)
@@ -206,7 +208,7 @@ const RenderVideo = ({ attributes }) => {
 	const lazyWait = Boolean(lazyLoad) && typeof IntersectionObserver !== 'undefined';
 
 	return <div className={prefix}>
-		<div className='vpbp-video-wrapper' style={lazyWait ? lazyPlaceholderStyle(ratio, poster) : undefined}>
+		<div className='vpbp-video-wrapper' style={lazyWait ? lazyPlaceholderStyle(attributes) : undefined}>
 			{isYT || isVM ? (
 				<div
 					ref={videoEl}
@@ -216,8 +218,7 @@ const RenderVideo = ({ attributes }) => {
 					{...(poster ? { 'data-poster': poster } : {})}
 				></div>
 			) : (
-				/* eslint-disable-next-line react/no-unknown-property */
-				<video controls playsinline {...crossOriginProps} data-poster={poster} preload={lazyWait ? 'none' : 'metadata'} {...autoplayProps} {...mutedProps} ref={videoEl}>
+				<video controls playsInline {...corsProps(captions)} data-poster={poster} preload={lazyWait ? 'none' : 'metadata'} {...autoplayProps} {...mutedProps} ref={videoEl}>
 					{__( "Your browser does not support the video tag.", "video-player-block" )}
 					<source src={source} type={getVideoType(source)} />
 					{captions.map((cap, index) => cap?.src ? (

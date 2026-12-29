@@ -39,13 +39,26 @@ const UNUSED_BUTTON = /\.bPlButton[^\s,]*\.(variant-(secondary|danger)|outline|w
 const UNUSED_CONTROL = /\.(components-(notice|datetime|radio-control|checkbox-control|circular-option-picker|form-token-field|unit-control)|bPlColorPalette|itemAction \.(removeItem|duplicateItem)|bplItemTitle)/;
 const UNUSED_IN_POPOVER = /\.components-popover__content .*(\.components-(toggle-control|form-toggle|toggle-group-control)|\.addItem)/;
 const UNUSED_IN_PANEL = /^\.bPlPanelBody .*\.components-(range|number)-control/;
-// bpl-tools' spacing classes apply to this plugin's own panels only, not to the whole editor
-const scopeSpacing = (selector) =>
-  /^\.bPl(M[TBLR]|Gap)\d+$/.test(selector) ? `:is(.vpb-inspector, .bPlDropdownPopover) ${selector}` : selector;
+// bpl-tools' editor classes are shared by all bPlugins blocks, so its styles are limited to the places
+// this plugin draws. :where() adds no weight, so the look stays the same.
+const OWN_PLACES = ":where(.vpbp-inspector, .vpbp-popover, .vpbp-advertise, .wp-block-vpb-video, #vpbpDashboard)";
+const scopeToPlugin = (selector) => {
+  // These two classes sit on the place itself, not inside it
+  const own = selector
+    .replace(/^\.bPlTabPanel\b/, "$&:where(.vpbp-inspector)")
+    .replace(/^\.bPlDropdownPopover\b/, "$&:where(.vpbp-popover)");
+  if (own !== selector) {
+    return own;
+  }
+  return selector.startsWith(".bPl") ? `${OWN_PLACES} ${selector}` : selector;
+};
+// Dashboard variables and animations get this plugin's prefix (scripts/wording-loader.js does the same in the scripts)
+const prefixVariables = (text) => text.replace(/--(bpl-)?(dashboard-|accent\b)/g, "--vpbp-$2");
+const isEditorStyle = (file) => /bpl-tools[\\/]Components[\\/]/.test(file);
 const isUnused = (selector, file) =>
   UNUSED_SELECTOR.test(selector) ||
   UNUSED_BUTTON.test(selector) ||
-  (/bpl-tools[\\/]Components[\\/]/.test(file) && [UNUSED_CONTROL, UNUSED_IN_POPOVER, UNUSED_IN_PANEL].some((re) => re.test(selector)));
+  (isEditorStyle(file) && [UNUSED_CONTROL, UNUSED_IN_POPOVER, UNUSED_IN_PANEL].some((re) => re.test(selector)));
 const dropUnusedBplStyles = {
   postcssPlugin: "drop-unused-bpl-styles",
   Once(root, { result }) {
@@ -63,7 +76,7 @@ const dropUnusedBplStyles = {
         node.remove();
         return;
       }
-      node.selectors = selectors.map(scopeSpacing);
+      node.selectors = isEditorStyle(file) ? selectors.map(scopeToPlugin) : selectors;
     });
     // bpl-tools folds the dashboard menu into a hamburger below a 1350px header, even on a
     // 1440px screen. This header has no upgrade button, so the menu fits down to 920px.
@@ -79,18 +92,31 @@ const dropUnusedBplStyles = {
         if (!selectors.length) {
           rule.remove();
         } else {
-          rule.selectors = selectors;
+          rule.selectors = isEditorStyle(file) ? selectors.map(scopeToPlugin) : selectors;
         }
       });
       if (!atRule.nodes.length) {
         atRule.remove();
       }
     });
-    // Animations whose rules were dropped above
+    // Animations whose rules were dropped above go, the others get this plugin's prefix
     const animations = [];
-    root.walkDecls(/^animation(-name)?$/, (decl) => animations.push(decl.value));
+    root.walkDecls(/^animation(-name)?$/, (decl) => animations.push(decl));
     root.walkAtRules("keyframes", (atRule) => {
-      if (!animations.some((value) => value.split(/[\s,]+/).includes(atRule.params))) atRule.remove();
+      const name = new RegExp(`(^|[\\s,])${atRule.params}(?=[\\s,]|$)`, "g");
+      const used = animations.filter((decl) => decl.value.search(name) >= 0);
+      if (!used.length) {
+        atRule.remove();
+        return;
+      }
+      used.forEach((decl) => {
+        decl.value = decl.value.replace(name, `$1vpbp-${atRule.params}`);
+      });
+      atRule.params = `vpbp-${atRule.params}`;
+    });
+    root.walkDecls((decl) => {
+      decl.prop = prefixVariables(decl.prop);
+      decl.value = prefixVariables(decl.value);
     });
   },
 };

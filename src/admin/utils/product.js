@@ -106,6 +106,9 @@ export default () => ({
           title: __("Three premium player engines for modern web.", "video-player-block")
         },
         {
+          title: __("Seven more blocks: gallery, playlist, lightbox, reels, comparison, testimonial card and transcript.", "video-player-block")
+        },
+        {
           title: __("Professional HLS .m3u8 streaming support.", "video-player-block")
         },
         {

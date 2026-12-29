@@ -4,7 +4,7 @@ import { __ } from "@wordpress/i18n";
 // Same look as the shared dashboard header, without the upgrade button
 import "../../../../bpl-tools/Admin/Header/style.scss";
 
-const Header = ({ name, media, version, displayOurPlugins, children }) => {
+const Header = ({ name, media, version, children }) => {
   const { logo } = media || {};
   const [isNavOpen, setIsNavOpen] = useState(false);
 
@@ -41,13 +41,7 @@ const Header = ({ name, media, version, displayOurPlugins, children }) => {
 
       {navChildren}
 
-      <div className="navButtons">
-        {displayOurPlugins && (
-          <a className="linkButton" href="#our-plugins">
-            {__("Our Plugins", "video-player-block")}
-          </a>
-        )}
-      </div>
+      <div className="navButtons" />
     </div>
   );
 };

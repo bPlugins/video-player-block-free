@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-29T07:06:52+00:00\n"
+"POT-Creation-Date: 2026-12-29T09:45:49+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: video-player-block\n"
@@ -239,7 +239,7 @@ msgstr ""
 msgid "Date"
 msgstr ""
 
-#: includes/rootPlugin/inc/CustomColumn.php:43
+#: includes/rootPlugin/inc/CustomColumn.php:44
 #: build/admin/post.js build/blocks/video-player-block/index.js
 msgid "Copy To Clipboard"
 msgstr ""
@@ -308,6 +308,10 @@ msgstr ""
 msgid "Upgrade"
 msgstr ""
 
+#: includes/rootPlugin/inc/Rest_Players.php:28
+msgid "Sorry, you are not allowed to do that."
+msgstr ""
+
 #: plugin.php:60
 msgid "Video Player Block was not activated because its Pro version is active and already includes all of its features."
 msgstr ""
@@ -329,10 +333,6 @@ msgid "Toggle navigation"
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "Our Plugins"
-msgstr ""
-
-#: build/admin/dashboard.js
 msgid "Welcome"
 msgstr ""
 
@@ -348,7 +348,7 @@ msgstr ""
 msgid "Feature Comparison"
 msgstr ""
 
-#: build/admin/dashboard.js build/blocks/video-player-block/index.js
+#: build/admin/dashboard.js build/blocks/video-player-block/index.js build/blocks/video-player-block/view.js
 msgid "Settings"
 msgstr ""
 
@@ -490,6 +490,10 @@ msgstr ""
 
 #: build/admin/post.js build/blocks/video-player-block/index.js
 msgid "Copied Successfully!"
+msgstr ""
+
+#: build/admin/post.js
+msgid "Press Ctrl+C to copy"
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -661,7 +665,7 @@ msgid "<strong>Security:</strong> Text in a post can no longer borrow the player
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "<strong>Fix:</strong> Fullscreen now covers the whole screen on iPhone and other browsers without the Fullscreen API."
+msgid "<strong>Fix:</strong> Fullscreen covers the whole screen in most themes on iPhone and other browsers without the Fullscreen API."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -685,11 +689,55 @@ msgid "<strong>Fix:</strong> The first step of the new player tour points at the
 msgstr ""
 
 #: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> MP4 videos play inside the page on iPhone instead of opening full screen."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> Players start on sites where a speed plugin delays or defers scripts."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> An empty caption row, an SRT file or a caption file from your own site no longer stops a video from another host."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> Lazy Load also waits when the YouTube or Vimeo player is used with Autoplay."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> The volume bar shows when Mute is off, and it opens for keyboard users."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> Rewind and Fast Forward stay visible in small players."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> The editor shows SRT captions, your poster on the YouTube and Vimeo player, and Poster Fit, Poster Position and Video Fit changes at once."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> Poster links with an apostrophe work, and a link without a video no longer causes an error."
+msgstr ""
+
+#: build/admin/dashboard.js
 msgid "<strong>Tweak:</strong> Video Player posts are no longer offered in Appearance > Menus, since they have no page of their own."
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "<strong>Tweak:</strong> Removed more unused editor and dashboard styles."
+msgid "<strong>Tweak:</strong> The button names of the player can be translated."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Tweak:</strong> Saved players are listed through the REST API only for users who can edit posts."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Tweak:</strong> The plugin's styles no longer affect the settings of other blocks."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Tweak:</strong> Removed more unused editor and dashboard styles and code."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -1057,6 +1105,10 @@ msgid "Three premium player engines for modern web."
 msgstr ""
 
 #: build/admin/dashboard.js
+msgid "Seven more blocks: gallery, playlist, lightbox, reels, comparison, testimonial card and transcript."
+msgstr ""
+
+#: build/admin/dashboard.js
 msgid "Professional HLS .m3u8 streaming support."
 msgstr ""
 
@@ -1070,6 +1122,10 @@ msgstr ""
 
 #: build/blocks/video-player-block/index.js
 msgid "Video"
+msgstr ""
+
+#: build/blocks/video-player-block/index.js
+msgid "There is no video in this link. Paste the link of a single YouTube or Vimeo video."
 msgstr ""
 
 #: build/blocks/video-player-block/index.js build/blocks/video-player-block/view.js
@@ -1098,6 +1154,10 @@ msgstr ""
 
 #: build/blocks/video-player-block/index.js
 msgid "https://…/captions.vtt"
+msgstr ""
+
+#: build/blocks/video-player-block/index.js
+msgid "This file is on another site. If the video does not play, upload the file to your Media Library. Only a video from your own site, or from one that allows it (CORS), plays with captions from elsewhere."
 msgstr ""
 
 #: build/blocks/video-player-block/index.js
@@ -1157,11 +1217,11 @@ msgstr ""
 msgid "Play Large"
 msgstr ""
 
-#: build/blocks/video-player-block/index.js
+#: build/blocks/video-player-block/index.js build/blocks/video-player-block/view.js
 msgid "Play"
 msgstr ""
 
-#: build/blocks/video-player-block/index.js
+#: build/blocks/video-player-block/index.js build/blocks/video-player-block/view.js
 msgid "Restart"
 msgstr ""
 
@@ -1185,7 +1245,7 @@ msgstr ""
 msgid "Current Time"
 msgstr ""
 
-#: build/blocks/video-player-block/index.js
+#: build/blocks/video-player-block/index.js build/blocks/video-player-block/view.js
 msgid "Duration"
 msgstr ""
 
@@ -1193,11 +1253,11 @@ msgstr ""
 msgid "Audio & Screen"
 msgstr ""
 
-#: build/blocks/video-player-block/index.js
+#: build/blocks/video-player-block/index.js build/blocks/video-player-block/view.js
 msgid "Volume"
 msgstr ""
 
-#: build/blocks/video-player-block/index.js
+#: build/blocks/video-player-block/index.js build/blocks/video-player-block/view.js
 msgid "Mute"
 msgstr ""
 
@@ -1205,7 +1265,7 @@ msgstr ""
 msgid "Fullscreen"
 msgstr ""
 
-#: build/blocks/video-player-block/index.js
+#: build/blocks/video-player-block/index.js build/blocks/video-player-block/view.js
 msgid "PiP"
 msgstr ""
 
@@ -1225,7 +1285,7 @@ msgstr ""
 msgid "CC Button"
 msgstr ""
 
-#: build/blocks/video-player-block/index.js
+#: build/blocks/video-player-block/index.js build/blocks/video-player-block/view.js
 msgid "Download"
 msgstr ""
 
@@ -1391,17 +1451,105 @@ msgstr ""
 msgid "Unit"
 msgstr ""
 
-#: build/blocks/video-player-block/view.js
+#: build/blocks/video-player-block/index.js build/blocks/video-player-block/view.js
 msgid "YouTube video"
 msgstr ""
 
-#: build/blocks/video-player-block/view.js
+#: build/blocks/video-player-block/index.js build/blocks/video-player-block/view.js
 msgid "Vimeo video"
 msgstr ""
 
 #. translators: %s: YouTube video or Vimeo video
-#: build/blocks/video-player-block/view.js
+#: build/blocks/video-player-block/index.js build/blocks/video-player-block/view.js
 msgid "Play %s"
+msgstr ""
+
+#. translators: {seektime} is a number, keep it as it is.
+#: build/blocks/video-player-block/index.js build/blocks/video-player-block/view.js
+msgid "Rewind {seektime}s"
+msgstr ""
+
+#: build/blocks/video-player-block/index.js build/blocks/video-player-block/view.js
+msgid "Pause"
+msgstr ""
+
+#. translators: {seektime} is a number, keep it as it is.
+#: build/blocks/video-player-block/index.js build/blocks/video-player-block/view.js
+msgid "Forward {seektime}s"
+msgstr ""
+
+#: build/blocks/video-player-block/index.js build/blocks/video-player-block/view.js
+msgid "Seek"
+msgstr ""
+
+#. translators: {currentTime} and {duration} are times, keep them as they are.
+#: build/blocks/video-player-block/index.js build/blocks/video-player-block/view.js
+msgid "{currentTime} of {duration}"
+msgstr ""
+
+#: build/blocks/video-player-block/index.js build/blocks/video-player-block/view.js
+msgid "Played"
+msgstr ""
+
+#: build/blocks/video-player-block/index.js build/blocks/video-player-block/view.js
+msgid "Buffered"
+msgstr ""
+
+#: build/blocks/video-player-block/index.js build/blocks/video-player-block/view.js
+msgid "Current time"
+msgstr ""
+
+#: build/blocks/video-player-block/index.js build/blocks/video-player-block/view.js
+msgid "Unmute"
+msgstr ""
+
+#: build/blocks/video-player-block/index.js build/blocks/video-player-block/view.js
+msgid "Enable captions"
+msgstr ""
+
+#: build/blocks/video-player-block/index.js build/blocks/video-player-block/view.js
+msgid "Disable captions"
+msgstr ""
+
+#: build/blocks/video-player-block/index.js build/blocks/video-player-block/view.js
+msgid "Enter fullscreen"
+msgstr ""
+
+#: build/blocks/video-player-block/index.js build/blocks/video-player-block/view.js
+msgid "Exit fullscreen"
+msgstr ""
+
+#. translators: {title} is the video's title, keep it as it is.
+#: build/blocks/video-player-block/index.js build/blocks/video-player-block/view.js
+msgid "Player for {title}"
+msgstr ""
+
+#: build/blocks/video-player-block/index.js build/blocks/video-player-block/view.js
+msgid "Captions"
+msgstr ""
+
+#: build/blocks/video-player-block/index.js build/blocks/video-player-block/view.js
+msgid "Go back to previous menu"
+msgstr ""
+
+#: build/blocks/video-player-block/index.js build/blocks/video-player-block/view.js
+msgid "Speed"
+msgstr ""
+
+#: build/blocks/video-player-block/index.js build/blocks/video-player-block/view.js
+msgid "Normal"
+msgstr ""
+
+#: build/blocks/video-player-block/index.js build/blocks/video-player-block/view.js
+msgid "Quality"
+msgstr ""
+
+#: build/blocks/video-player-block/index.js build/blocks/video-player-block/view.js
+msgid "Disabled"
+msgstr ""
+
+#: build/blocks/video-player-block/index.js build/blocks/video-player-block/view.js
+msgid "Enabled"
 msgstr ""
 
 #: build/blocks/video-player-block/index.js build/blocks/video-player-block/view.js
@@ -1531,22 +1679,6 @@ msgid "Open demo"
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "Monthly"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "/mo · billed monthly"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Yearly"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "/yr · billed yearly"
-msgstr ""
-
-#: build/admin/dashboard.js
 msgid "Lifetime"
 msgstr ""
 
@@ -1580,11 +1712,6 @@ msgid "<strong>%d</strong> feature is exclusive to Pro."
 msgid_plural "<strong>%d</strong> features are exclusive to Pro."
 msgstr[0] ""
 msgstr[1] ""
-
-#. translators: %d: Annual savings percentage.
-#: build/admin/dashboard.js
-msgid "Save %d%%"
-msgstr ""
 
 #: build/admin/dashboard.js
 msgid "Free forever — all the essentials to get started."
@@ -1651,14 +1778,6 @@ msgid "Close"
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "/mo"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "/yr"
-msgstr ""
-
-#: build/admin/dashboard.js
 msgid "Pick the plan that fits your project"
 msgstr ""
 
@@ -1676,10 +1795,6 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "Lifetime updates"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Plugins updates"
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -1712,14 +1827,6 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "Yes, a lifetime license holds lifetime updates and never expires, ensuring you always have access to the latest features and bug fixes without recurring fees."
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "What happens after my license expires?"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "The plugin keeps working forever. You only lose access to premium features, updates and premium support unless you renew."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -1766,17 +1873,8 @@ msgstr ""
 msgid "Use on every site you build."
 msgstr ""
 
-#. translators: %s: Monthly equivalent price.
-#: build/admin/dashboard.js
-msgid "Billed yearly · $%s/mo"
-msgstr ""
-
 #: build/admin/dashboard.js
 msgid "One-time payment, pay once forever."
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Billed monthly, cancel anytime."
 msgstr ""
 
 #: build/admin/dashboard.js

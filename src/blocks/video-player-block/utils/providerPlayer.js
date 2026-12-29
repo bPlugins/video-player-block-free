@@ -73,6 +73,11 @@ export const getProviderEmbedUrl = (attributes = {}, opts = {}) => {
 export const PROVIDER_IFRAME_ALLOW =
   "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen; web-share";
 
+/** "16:9", never "0:0": Plyr stops on any other ratio. */
+export const isRatio = (ratio) => /^\d+(\.\d+)?:\d+(\.\d+)?$/.test(ratio || "") && ratio.split(":").every(Number);
+
 /** "16:9" -> "16 / 9" for CSS aspect-ratio; "Auto" falls back to 16:9. */
-export const cssAspectRatio = (ratio) =>
-  /^\d+\s*:\s*\d+$/.test(ratio || "") ? ratio.replace(":", " / ") : "16 / 9";
+export const cssAspectRatio = (ratio) => {
+  const value = String(ratio || "").replace(/\s/g, "");
+  return isRatio(value) ? value.replace(":", " / ") : "16 / 9";
+};

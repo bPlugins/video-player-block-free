@@ -116,12 +116,23 @@ $primaryColor: #4527a4;
           direction: ltr;
         }
 
-        // Show slider on hover
-        &:hover {
-          input[type="range"] {
-            opacity: 1;
-            pointer-events: all;
-          }
+        // Show slider on hover, and when the keyboard reaches the button or the slider
+        &:hover input[type="range"],
+        button:focus-visible ~ input[type="range"],
+        input[type="range"]:focus-visible {
+          opacity: 1;
+          pointer-events: all;
+        }
+
+        // Volume without the Mute button: nothing to hover, so the slider sits in the bar
+        input[type="range"]:first-child {
+          position: static !important;
+          transform: none;
+          width: 70px !important;
+          background-color: transparent !important;
+          padding: 0 !important;
+          opacity: 1;
+          pointer-events: all;
         }
       }
 
@@ -283,14 +294,6 @@ $primaryColor: #4527a4;
       }
     }
 
-    @container (max-width: 360px) {
-      .plyr .plyr__controls {
-        [data-plyr="rewind"],
-        [data-plyr="fast-forward"] {
-          display: none !important;
-        }
-      }
-    }
   }
 
   // Fullscreen without the Fullscreen API: the player leaves its box and covers the page.

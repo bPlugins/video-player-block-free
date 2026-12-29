@@ -4,6 +4,7 @@ import { TextControl, ToggleControl } from "@wordpress/components";
 
 import { InlineMediaUpload } from "../../../../../../../bpl-tools/Components/MediaControl/MediaControl";
 import ItemsPanel from "../../../../../../../bpl-tools/Components/ItemsPanel/ItemsPanel";
+import { isForeignVtt } from "../../../utils/srt";
 
 /**
  * One track's fields, rendered by bpl-tools ItemsPanel inside each sortable row
@@ -30,8 +31,13 @@ const ItemSettings = ({ value: tracks, onChange, index }) => {
         onChange={(src) => update({ src })}
         placeholder={__("https://…/captions.vtt", "video-player-block")}
       />
+      {isForeignVtt(track.src) && (
+        <p className="vpbp-note">
+          {__("This file is on another site. If the video does not play, upload the file to your Media Library. Only a video from your own site, or from one that allows it (CORS), plays with captions from elsewhere.", "video-player-block")}
+        </p>
+      )}
 
-      <div className="vpb-grid-2">
+      <div className="vpbp-grid-2">
         <TextControl
           label={__("Label", "video-player-block")}
           value={track.label || ""}
@@ -82,9 +88,9 @@ const Captions = ({ captions = [], setAttributes }) => {
   };
 
   return (
-    <div className="vpb-captions">
+    <div className="vpbp-captions">
       {captions.length === 0 && (
-        <p className="vpb-note">
+        <p className="vpbp-note">
           {__("No caption tracks yet. Add a .vtt or .srt file.", "video-player-block")}
         </p>
       )}

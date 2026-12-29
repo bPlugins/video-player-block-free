@@ -1,14 +1,12 @@
 :root {
-	// --bpl-dashboard-primary-color: #FF0000;
-	--bpl-dashboard-primary-color: #0B81EE;
-	--bpl-dashboard-primary-color-rgb: 11, 129, 238;
-	// --bpl-dashboard-secondary-color: #FF0000;
-	--bpl-dashboard-secondary-color: #8C74FD;
-	--bpl-dashboard-secondary-color-rgb: 140, 116, 253;
-	--bpl-dashboard-title-color: #070127;
-	--bpl-dashboard-title-color-rgb: 7, 1, 39;
-	--bpl-dashboard-content-color: #1b2e4b;
-	--bpl-dashboard-content-color-rgb: 27, 46, 75;
+	--vpbp-dashboard-primary-color: #0B81EE;
+	--vpbp-dashboard-primary-color-rgb: 11, 129, 238;
+	--vpbp-dashboard-secondary-color: #8C74FD;
+	--vpbp-dashboard-secondary-color-rgb: 140, 116, 253;
+	--vpbp-dashboard-title-color: #070127;
+	--vpbp-dashboard-title-color-rgb: 7, 1, 39;
+	--vpbp-dashboard-content-color: #1b2e4b;
+	--vpbp-dashboard-content-color-rgb: 27, 46, 75;
 }
 
 @import '../../../bpl-tools/Admin/style.scss';
@@ -23,19 +21,19 @@
 	h2 {
 		font-size: 24px;
 		font-weight: 600;
-		color: var(--bpl-dashboard-title-color, #001737);
+		color: var(--vpbp-dashboard-title-color, #001737);
 		margin-bottom: 10px;
 	}
 
 	p {
 		font-size: 16px;
 		max-width: 700px;
-		color: var(--bpl-dashboard-content-color, #1B2E4B);
+		color: var(--vpbp-dashboard-content-color, #1B2E4B);
 		margin-bottom: 24px;
 	}
 
 	.toggleLabel {
 		font-size: 13px;
-		color: var(--bpl-dashboard-content-color);
+		color: var(--vpbp-dashboard-content-color);
 	}
 }

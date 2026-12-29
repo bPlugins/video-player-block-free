@@ -54,18 +54,18 @@ function vpbp_uninstall_site() {
 	return true;
 }
 
-$vpbp_cleaned = false;
+$vpbp_cleaned = true;
 if ( is_multisite() ) {
 	foreach ( get_sites( array( 'fields' => 'ids', 'number' => 0 ) ) as $vpbp_site_id ) {
 		switch_to_blog( $vpbp_site_id );
-		$vpbp_cleaned = vpbp_uninstall_site() || $vpbp_cleaned;
+		$vpbp_cleaned = vpbp_uninstall_site() && $vpbp_cleaned;
 		restore_current_blog();
 	}
 } else {
 	$vpbp_cleaned = vpbp_uninstall_site();
 }
 
-// Users are shared by the whole network, so this runs once.
+// Users are shared by the whole network, so their entries go only when no site keeps its data.
 if ( ! $vpbp_cleaned ) {
 	return;
 }

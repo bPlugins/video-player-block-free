@@ -34,11 +34,12 @@ class CustomColumn {
 			$shortcode = sprintf( '[vpbp_video_player id=%d]', $post_id );
 			printf(
 				'<div class="vpbp-admin-shortcode" id="vpbp-admin-shortcode-%s">
-					<input value="%s" onclick="vpbpCopyShortcode(\'%s\')" readonly>
+					<input value="%s" size="%d" onclick="vpbpCopyShortcode(\'%s\')" readonly>
 					<span class="vpbp-tooltip">%s</span>
 				</div>',
 				esc_attr( $post_id ),
 				esc_attr( $shortcode ),
+				(int) strlen( $shortcode ),
 				esc_js( $post_id ),
 				esc_html__( 'Copy To Clipboard', 'video-player-block' )
 			);

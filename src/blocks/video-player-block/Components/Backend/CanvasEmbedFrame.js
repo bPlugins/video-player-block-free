@@ -190,7 +190,7 @@ const CanvasEmbedFrame = ({
   useEffect(() => {
     let stage = null;
     try {
-      stage = frameRef.current?.contentDocument?.getElementById("vpb-stage");
+      stage = frameRef.current?.contentDocument?.getElementById("vpbp-stage");
     } catch (e) {
       /* frame not reachable yet */
     }
@@ -199,6 +199,13 @@ const CanvasEmbedFrame = ({
     if (accent) stage.style.setProperty("--plyr-color-main", accent);
     else stage.style.removeProperty("--plyr-color-main");
   }, [accentColor]);
+
+  // Live Video Fit, Poster Fit and Poster Position: the frame is written once, so
+  // the rules are replaced in the style element it already has.
+  useEffect(() => {
+    const style = frameRef.current?.contentDocument?.getElementById("vpbp-fit-css");
+    if (style) style.textContent = extraCss;
+  }, [extraCss]);
 
   // Live autoplay toggle
   useEffect(() => {
@@ -255,15 +262,14 @@ const CanvasEmbedFrame = ({
       "body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;}",
       "*,*:before,*:after{box-sizing:border-box;}",
       ".wp-block-vpb-video{width:100%;height:100%;position:relative;overflow:visible!important;}",
-      ".vpbVideoPlayer{container-type:inline-size;width:100%;height:100%;position:relative;overflow:hidden;margin:0 auto;max-width:100%;}",
-      ".vpbVideoPlayer .vpbp-video-wrapper{width:100%;height:100%;position:relative;overflow:visible!important;}",
-      "#vpb-stage{position:relative;width:100%;height:100%;overflow:hidden;}",
-      "#vpb-stage .plyr,#vpb-stage .plyr__video-wrapper,#vpb-stage .plyr__video-embed,#vpb-stage .plyr__video-embed__container{position:absolute;inset:0;width:100%!important;min-width:0!important;height:100%!important;padding:0!important;transform:none!important;}",
-      "#vpb-stage iframe{border:0;position:absolute;inset:0;width:100%;height:100%;}",
-      ".plyr.plyr--vimeo iframe,#vpb-stage .plyr--vimeo iframe{pointer-events:none!important;}",
+      ".vpbp-canvas-player{container-type:inline-size;width:100%;height:100%;position:relative;overflow:hidden;margin:0 auto;max-width:100%;}",
+      ".vpbp-canvas-player .vpbp-video-wrapper{width:100%;height:100%;position:relative;overflow:visible!important;}",
+      "#vpbp-stage{position:relative;width:100%;height:100%;overflow:hidden;}",
+      "#vpbp-stage .plyr,#vpbp-stage .plyr__video-wrapper,#vpbp-stage .plyr__video-embed,#vpbp-stage .plyr__video-embed__container{position:absolute;inset:0;width:100%!important;min-width:0!important;height:100%!important;padding:0!important;transform:none!important;}",
+      "#vpbp-stage iframe{border:0;position:absolute;inset:0;width:100%;height:100%;}",
+      ".plyr.plyr--vimeo iframe,#vpbp-stage .plyr--vimeo iframe{pointer-events:none!important;}",
       ".plyr{overflow:visible!important;position:relative!important;z-index:20!important;pointer-events:all!important;}",
       ".plyr .plyr__poster{background-size:cover!important;background-position:center!important;}",
-      extraCss,
       ".plyr .plyr__controls{position:absolute!important;bottom:0!important;left:0!important;right:0!important;z-index:10!important;pointer-events:all!important;}",
       ".plyr .plyr__control--overlaid{z-index:3!important;pointer-events:all!important;}",
       ".plyr.plyr--menu-open .plyr__control--overlaid{opacity:0!important;visibility:hidden!important;pointer-events:none!important;}",
@@ -276,7 +282,8 @@ const CanvasEmbedFrame = ({
       ".plyr .plyr__menu__container .plyr__menu__value{font-size:clamp(9px,2vw,11px)!important;margin-left:auto!important;padding-right:5px;color:rgba(255,255,255,0.7)!important;}",
       ".plyr .plyr__volume{position:relative;width:auto!important;min-width:0!important;max-width:none!important;}",
       ".plyr .plyr__volume input[type='range']{position:absolute!important;bottom:calc(100% - 18px);left:50%;transform:rotate(-90deg);transform-origin:left center;width:100px!important;height:36px!important;background-color:rgba(0,0,0,0.7)!important;border-radius:6px;padding:0 8px!important;margin:0!important;opacity:0;pointer-events:none;transition:opacity 0.2s ease;writing-mode:horizontal-tb;direction:ltr;}",
-      ".plyr .plyr__volume:hover input[type='range']{opacity:1;pointer-events:all;}",
+      ".plyr .plyr__volume:hover input[type='range'],.plyr .plyr__volume button:focus-visible~input[type='range'],.plyr .plyr__volume input[type='range']:focus-visible{opacity:1;pointer-events:all;}",
+      ".plyr .plyr__volume input[type='range']:first-child{position:static!important;transform:none;width:70px!important;background-color:transparent!important;padding:0!important;opacity:1;pointer-events:all;}",
       "@container (max-width: 480px){" +
         ".plyr .plyr__controls{padding:6px 8px!important;display:flex!important;flex-wrap:wrap;align-items:center;justify-content:space-between!important;row-gap:4px;column-gap:3px;width:100%!important;}" +
         ".plyr .plyr__controls>*{margin:0!important;flex-shrink:0;}" +
@@ -327,7 +334,7 @@ const CanvasEmbedFrame = ({
         "}",
     ].join("");
 
-    let stage = frameDoc.getElementById("vpb-stage");
+    let stage = frameDoc.getElementById("vpbp-stage");
     const isDocReady = Boolean(stage && iframe.contentWindow?.Plyr);
 
     if (!isDocReady) {
@@ -339,9 +346,9 @@ const CanvasEmbedFrame = ({
         "<!DOCTYPE html><html><head><meta charset='utf-8'>" +
           (plyrCssUrl ? `<link rel="stylesheet" href="${plyrCssUrl}">` : "") +
           (viewCssUrl ? `<link rel="stylesheet" href="${viewCssUrl}">` : "") +
-          `<style>${css}</style></head><body>` +
+          `<style>${css}</style><style id="vpbp-fit-css">${extraCss}</style></head><body>` +
           `<div id="sprite-plyr" hidden style="display:none">${PLYR_SPRITE}</div>` +
-          `<div class="wp-block-vpb-video" style="width:100%;height:100%;position:relative;overflow:visible!important;"><div class="vpbVideoPlayer" style="width:100%;height:100%;container-type:inline-size;position:relative;overflow:hidden;"><div class="vpbp-video-wrapper" style="width:100%;height:100%;position:relative;"><div id="vpb-stage" style="position:relative;width:100%;height:100%;overflow:hidden;"><div id="vpb-target" data-plyr-provider="${escapeHtmlAttr(
+          `<div class="wp-block-vpb-video" style="width:100%;height:100%;position:relative;overflow:visible!important;"><div class="vpbp-canvas-player" style="width:100%;height:100%;container-type:inline-size;position:relative;overflow:hidden;"><div class="vpbp-video-wrapper" style="width:100%;height:100%;position:relative;"><div id="vpbp-stage" style="position:relative;width:100%;height:100%;overflow:hidden;"><div id="vpbp-target" data-plyr-provider="${escapeHtmlAttr(
             provider,
           )}" data-plyr-embed-id="${escapeHtmlAttr(
             embedId,
@@ -350,7 +357,7 @@ const CanvasEmbedFrame = ({
           "</body></html>",
       );
       frameDoc.close();
-      stage = frameDoc.getElementById("vpb-stage");
+      stage = frameDoc.getElementById("vpbp-stage");
       // Set through the style API, never written into the markup
       if (stage && accentRef.current) stage.style.setProperty("--plyr-color-main", accentRef.current);
     }
@@ -376,10 +383,10 @@ const CanvasEmbedFrame = ({
       // is, and a missing one becomes "null", which it then loads as an image.
       const hashAttr = embedHash ? ` data-plyr-embed-hash="${escapeHtmlAttr(embedHash)}"` : "";
       const posterAttr = ` data-poster="${escapeHtmlAttr(poster || "")}"`;
-      stage.innerHTML = `<div id="vpb-target" data-plyr-provider="${escapeHtmlAttr(
+      stage.innerHTML = `<div id="vpbp-target" data-plyr-provider="${escapeHtmlAttr(
         provider,
       )}" data-plyr-embed-id="${escapeHtmlAttr(embedId)}"${hashAttr}${posterAttr}></div>`;
-      const target = frameDoc.getElementById("vpb-target");
+      const target = frameDoc.getElementById("vpbp-target");
       if (!target) return;
 
       // Re-materialise the config inside the FRAME's realm.
@@ -512,7 +519,7 @@ const CanvasEmbedFrame = ({
     <iframe
       ref={frameRef}
       title={title}
-      className="vpb-canvas-embed"
+      className="vpbp-canvas-embed"
       // No `src`: that is what makes it about:blank on the admin origin. With
       // allow-same-origin the written document keeps that origin, which is what
       // gives the provider a usable referrer and lets us reach Plyr inside.

@@ -29,7 +29,7 @@ const Style = ({ attributes: rawAttributes, id: rawId }) => {
 			border-radius: ${radius};
 		}
 		${videoFitCss(`#${id} .${prefix} `, videoFit)}
-		${posterFitCss(`#${id} .${prefix} .plyr__poster, #${id} .${prefix} .vpbProviderPlayer__poster-img`, posterFit, posterPosition)}
+		${posterFitCss(`#${id} .${prefix} .plyr__poster, #${id} .${prefix} .vpbp-provider-player__poster-img`, posterFit, posterPosition)}
 		#${id} .${prefix} .plyr__video-wrapper {
 			overflow: hidden !important;
 			border-radius: ${radius};

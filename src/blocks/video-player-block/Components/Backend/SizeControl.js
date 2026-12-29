@@ -21,7 +21,7 @@ const split = (value) => {
  * same "100%" style string. Styles: inspector.scss ("Size fields").
  */
 export const SizeControl = ({ label, value, onChange, units = [], help, placeholder, disabled, className = "" }) => {
-  const id = useInstanceId(SizeControl, "vpb-size");
+  const id = useInstanceId(SizeControl, "vpbp-size");
   const [num, savedUnit] = split(value);
   // Kept locally so a unit click shows even while the number is empty.
   const [pickedUnit, setPickedUnit] = useState(savedUnit || units[0]?.value || "");
@@ -35,8 +35,8 @@ export const SizeControl = ({ label, value, onChange, units = [], help, placehol
   };
 
   return (
-    <BaseControl id={id} label={label} help={help} className={`vpb-size-control ${className}`} __nextHasNoMarginBottom>
-      <div className="vpb-size-row">
+    <BaseControl id={id} label={label} help={help} className={`vpbp-size-control ${className}`} __nextHasNoMarginBottom>
+      <div className="vpbp-size-row">
         <NumberControl
           id={id}
           value={num}
@@ -58,7 +58,7 @@ export const SizeControl = ({ label, value, onChange, units = [], help, placehol
             ))}
           </ToggleGroupControl>
         ) : (
-          <span className="vpb-size-unit">{unit}</span>
+          <span className="vpbp-size-unit">{unit}</span>
         )}
       </div>
     </BaseControl>

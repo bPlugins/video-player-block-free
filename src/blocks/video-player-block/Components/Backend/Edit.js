@@ -16,16 +16,15 @@ import {
   getVimeoId,
   getVimeoHash,
   controlsHandler,
+  hasNoVideoId,
   hideNativeVimeoCaptions,
   plainText,
 } from "../../utils/functions";
 import { plyrConfig, applyLivePlayback } from "../../utils/config";
 import { ensurePlyrSprite } from "../../utils/sprite";
-import {
-  usesProviderPlayer,
-  getProviderEmbedUrl,
-  cssAspectRatio,
-} from "../../utils/providerPlayer";
+import { convertSrtTracks, corsProps } from "../../utils/srt";
+import { usesProviderPlayer, cssAspectRatio } from "../../utils/providerPlayer";
+import ProviderPlayer from "../Common/ProviderPlayer";
 import CanvasEmbedFrame from "./CanvasEmbedFrame";
 import { setupVimeoQuality } from "../../utils/vimeoQuality";
 import { cameraIcon } from "../../utils/icons";
@@ -156,7 +155,6 @@ const Edit = (props) => {
 ${videoFitCss("", attributes.videoFit)}`;
   const embedRebuildKey = JSON.stringify({
     source,
-    frameCss,
     controls,
     youtubeCaptions: attributes.youtubeCaptions,
     vimeoCaptions: attributes.vimeoCaptions,
@@ -282,7 +280,8 @@ ${videoFitCss("", attributes.videoFit)}`;
       });
     };
 
-    initPlayer();
+    // Same as the front end: browsers read only .vtt, so an .srt file is converted first.
+    convertSrtTracks(videoWrapper).then(initPlayer);
 
     return () => {
       destroyed = true;
@@ -301,6 +300,26 @@ ${videoFitCss("", attributes.videoFit)}`;
 
   const id = `${prefix}-${clientId}`;
   const blockProps = useBlockProps();
+  // This plugin's player, or with nativeSrc YouTube's / Vimeo's own.
+  const embedFrame = (nativeSrc = "") => (
+    <CanvasEmbedFrame
+      provider={isYoutube(source) ? "youtube" : "vimeo"}
+      embedId={isYoutube(source) ? getYoutubeId(source) : getVimeoId(source)}
+      embedHash={isVimeo(source) ? getVimeoHash(source) || "" : ""}
+      config={editorEmbedConfig(attributes)}
+      accentColor={attributes.accentColor}
+      fallbackSrc={
+        isYoutube(source)
+          ? `https://www.youtube-nocookie.com/embed/${getYoutubeId(source)}?rel=0&modestbranding=1`
+          : `https://player.vimeo.com/video/${getVimeoId(source)}?title=0&byline=0&portrait=0&dnt=1${getVimeoHash(source) ? `&h=${getVimeoHash(source)}` : ""}`
+      }
+      rebuildKey={embedRebuildKey}
+      nativeSrc={nativeSrc}
+      poster={safePoster(poster)}
+      extraCss={frameCss}
+      onPlayerReady={(player) => setupEditorCaptions(player, attributes)}
+    />
+  );
   const isPlayerPostType = ["video-player-block"].includes(currentPostType);
 
 
@@ -320,7 +339,20 @@ ${videoFitCss("", attributes.videoFit)}`;
             )}
 
             <div className={prefix} ref={wrapperRef}>
-              {isYoutube(source) || isVimeo(source) ? (
+              {hasNoVideoId(source) ? (
+                <p className="vpbp-no-video">
+                  {__("There is no video in this link. Paste the link of a single YouTube or Vimeo video.", "video-player-block")}
+                </p>
+              ) : usesProviderPlayer(attributes) ? (
+                <div className="vpbp-video-wrapper">
+                  <ProviderPlayer
+                    // Back to the poster when one of these changes.
+                    key={JSON.stringify([source, poster, autoplay])}
+                    attributes={{ ...attributes, lazyLoad: false }}
+                    renderFrame={embedFrame}
+                  />
+                </div>
+              ) : isYoutube(source) || isVimeo(source) ? (
                 <div className="vpbp-video-wrapper">
                   {/* The frame is absolutely positioned, so this box carries
                       the player size (Aspect Ratio and Round Corner apply). */}
@@ -333,26 +365,7 @@ ${videoFitCss("", attributes.videoFit)}`;
                       overflow: "hidden",
                       background: "#000",
                     }}>
-                    <CanvasEmbedFrame
-                      // A fresh frame when switching between this plugin's
-                      // player and the provider's own player.
-                      key={usesProviderPlayer(attributes) ? "provider" : "plyr"}
-                      provider={isYoutube(source) ? "youtube" : "vimeo"}
-                      embedId={isYoutube(source) ? getYoutubeId(source) : getVimeoId(source)}
-                      embedHash={isVimeo(source) ? getVimeoHash(source) || "" : ""}
-                      config={editorEmbedConfig(attributes)}
-                      accentColor={attributes.accentColor}
-                      fallbackSrc={
-                        isYoutube(source)
-                          ? `https://www.youtube-nocookie.com/embed/${getYoutubeId(source)}?rel=0&modestbranding=1`
-                          : `https://player.vimeo.com/video/${getVimeoId(source)}?title=0&byline=0&portrait=0&dnt=1${getVimeoHash(source) ? `&h=${getVimeoHash(source)}` : ""}`
-                      }
-                      rebuildKey={embedRebuildKey}
-                      nativeSrc={usesProviderPlayer(attributes) ? getProviderEmbedUrl(attributes) : ""}
-                      poster={poster}
-                      extraCss={frameCss}
-                      onPlayerReady={(player) => setupEditorCaptions(player, attributes)}
-                    />
+                    {embedFrame()}
                   </div>
                 </div>
               ) : (
@@ -364,13 +377,10 @@ ${videoFitCss("", attributes.videoFit)}`;
                 <>
                   <div className="vpbp-video-wrapper" key={playerKey} />
                   <div className="vpbp-video-template" style={{ display: "none" }}>
-                    {/* eslint-disable-next-line react/no-unknown-property */}
                     <video
                       className="vpbp-media-source"
                       playsInline
-                      {...(captions?.length
-                        ? { crossOrigin: "anonymous" }
-                        : {})}
+                      {...corsProps(captions)}
                       controls={hasControls}
                       loop={repeat}
                       poster={safePoster(poster)}

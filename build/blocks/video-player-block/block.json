@@ -156,7 +156,7 @@
   ],
   "render": "file:./render.php",
   "viewScript": [
-    "file:./view.js",
-    "vpbp-plyr"
+    "vpbp-plyr",
+    "file:./view.js"
   ]
 }

@@ -6,17 +6,17 @@
 //
 // The bpl-tools stylesheet forces `.components-base-control { margin-bottom: 0
 // !important; }`, so vertical rhythm here uses margin-top. Everything is
-// scoped to `.bPlTabPanel.vpb-inspector` (both set on the TabPanel) so these
+// scoped to `.bPlTabPanel.vpbp-inspector` (both set on the TabPanel) so these
 // rules win over stylesheets that load later. bpl-tools' own look (tab
 // colors, the blue open panel) is never restyled here.
 
-.bPlTabPanel.vpb-inspector {
+.bPlTabPanel.vpbp-inspector {
   // The bPlugins brand blue (bpl-tools primaryColor), used for every selected
   // state here and handed to WordPress components (toggle, focus ring) in place
   // of the admin color scheme.
-  --vpb-accent: #146ef5;
-  --wp-components-color-accent: var(--vpb-accent);
-  --wp-admin-theme-color: var(--vpb-accent);
+  --vpbp-accent: #146ef5;
+  --wp-components-color-accent: var(--vpbp-accent);
+  --wp-admin-theme-color: var(--vpbp-accent);
 
   // --- Toggles ---------------------------------------------------------------
   // Off is neutral grey, so on (blue) and off read at a glance.
@@ -60,7 +60,7 @@
   // box on hover. Keep the brand blue and tint the whole tab instead.
   > .components-tab-panel__tabs .components-tab-panel__tabs-item {
     &:not(:disabled) {
-      color: var(--vpb-accent);
+      color: var(--vpbp-accent);
     }
 
     &::before {
@@ -90,7 +90,7 @@
   }
 
   // A tab's main panel has no title bar (the tab already names it).
-  .components-panel__body.vpb-main-panel {
+  .components-panel__body.vpbp-main-panel {
     padding-top: 16px;
 
     > :first-child {
@@ -100,8 +100,8 @@
 
   // --- Section heading -------------------------------------------------------
   // Groups related controls without another collapsible panel:
-  //   <div className="vpb-subhead">{__("Timeline", "video-player-block")}</div>
-  .components-panel__body .vpb-subhead {
+  //   <div className="vpbp-subhead">{__("Timeline", "video-player-block")}</div>
+  .components-panel__body .vpbp-subhead {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -125,13 +125,13 @@
   }
 
   // Controls right under a heading sit closer to it, so the group reads as one.
-  .components-panel__body .vpb-subhead + * {
+  .components-panel__body .vpbp-subhead + * {
     margin-top: 10px;
   }
 
   // --- Help text -------------------------------------------------------------
   .components-base-control__help,
-  .vpb-note {
+  .vpbp-note {
     margin-top: 6px;
     margin-bottom: 0;
     font-size: 12px;
@@ -140,7 +140,7 @@
     color: #757575;
   }
 
-  .vpb-note {
+  .vpbp-note {
     display: block;
   }
 
@@ -199,10 +199,10 @@
   }
 
   // --- Grids -----------------------------------------------------------------
-  // Two columns: small related fields (.vpb-grid-2) and long on/off lists
-  // (.vpb-toggle-grid), so a group reads as one block at half the length.
-  .vpb-grid-2,
-  .vpb-toggle-grid {
+  // Two columns: small related fields (.vpbp-grid-2) and long on/off lists
+  // (.vpbp-toggle-grid), so a group reads as one block at half the length.
+  .vpbp-grid-2,
+  .vpbp-toggle-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 12px;
@@ -213,7 +213,7 @@
     }
   }
 
-  .vpb-toggle-grid {
+  .vpbp-toggle-grid {
     column-gap: 8px;
 
     .components-toggle-control .components-base-control__field {
@@ -227,7 +227,7 @@
   }
 
   // One-click control presets: three equal buttons in a row.
-  .vpb-control-presets {
+  .vpbp-control-presets {
     display: flex;
     gap: 6px;
 
@@ -240,23 +240,23 @@
 
   // One selected look for every one-click choice (WordPress makes a pressed
   // button black; segmented rows use the accent color).
-  .vpb-control-presets {
+  .vpbp-control-presets {
     .components-button.is-pressed {
       box-shadow: none;
-      background: var(--vpb-accent);
+      background: var(--vpbp-accent);
       color: #fff;
     }
   }
 
   // Layout choices as pictures (_shared/VisualChoiceControl.js): an icon of the
   // layout with its name under it; the selected one uses the accent color.
-  .vpb-visual-choice {
+  .vpbp-visual-choice {
     display: grid;
-    grid-template-columns: repeat(var(--vpb-visual-columns, 3), minmax(0, 1fr));
+    grid-template-columns: repeat(var(--vpbp-visual-columns, 3), minmax(0, 1fr));
     gap: 6px;
 
     .components-button {
-      --vpb-knock: #fff;
+      --vpbp-knock: #fff;
       flex-direction: column;
       justify-content: flex-start;
       gap: 4px;
@@ -283,13 +283,13 @@
       }
 
       &:hover:not(.is-pressed) {
-        color: var(--vpb-accent);
-        box-shadow: inset 0 0 0 1px var(--vpb-accent);
+        color: var(--vpbp-accent);
+        box-shadow: inset 0 0 0 1px var(--vpbp-accent);
       }
 
       &.is-pressed {
-        --vpb-knock: var(--vpb-accent);
-        background: var(--vpb-accent);
+        --vpbp-knock: var(--vpbp-accent);
+        background: var(--vpbp-accent);
         color: #fff;
         box-shadow: none;
 
@@ -302,7 +302,7 @@
 
   // --- Size fields (_shared/SizeControl.js) -----------------------------------
   // Number and one-click unit buttons on one row.
-  .vpb-size-row {
+  .vpbp-size-row {
     display: flex;
     align-items: center;
     gap: 6px;
@@ -313,14 +313,14 @@
     }
   }
 
-  .vpb-size-unit {
+  .vpbp-size-unit {
     min-width: 28px;
     font-size: 13px;
     color: #757575;
   }
 
   // --- Caption tracks (bpl-tools ItemsPanel rows) -----------------------------
-  .vpb-captions .vpb-note {
+  .vpbp-captions .vpbp-note {
     margin: 0 0 12px;
   }
 
@@ -418,8 +418,18 @@
 
 // Slash inserter: the selected row is blue, so the block icon turns white
 // (stroke only, so the outline doesn't fill in).
-.components-autocomplete__result.is-selected .vpb-block-icon {
+.components-autocomplete__result.is-selected .vpbp-block-icon {
   stroke: #fff;
+}
+
+// A YouTube or Vimeo link without a video in it.
+.wp-block-vpb-video .vpbp-no-video {
+  margin: 0;
+  padding: 24px;
+  font-size: 14px;
+  text-align: center;
+  color: #1e1e1e;
+  background: #f0f0f0;
 }
 
 // A full-width block fills the editor canvas.
@@ -428,6 +438,6 @@
 }
 
 // WordPress puts a margin on dashicons inside icon buttons.
-.vpb-inspector .components-button.has-icon .dashicon {
+.vpbp-inspector .components-button.has-icon .dashicon {
   margin: 0;
 }

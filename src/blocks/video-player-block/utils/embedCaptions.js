@@ -56,7 +56,7 @@ export const applyEmbedCaptions = (iframe, type, mode) => {
   };
   const apply = () => {
     if (type === "youtube") {
-      post({ event: "listening", id: "vpb-cc", channel: "widget" });
+      post({ event: "listening", id: "vpbp-cc", channel: "widget" });
       post({ event: "command", func: "addEventListener", args: ["onStateChange"] });
       if (mode === "on") {
         post({ event: "command", func: "loadModule", args: ["captions"] });

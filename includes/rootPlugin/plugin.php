@@ -7,6 +7,7 @@ class VPBP_Free_VideoPlayer{
         $this -> loaded_classes();
     }
     function loaded_classes(){
+			require_once VPBP_DIR_PATH . 'includes/rootPlugin/inc/Rest_Players.php';
 			require_once VPBP_DIR_PATH . 'includes/rootPlugin/inc/Init.php';
 			require_once VPBP_DIR_PATH . 'includes/rootPlugin/inc/Enqueue.php';
 			require_once VPBP_DIR_PATH . 'includes/rootPlugin/inc/AdminMenu.php';

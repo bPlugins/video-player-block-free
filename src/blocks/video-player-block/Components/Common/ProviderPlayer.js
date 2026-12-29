@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { __, sprintf } from "@wordpress/i18n";
 import { isYoutube, safePoster } from "../../utils/functions";
 import {
@@ -8,22 +8,62 @@ import {
 } from "../../utils/providerPlayer";
 
 /**
- * Front end for "Use YouTube's / Vimeo's own player": the provider's iframe,
- * sized by the block's Aspect Ratio. With a custom poster (and no autoplay)
- * the poster shows first and the video loads, playing, on the first click.
+ * "Use YouTube's / Vimeo's own player": the provider's iframe, sized by the
+ * block's Aspect Ratio. With a custom poster (and no autoplay) the poster shows
+ * first and the video loads, playing, on the first click. With Lazy Load nothing
+ * is asked from the provider until the player is near the screen; loading="lazy"
+ * still loaded it far below, and with Autoplay at once.
+ *
+ * renderFrame: the editor draws the iframe its own way (CanvasEmbedFrame).
  */
-const ProviderPlayer = ({ attributes }) => {
+const ProviderPlayer = ({ attributes, renderFrame }) => {
   const { source, poster, autoplay, lazyLoad, ratio } = attributes;
   const showPosterFirst = Boolean(poster) && !autoplay;
   const [started, setStarted] = useState(!showPosterFirst);
+  const [near, setNear] = useState(!lazyLoad || typeof IntersectionObserver === "undefined");
+  const boxRef = useRef(null);
+
+  useEffect(() => {
+    if (near || !boxRef.current) return undefined;
+    const observer = new IntersectionObserver(
+      (entries) => entries.some((entry) => entry.isIntersecting) && setNear(true),
+      { rootMargin: "200px" },
+    );
+    observer.observe(boxRef.current);
+    return () => observer.disconnect();
+  }, [near]);
+
   const label = isYoutube(source) ? __("YouTube video", "video-player-block") : __("Vimeo video", "video-player-block");
 
   const src = getProviderEmbedUrl(attributes, { autoplay: showPosterFirst });
   if (!src) return null;
 
+  const frame = () =>
+    renderFrame ? (
+      renderFrame(src)
+    ) : (
+      <iframe
+        src={src}
+        title={label}
+        allow={PROVIDER_IFRAME_ALLOW}
+        referrerPolicy="strict-origin-when-cross-origin"
+        style={{
+          position: "absolute",
+          inset: 0,
+          width: "100%",
+          height: "100%",
+          maxWidth: "none",
+          border: 0,
+          display: "block",
+        }}
+      />
+    );
+
+  // The vpbProviderPlayer names are the old ones, kept for a site's own CSS.
   return (
     <div
-      className="vpbProviderPlayer"
+      ref={boxRef}
+      className="vpbp-provider-player vpbProviderPlayer"
       style={{
         position: "relative",
         width: "100%",
@@ -32,26 +72,11 @@ const ProviderPlayer = ({ attributes }) => {
         overflow: "hidden",
       }}>
       {started ? (
-        <iframe
-          src={src}
-          title={label}
-          allow={PROVIDER_IFRAME_ALLOW}
-          referrerPolicy="strict-origin-when-cross-origin"
-          {...(lazyLoad && !autoplay ? { loading: "lazy" } : {})}
-          style={{
-            position: "absolute",
-            inset: 0,
-            width: "100%",
-            height: "100%",
-            maxWidth: "none",
-            border: 0,
-            display: "block",
-          }}
-        />
+        near && frame()
       ) : (
         <button
           type="button"
-          className="vpbProviderPlayer__poster"
+          className="vpbp-provider-player__poster vpbProviderPlayer__poster"
           aria-label={sprintf(/* translators: %s: YouTube video or Vimeo video */ __("Play %s", "video-player-block"), label)}
           onClick={() => setStarted(true)}
           style={{
@@ -68,7 +93,7 @@ const ProviderPlayer = ({ attributes }) => {
             justifyContent: "center",
           }}>
           <img
-            className="vpbProviderPlayer__poster-img"
+            className="vpbp-provider-player__poster-img vpbProviderPlayer__poster-img"
             src={safePoster(poster)}
             alt=""
             style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}

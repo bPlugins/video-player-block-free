@@ -1,4 +1,4 @@
-=== Video Player Block – play videos beautifully on any device ===
+=== Video Player Block ===
 Contributors: bplugins, abuhayat, himur98
 Tags: video player, video embed, html5 video, youtube video, video block
 Tested up to: 7.2
@@ -9,7 +9,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-Video player block for Gutenberg - embed and play YouTube, Vimeo, and self-hosted HTML5 videos in a responsive, customizable player.
+Play videos beautifully on any device. Embed YouTube, Vimeo and self-hosted HTML5 videos in a responsive, customizable video player block.
 
 == Description ==
 
@@ -169,15 +169,18 @@ Replace `123` with the ID of the Video Player post you have created via the **Vi
 Nothing is sent anywhere when you install or activate the plugin. The admin fonts, icons, player files and sample video ship with the plugin. The services below are contacted only to play the videos you add, or when you open a dashboard page that needs one.
 
 = YouTube (Google) =
-* **Player and thumbnail** (`https://www.youtube.com`, `https://www.youtube-nocookie.com`, `https://i.ytimg.com`): only for YouTube videos you add. When a page with a YouTube video loads (with Lazy Load on, when the player scrolls into view), the visitor's browser loads the player from YouTube with the video ID and, if you did not set a poster image, the video thumbnail. YouTube receives the visitor's IP address and browser details. In the editor, the thumbnail is loaded from YouTube by its video ID.
+* **Player and thumbnail** (`https://www.youtube.com`, `https://www.youtube-nocookie.com`, `https://i.ytimg.com`): only for YouTube videos you add. When a page with a YouTube video loads (with Lazy Load on, when the player scrolls into view), the visitor's browser loads the player from YouTube with the video ID. The browser also asks YouTube for the video thumbnail, even when you set a poster image. With the provider's own player, your own poster image and Autoplay off, YouTube is contacted only after a click on the poster. YouTube receives the visitor's IP address and browser details. In the editor, the thumbnail is loaded from YouTube by its video ID.
 * **In the block editor**: when a block with a YouTube video is shown, the player and its script load for anyone editing the post, and YouTube receives the video ID.
 * Terms: [YouTube Terms of Service](https://www.youtube.com/t/terms). Privacy: [Google Privacy Policy](https://policies.google.com/privacy).
 
 = Vimeo =
 * **Player** (`https://player.vimeo.com`): only for Vimeo videos you add. When a page with a Vimeo video loads (with Lazy Load on, when the player scrolls into view), the visitor's browser loads the player from Vimeo with the video ID, and Vimeo receives the visitor's IP address and browser details.
-* **Player script and poster lookup** (`https://player.vimeo.com/api/player.js`, `https://vimeo.com/api/oembed.json`): the Vimeo player script is loaded together with the player for Vimeo videos, and the player can ask Vimeo's oEmbed endpoint for the video thumbnail by video URL when no poster is set.
+* **Player script** (`https://player.vimeo.com/api/player.js`): the Vimeo player script is loaded together with the player for Vimeo videos.
 * **In the block editor**: when a block with a Vimeo video is shown, the player and its script load for anyone editing the post, and Vimeo receives the video ID.
 * Terms: [Vimeo Terms of Service](https://vimeo.com/terms). Privacy: [Vimeo Privacy Policy](https://vimeo.com/privacy).
+
+= Files and cookies of the video players =
+The YouTube and Vimeo players load further files from Google's and Vimeo's own servers, for example google.com, gstatic.com, ytimg.com, ggpht.com and vimeocdn.com, and may set cookies.
 
 = Plugin dashboard (Help & Demos) =
 The dashboard pages make no requests on their own: the plans and features on the Pricing pages ship with the plugin. The sites below are opened only when you click a link to them. No data about your site is sent.
@@ -189,6 +192,8 @@ The dashboard pages make no requests on their own: the plans and features on the
 
 The non-minified source code for this plugin is available on our public repository:
 [GitHub Repository](https://github.com/bPlugins/video-player-block-free)
+
+Releases before 2.3.1 can differ from the git tag with the same number; their exact code is in the WordPress.org SVN tags (https://plugins.svn.wordpress.org/video-player-block/tags/).
 
 Releases from version 2.3.1 on are tagged in the repository as vX.Y.Z, so the source of an installed version is the tag with the same number as its Stable tag.
 
@@ -219,6 +224,7 @@ The licence texts are in `public/third-party-licenses.txt`.
 
 = Other bundled libraries =
 * [React Router](https://github.com/remix-run/react-router) 7.18.8 - MIT License (compiled into the Help & Demos page script).
+* [React DOM](https://github.com/facebook/react) client loader - MIT License (a few lines compiled into the dashboard and player scripts; React itself comes from WordPress).
 * [driver.js](https://github.com/kamranahmedse/driver.js) 1.14.0 - MIT License (compiled into the onboarding tour script).
 * [dnd kit](https://github.com/clauderic/dnd-kit) (core 6.3.1, sortable 10.0.0, modifiers 9.0.0, utilities 3.2.2) - MIT License (compiled into the block editor script, used for drag and drop sorting).
 
@@ -246,14 +252,25 @@ The licence texts are in `public/third-party-licenses.txt`.
 = 2.3.3 =
 * Security: Vimeo caption text and track names are shown as plain text, so they can no longer run a script.
 * Security: Text in a post can no longer borrow the player's full-page style.
-* Fix: Fullscreen now covers the whole screen on iPhone and other browsers without the Fullscreen API.
+* Fix: Fullscreen covers the whole screen in most themes on iPhone and other browsers without the Fullscreen API.
 * Fix: Video links with something after the file name (video.mp4?ver=1) and MOV and M4V files play when the browser supports them.
 * Fix: The player keeps working when the Pro plugin's folder was removed by hand.
 * Fix: Unlisted Vimeo videos play in the editor too.
 * Fix: On a multisite network, "Delete data on uninstall" cleans every site that has it switched on.
 * Fix: The first step of the new player tour points at the editor.
+* Fix: MP4 videos play inside the page on iPhone instead of opening full screen.
+* Fix: Players start on sites where a speed plugin delays or defers scripts.
+* Fix: An empty caption row, an SRT file or a caption file from your own site no longer stops a video from another host.
+* Fix: Lazy Load also waits when the YouTube or Vimeo player is used with Autoplay.
+* Fix: The volume bar shows when Mute is off, and it opens for keyboard users.
+* Fix: Rewind and Fast Forward stay visible in small players.
+* Fix: The editor shows SRT captions, your poster on the YouTube and Vimeo player, and Poster Fit, Poster Position and Video Fit changes at once.
+* Fix: Poster links with an apostrophe work, and a link without a video no longer causes an error.
 * Tweak: Video Player posts are no longer offered in Appearance > Menus, since they have no page of their own.
-* Tweak: Removed more unused editor and dashboard styles.
+* Tweak: The button names of the player can be translated.
+* Tweak: Saved players are listed through the REST API only for users who can edit posts.
+* Tweak: The plugin's styles no longer affect the settings of other blocks.
+* Tweak: Removed more unused editor and dashboard styles and code.
 
 = 2.3.2 - 27 December 2026 =
 * Security: Text typed into block markup can no longer add its own CSS to the page.
@@ -311,6 +328,18 @@ The licence texts are in `public/third-party-licenses.txt`.
 * Lazy load controls.
 * Responsive design.
 * Fix some bugs.
+
+= 2.0.0 - 10 Jun 2026 =
+* New: Added HLS (.m3u8) and DASH (.mpd) streaming support (Pro).
+* New: Added Mux video integration (Pro).
+* New: Added lazy loading (free), and preloading and Google Cast / Chromecast support (Pro).
+* Improve: Improved player styling: glassmorphism, shadow and border controls on the React engine (Pro).
+* Improve: General performance improvements and bug fixes.
+
+= 1.0.6 - 20 Nov 2024 =
+* New: Add 3 new advanced video player blocks (React, Video.js, Vidstack) (Pro).
+* Fix: Fixed build error.
+* Fix: Fixed multiple render issue.
 
 = 1.0.5 - 8 Jan 2024 =
 * Fix autoplay.

@@ -36,8 +36,8 @@ export const setupVimeoQuality = (player) => {
   if (!menuEl) return;
 
   // Already wired up for this player: just bring the list up to date.
-  if (qualityPanel.vpbVimeoQuality) {
-    qualityPanel.vpbVimeoQuality.refresh();
+  if (qualityPanel.vpbpVimeoQuality) {
+    qualityPanel.vpbpVimeoQuality.refresh();
     return;
   }
 
@@ -160,7 +160,7 @@ export const setupVimeoQuality = (player) => {
       });
   };
 
-  qualityPanel.vpbVimeoQuality = { refresh };
+  qualityPanel.vpbpVimeoQuality = { refresh };
 
   // Fresh list every time the Quality menu is opened.
   qualityBtn.addEventListener("click", refresh, true);

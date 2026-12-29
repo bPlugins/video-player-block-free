@@ -8,9 +8,6 @@ export const controlsHandler = (controls) => {
 	return newControls;
 };
 
-// Poster images: web URLs, inline images and site paths only (never javascript: and the like).
-export const safePoster = (url) => (typeof url === 'string' && /^(https?:\/\/|data:image\/|\/(?!\/))/i.test(url.trim()) ? url : '');
-
 const VIDEO_TYPES = { mp4: 'video/mp4', m4v: 'video/mp4', webm: 'video/webm', ogv: 'video/ogg', ogg: 'video/ogg' };
 
 // Video and caption files: web URLs and site paths only.
@@ -21,6 +18,10 @@ export const safeUrl = (url) => {
 		return '';
 	}
 };
+
+// Poster images: web URLs, site paths and inline images only (never javascript: and the like).
+// Plyr puts the address between single quotes in its CSS, so an apostrophe has to be encoded.
+export const safePoster = (url) => (typeof url === 'string' && /^\s*data:image\//i.test(url) ? url : safeUrl(url)).replace(/'/g, '%27');
 
 // Undefined for any other file: a type the browser does not know stops it from trying the video.
 export const getVideoType = (url) => VIDEO_TYPES[String(url || '').split(/[?#]/)[0].split('.').pop().toLowerCase()];
@@ -53,9 +54,10 @@ export const getYoutubeId = (url) => {
 export const getVimeoId = (url) => {
 	if (!url) return null;
 	// An explicit .../video/ID or .../videos/ID wins (album and showcase links
-	// carry their own number first); otherwise the first all-digit segment.
+	// carry their own number first); otherwise the first all-digit segment, since
+	// the privacy hash after the id can be all digits too.
 	const match = url.match(/vimeo\.com\/(?:[^?#]*\/)?videos?\/(\d+)(?=[/?#]|$)/i) ||
-		url.match(/vimeo\.com\/(?:[^?#]*?\/)?(\d+)(?=[/?#]|$)/i);
+		url.match(/vimeo\.com\/(?:[^?#]*?\/)??(\d+)(?=[/?#]|$)/i);
 	return match ? match[1] : null;
 };
 
@@ -67,6 +69,9 @@ export const getVimeoHash = (url) => {
 	return match ? match[1] : null;
 };
 
+// A YouTube or Vimeo link without a video in it: a playlist, a channel, a typo.
+export const hasNoVideoId = (url) => Boolean((isYoutube(url) && !getYoutubeId(url)) || (isVimeo(url) && !getVimeoId(url)));
+
 /**
  * Plyr draws Vimeo captions itself (from Vimeo's cuechange). Vimeo drew them
  * too, inside its iframe, so every line showed twice, and after "Disabled"
@@ -76,10 +81,10 @@ export const getVimeoHash = (url) => {
  */
 export const hideNativeVimeoCaptions = (player) => {
 	const embed = player?.embed;
-	if (!embed || typeof embed.enableTextTrack !== 'function' || embed.vpbHiddenTracks) return;
+	if (!embed || typeof embed.enableTextTrack !== 'function' || embed.vpbpHiddenTracks) return;
 	const enableTextTrack = embed.enableTextTrack.bind(embed);
 	embed.enableTextTrack = (language, kind) => enableTextTrack(language, kind, false);
-	embed.vpbHiddenTracks = true;
+	embed.vpbpHiddenTracks = true;
 };
 /**
  * Best available YouTube thumbnail for a video id, picked in the same order as

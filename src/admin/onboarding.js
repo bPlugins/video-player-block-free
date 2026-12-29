@@ -59,6 +59,7 @@ const cptEditorSteps = [
       ".wp-block-vpb-video",
       ".block-editor-block-list__layout",
       ".editor-styles-wrapper",
+      'iframe[name="editor-canvas"]',
     ]),
     popover: {
       title: __("1. Fill in the video", "video-player-block"),
@@ -238,7 +239,7 @@ const stepsByContext = {
 // immediately).
 const readySelectorByContext = {
   dashboard: ".bPlDashboardNav a",
-  "cpt-editor": ".editor-styles-wrapper, .block-editor-block-list__layout",
+  "cpt-editor": '.editor-styles-wrapper, .block-editor-block-list__layout, iframe[name="editor-canvas"]',
   "cpt-list": ".wp-list-table, .page-title-action",
 };
 const readySelector = readySelectorByContext[context] || readySelectorByContext["cpt-editor"];

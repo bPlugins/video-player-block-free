@@ -11,7 +11,10 @@ export const controlsHandler = (controls) => {
 // Poster images: web URLs, inline images and site paths only (never javascript: and the like).
 export const safePoster = (url) => (typeof url === 'string' && /^(https?:\/\/|data:image\/|\/(?!\/))/i.test(url.trim()) ? url : '');
 
-export const getExtension = (fileName) => fileName ? fileName.substring(fileName.lastIndexOf('.') + 1) : '';
+const VIDEO_TYPES = { mp4: 'video/mp4', m4v: 'video/mp4', webm: 'video/webm', ogv: 'video/ogg', ogg: 'video/ogg' };
+
+// Undefined for any other file: a type the browser does not know stops it from trying the video.
+export const getVideoType = (url) => VIDEO_TYPES[String(url || '').split(/[?#]/)[0].split('.').pop().toLowerCase()];
 
 export const isYoutube = (url) => {
 	if (!url) return null;

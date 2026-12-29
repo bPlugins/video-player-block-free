@@ -13,7 +13,8 @@
   "textdomain": "video-player-block",
   "attributes": {
     "align": {
-      "type": "string"
+      "type": "string",
+      "enum": ["left", "center", "right", "wide", "full", ""]
     },
     "source": {
       "type": "string",

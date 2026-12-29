@@ -8,7 +8,7 @@ import Style from "../Common/Style";
 import { videoFitCss } from "../../utils/videoFit";
 import { posterFitCss } from "../../utils/posterFit";
 import {
-  getExtension,
+  getVideoType,
   safePoster,
   isYoutube,
   isVimeo,
@@ -379,7 +379,7 @@ ${videoFitCss("", attributes.videoFit)}`;
                       {__("Your browser does not support the video tag.", "video-player-block")}
                       <source
                         src={source}
-                        type={`video/${getExtension(source) || "mp4"}`}
+                        type={getVideoType(source)}
                       />
                       {captions?.map((cap, index) =>
                         cap?.src ? (

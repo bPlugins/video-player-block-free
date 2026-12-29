@@ -201,6 +201,19 @@ export const welcomeInfo = (adminUrl = "") => withSafeHtml({
   // Changelogs — each list item starts with <strong>Type:</strong> for badges
   changelogs: [
     {
+      version: "2.3.3",
+      type: "update",
+      list: [
+        __("<strong>Security:</strong> Vimeo caption text is shown as plain text, so it can no longer run a script.", "video-player-block"),
+        __("<strong>Security:</strong> A saved alignment can only be one WordPress knows, and text in a post can no longer borrow the player's full-page style.", "video-player-block"),
+        __("<strong>Fix:</strong> Fullscreen now covers the whole screen on iPhone and other browsers without the Fullscreen API.", "video-player-block"),
+        __("<strong>Fix:</strong> Video links with something after the file name (video.mp4?ver=1) and MOV and M4V files play when the browser supports them.", "video-player-block"),
+        __("<strong>Fix:</strong> The first step of the new player tour points at the editor.", "video-player-block"),
+        __("<strong>Tweak:</strong> Video Player posts are no longer offered in Appearance > Menus, since they have no page of their own.", "video-player-block"),
+        __("<strong>Tweak:</strong> Removed more unused editor and dashboard styles.", "video-player-block"),
+      ],
+    },
+    {
       version: "2.3.2 - 27 Dec 26",
       type: "update",
       list: [

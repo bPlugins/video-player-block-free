@@ -30,7 +30,7 @@ const dropGoogleFontImports = {
 // Rules for the Pro badge, the header upgrade button, the inspector-info box, the demo gallery, block icon colours, the license switcher and a few other classes are dropped too: this
 // plugin renders none of them. The same goes for the hashed @wordpress/components classes, the media, color and button-group controls,
 // the date picker and the spacing classes that no code of this plugin uses (checked against the built script).
-const UNUSED_SELECTOR = /\.(planBadge\.isPro|bPlButton\.upgrade|bPlInspectorInfo|bPlNowEditing|bPlBlockIcon|bPlDashboardDemosGallery|bPlDashboardButtons|bPlDashboardContainer|pricingLicenseSwitcher|pricingLicenseBtn|pricingMultiPlanFeatures|pricingFeatureCheck|helpItem|css-[a-z0-9]+-\w+|bPlToolbar|bPlAutoTab|bPlTabPanel\.(?:mini|small)|helpTooltip|actions|bPlGap(?:0|3|5|10|15|20|35)|bPlMT(?:0|3|5|30|35)|bPlMB(?:0|3|10|20|30|35)|bPlM[LR](?:0|3|5|10|15|20|30|35)|flex[1-6]|bPlDropdown|bPlBtnGroup|bPlColorPopover|bPlCustomPopoverWrapper|bPlCustomPopoverChildren|bPlMediaArea|bplMediaAreaErrorMessage|mediaAreaContainer|mediaPlusBtnWrapper|mediaPlusBtnCircle|mediaButton|mediaDelete|mediaImage|rateUs|videoBtn|CalendarDay(?:__default|__selected)?|DayPickerNavigation_button__horizontalDefault|pricingCycle\w*|fcCycle\w*|pricingSave|fcSave)\b/;
+const UNUSED_SELECTOR = /\.(planBadge\.isPro|bPlButton\.upgrade|bPlInspectorInfo|bPlNowEditing|bPlBlockIcon|bPlDashboardDemosGallery|bPlDashboardButtons|bPlDashboardContainer|pricingLicenseSwitcher|pricingLicenseBtn|pricingMultiPlanFeatures|pricingFeatureCheck|helpItem|css-[a-z0-9]+-\w+|bPlToolbar|bPlAutoTab|bPlTabPanel\.(?:mini|small)|helpTooltip|actions|bPlGap(?:0|3|5|10|15|20|35)|bPlMT(?:0|3|5|30|35)|bPlMB(?:0|3|10|20|30|35)|bPlM[LR](?:0|3|5|10|15|20|30|35)|flex[1-6]|bPlDropdown|bPlBtnGroup|bPlColorPopover|bPlCustomPopoverWrapper|bPlCustomPopoverChildren|bPlMediaArea|bplMediaAreaErrorMessage|mediaAreaContainer|mediaPlusBtnWrapper|mediaPlusBtnCircle|mediaButton|mediaDelete|mediaImage|rateUs|videoBtn|CalendarDay(?:__default|__selected)?|DayPickerNavigation_button__horizontalDefault|pricingCycle\w*|fcCycle\w*|pricingSave|fcSave|bPlDashboardPricingLoading|pricingLoadingSpinner|bPlDashboardFeatureCompareLoading|fcSpinner)\b/;
 // Button looks this plugin never asks for: it only renders the default primary button
 const UNUSED_BUTTON = /\.bPlButton[^\s,]*\.(variant-(secondary|danger)|outline|white|size-(small|medium))\b/;
 // Editor styles for controls the plugin never renders. The dashboard has its own toggles and
@@ -39,6 +39,9 @@ const UNUSED_BUTTON = /\.bPlButton[^\s,]*\.(variant-(secondary|danger)|outline|w
 const UNUSED_CONTROL = /\.(components-(notice|datetime|radio-control|checkbox-control|circular-option-picker|form-token-field|unit-control)|bPlColorPalette|itemAction \.(removeItem|duplicateItem)|bplItemTitle)/;
 const UNUSED_IN_POPOVER = /\.components-popover__content .*(\.components-(toggle-control|form-toggle|toggle-group-control)|\.addItem)/;
 const UNUSED_IN_PANEL = /^\.bPlPanelBody .*\.components-(range|number)-control/;
+// bpl-tools' spacing classes apply to this plugin's own panels only, not to the whole editor
+const scopeSpacing = (selector) =>
+  /^\.bPl(M[TBLR]|Gap)\d+$/.test(selector) ? `:is(.vpb-inspector, .bPlDropdownPopover) ${selector}` : selector;
 const isUnused = (selector, file) =>
   UNUSED_SELECTOR.test(selector) ||
   UNUSED_BUTTON.test(selector) ||
@@ -60,7 +63,7 @@ const dropUnusedBplStyles = {
         node.remove();
         return;
       }
-      node.selectors = selectors;
+      node.selectors = selectors.map(scopeSpacing);
     });
     // bpl-tools folds the dashboard menu into a hamburger below a 1350px header, even on a
     // 1440px screen. This header has no upgrade button, so the menu fits down to 920px.
@@ -83,10 +86,17 @@ const dropUnusedBplStyles = {
         atRule.remove();
       }
     });
+    // Animations whose rules were dropped above
+    const animations = [];
+    root.walkDecls(/^animation(-name)?$/, (decl) => animations.push(decl.value));
+    root.walkAtRules("keyframes", (atRule) => {
+      if (!animations.some((value) => value.split(/[\s,]+/).includes(atRule.params))) atRule.remove();
+    });
   },
 };
 
-// driver.js names a keyframe "animate-fade-in", which another plugin's stylesheet could also use.
+// driver.js keyframes get this plugin's prefix, another plugin's stylesheet could use the same names.
+const prefixDriver = (value) => value.replace(/\b(?:animate|driver)-(fade-in|instruction-pulse|nudge-flash|nudge-shake)\b/g, "vpbp-driver-$1");
 const renameDriverKeyframes = {
   postcssPlugin: "rename-driver-keyframes",
   Once(root, { result }) {
@@ -95,10 +105,10 @@ const renameDriverKeyframes = {
       return;
     }
     root.walkAtRules("keyframes", (rule) => {
-      if (rule.params === "animate-fade-in") rule.params = "vpbp-driver-fade-in";
+      rule.params = prefixDriver(rule.params);
     });
     root.walkDecls(/^animation(-name)?$/, (decl) => {
-      decl.value = decl.value.replace(/\banimate-fade-in\b/g, "vpbp-driver-fade-in");
+      decl.value = prefixDriver(decl.value);
     });
   },
 };

@@ -145,8 +145,8 @@ class VPBP_Free_Plugin {
     // On the front end Plyr loads only with a player: the block lists it
     // in its block.json style and viewScript.
     public function registerAssets() {
-        wp_register_script('vpbp-plyr', VPBP_PUBLIC_DIR . 'js/plyr.js', [], '3.8.5', true);
-        wp_register_style('vpbp-plyr', VPBP_PUBLIC_DIR . 'css/plyr.css', [], '3.8.5');
+        wp_register_script('vpbp-plyr', VPBP_PUBLIC_DIR . 'js/plyr.js', [], '3.8.5-vpbp1', true);
+        wp_register_style('vpbp-plyr', VPBP_PUBLIC_DIR . 'css/plyr.css', [], '3.8.5-vpbp1');
     }
 
     // Editor: enqueue_block_assets so Plyr reaches the iframed canvas.

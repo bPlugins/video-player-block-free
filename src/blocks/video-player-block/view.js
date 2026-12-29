@@ -4,12 +4,13 @@ import { __ } from '@wordpress/i18n';
 
 import './style.scss';
 import Style from './Components/Common/Style';
-import { getExtension, isYoutube, isVimeo, getYoutubeId, getVimeoId, getVimeoHash, getYoutubePoster, hideNativeVimeoCaptions, plainText } from './utils/functions';
+import { getVideoType, isYoutube, isVimeo, getYoutubeId, getVimeoId, getVimeoHash, getYoutubePoster, hideNativeVimeoCaptions, plainText } from './utils/functions';
 import { plyrConfig, setupEmbedResetOnEnd } from './utils/config';
 import { prefix } from './utils/data';
 import { ensurePlyrSprite } from './utils/sprite';
 import { convertSrtTracks } from './utils/srt';
 import { setupVimeoQuality } from './utils/vimeoQuality';
+import { setupFullscreenFallback } from './utils/fullscreenFallback';
 import { lazyPlaceholderStyle, releaseLazyPlaceholder } from './utils/lazyLoad';
 import ProviderPlayer from './Components/Common/ProviderPlayer';
 import { usesProviderPlayer } from './utils/providerPlayer';
@@ -19,7 +20,8 @@ const mountPlayers = () => {
 	const videoEls = document.querySelectorAll(
     ".wp-block-vpb-video",
   );
-	videoEls.forEach(videoEl => {
+	const ids = new Set();
+	videoEls.forEach((videoEl, index) => {
 		// One player with unreadable data must not stop the ones after it.
 		let attributes;
 		try {
@@ -27,6 +29,10 @@ const mountPlayers = () => {
 		} catch (e) {
 			return;
 		}
+
+		// The styles go by id, so two players with the same id would share one look.
+		while (ids.has(videoEl.id)) videoEl.id += `-${index}`;
+		ids.add(videoEl.id);
 
 		createRoot(videoEl).render(<>
 			<Style attributes={attributes} id={videoEl.id} />
@@ -39,7 +45,8 @@ const mountPlayers = () => {
 };
 
 const RenderVideo = ({ attributes }) => {
-	const { source, poster, muted, autoplay, captions, lazyLoad, youtubeCaptions, vimeoCaptions, ratio } = attributes;
+	const { source, poster, muted, autoplay, lazyLoad, youtubeCaptions, vimeoCaptions, ratio } = attributes;
+	const captions = Array.isArray(attributes.captions) ? attributes.captions : [];
 
 	const videoEl = useRef(null);
 	const isYT = isYoutube(source);
@@ -107,7 +114,7 @@ const RenderVideo = ({ attributes }) => {
 				if (cancelled) return;
 				if (ytPoster) node.setAttribute('data-poster', ytPoster);
 			}
-			if (!isYT && !isVM && captions?.length) {
+			if (!isYT && !isVM && captions.length) {
 				await convertSrtTracks(node);
 				if (cancelled) return;
 			}
@@ -116,6 +123,7 @@ const RenderVideo = ({ attributes }) => {
 			// let a self-hosted file start loading (see the render below).
 			releaseLazyPlaceholder(node);
 			setupEmbedResetOnEnd(player);
+			setupFullscreenFallback(player);
 
 			player.elements?.container?.addEventListener('click', (e) => {
 				if (e.target?.closest?.('[data-plyr="captions"], [data-plyr="language"]')) userTouched = true;
@@ -172,7 +180,7 @@ const RenderVideo = ({ attributes }) => {
 	// Only request CORS when there are caption tracks (cross-origin <track> files
 	// need it). Setting it unconditionally blocks cross-origin videos whose host
 	// doesn't send CORS headers — the video fails to load and never plays.
-	const crossOriginProps = captions?.length ? { crossOrigin: 'anonymous' } : {};
+	const crossOriginProps = captions.length ? { crossOrigin: 'anonymous' } : {};
 
 	// "Use YouTube's / Vimeo's own player": no Plyr, the provider's player as is.
 	// (The effect above finds no node and does nothing.)
@@ -204,8 +212,8 @@ const RenderVideo = ({ attributes }) => {
 				/* eslint-disable-next-line react/no-unknown-property */
 				<video controls playsinline {...crossOriginProps} data-poster={poster} preload={lazyWait ? 'none' : 'metadata'} {...autoplayProps} {...mutedProps} ref={videoEl}>
 					{__( "Your browser does not support the video tag.", "video-player-block" )}
-					<source src={source} type={`video/${getExtension(source) || 'mp4'}`} />
-					{captions?.map((cap, index) => cap?.src ? (
+					<source src={source} type={getVideoType(source)} />
+					{captions.map((cap, index) => cap?.src ? (
 						<track key={index} kind='captions' src={cap.src} label={plainText(cap.label)} srcLang={plainText(cap.srclang)} default={!!cap.default} />
 					) : null)}
 				</video>

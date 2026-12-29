@@ -18,7 +18,9 @@ function vpbp_forget_old_leftovers() {
 	if ( is_array( $accounts ) ) {
 		$before = $accounts;
 		foreach ( array( 'plugin_data', 'sites', 'admin_notices' ) as $group ) {
-			unset( $accounts[ $group ]['video-player-block'] );
+			if ( isset( $accounts[ $group ] ) && is_array( $accounts[ $group ] ) ) {
+				unset( $accounts[ $group ]['video-player-block'] );
+			}
 		}
 		if ( $accounts !== $before ) {
 			update_option( 'fs_lite_accounts', $accounts );

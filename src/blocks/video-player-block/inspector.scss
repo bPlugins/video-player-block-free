@@ -428,6 +428,6 @@
 }
 
 // WordPress puts a margin on dashicons inside icon buttons.
-:is(.vpb-inspector, .bPlDropdownPopover) .components-button.has-icon .dashicon {
+.vpb-inspector .components-button.has-icon .dashicon {
   margin: 0;
 }

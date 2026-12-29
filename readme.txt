@@ -196,11 +196,11 @@ Releases from version 2.3.1 on are tagged in the repository as vX.Y.Z, so the so
 
 This plugin uses a build process to generate the production assets (JS/CSS) located in the `build/` directory. The human-readable source code is in the `src/` directory of the GitHub repository linked above.
 
-The plugin imports shared components from the bpl-tools repository (https://github.com/bPlugins/bpl-tools, version 3.2.0). Clone both repositories into the same parent folder, so `bpl-tools` sits next to the plugin folder.
+The plugin imports shared components from the bpl-tools repository (https://github.com/bPlugins/bpl-tools, version 3.2.1). Clone both repositories into the same parent folder, so `bpl-tools` sits next to the plugin folder.
 
 To build the plugin from source:
-1. Clone the plugin repository: https://github.com/bPlugins/video-player-block-free and check out the tag of the version you want, for example `git checkout v2.3.2`
-2. Clone bpl-tools next to it and check out its tag: `git checkout v3.2.0`. Do not run `npm install` in the `bpl-tools` folder
+1. Clone the plugin repository: https://github.com/bPlugins/video-player-block-free and check out the tag of the version you want (`git checkout vX.Y.Z`)
+2. Clone bpl-tools next to it and check out its tag: `git checkout v3.2.1`. Do not run `npm install` in the `bpl-tools` folder
 3. In the plugin folder, install dependencies: `npm ci`
 4. Run the build command: `npm run build`
 
@@ -213,12 +213,12 @@ This plugin uses the following third-party libraries:
 = Plyr 3.8.5 =
 * Source / GitHub: https://github.com/sampotts/plyr
 * License: MIT - https://github.com/sampotts/plyr/blob/master/LICENSE.md
-* Purpose: Media player control wrapper for YouTube, Vimeo, and self-hosted HTML5 video files. Version 3.8.5 is bundled at `public/js/plyr.js` and `public/css/plyr.css`.
+* Purpose: Media player control wrapper for YouTube, Vimeo, and self-hosted HTML5 video files. Version 3.8.5 is bundled at `public/js/plyr.js` and `public/css/plyr.css`, with two small changes: Vimeo caption text is shown as plain text, and the full-page style applies only inside this plugin's player.
 
 = Other bundled libraries =
 * [React Router](https://github.com/remix-run/react-router) 7.18.8 - MIT License (compiled into the Help & Demos page script).
 * [driver.js](https://github.com/kamranahmedse/driver.js) 1.14.0 - MIT License (compiled into the onboarding tour script).
-* [dnd kit](https://github.com/clauderic/dnd-kit) 6.3.1 - MIT License (compiled into the block editor script, used for drag and drop sorting).
+* [dnd kit](https://github.com/clauderic/dnd-kit) (core 6.3.1, sortable 10.0.0, modifiers 9.0.0, utilities 3.2.2) - MIT License (compiled into the block editor script, used for drag and drop sorting).
 
 = Fonts and sample video =
 * [Roboto](https://github.com/googlefonts/roboto-3-classic) and [Lato](https://www.latofonts.com/) fonts - SIL Open Font License 1.1 (bundled in `public/fonts` for the plugin's admin screens).
@@ -240,6 +240,15 @@ This plugin uses the following third-party libraries:
 * **Purpose:** A Gutenberg block for embedding and playing videos with support for YouTube, Vimeo, and self-hosted HTML5 video files. Includes customizable controls, responsiveness, and various playback options.
 
 == Changelog ==
+
+= 2.3.3 =
+* Security: Vimeo caption text is shown as plain text, so it can no longer run a script.
+* Security: A saved alignment can only be one WordPress knows, and text in a post can no longer borrow the player's full-page style.
+* Fix: Fullscreen now covers the whole screen on iPhone and other browsers without the Fullscreen API.
+* Fix: Video links with something after the file name (video.mp4?ver=1) and MOV and M4V files play when the browser supports them.
+* Fix: The first step of the new player tour points at the editor.
+* Tweak: Video Player posts are no longer offered in Appearance > Menus, since they have no page of their own.
+* Tweak: Removed more unused editor and dashboard styles.
 
 = 2.3.2 - 27 December 2026 =
 * Security: Text typed into block markup can no longer add its own CSS to the page.

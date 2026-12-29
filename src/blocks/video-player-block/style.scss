@@ -292,4 +292,18 @@ $primaryColor: #4527a4;
       }
     }
   }
+
+  // Fullscreen without the Fullscreen API: the player leaves its box and covers the page.
+  &[vpbp-full] {
+    z-index: 10000000 !important;
+
+    .vpbpVideoPlayer {
+      container-type: normal;
+
+      .plyr {
+        position: fixed !important;
+        z-index: 10000000 !important;
+      }
+    }
+  }
 }

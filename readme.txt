@@ -37,6 +37,8 @@ Whether you are showcasing self-hosted MP4s or embedding YouTube and Vimeo video
 - **Shortcode Generator:** Generate and insert video players anywhere using shortcodes for maximum flexibility.
 - **Poster Image Selection:** Choose custom video poster images directly from the WordPress media library.
 - **Autoplay & Mute Options:** Control video behavior on page load with simple toggle settings.
+- **Captions:** Add caption files to your own videos, or turn on YouTube and Vimeo captions.
+- **Lazy Load:** Load the player only when it scrolls into view.
 - **Lightweight & Fast:** Built for performance so your pages stay fast and user-friendly.
 - **Unlimited Video Players:** Add multiple players anywhere on your website without restrictions.
 - **Cross-Browser & iOS Friendly:** Fully compatible with Chrome, Firefox, Safari, Edge, and mobile devices (iPhone/Android).
@@ -178,8 +180,9 @@ Nothing is sent anywhere when you install or activate the plugin. The admin font
 * Terms: [Vimeo Terms of Service](https://vimeo.com/terms). Privacy: [Vimeo Privacy Policy](https://vimeo.com/privacy).
 
 = Plugin dashboard (Help & Demos) =
-They make no requests on their own: the plans and features on the Pricing pages ship with the plugin. The sites below are opened only when you click a link to them. No data about your site is sent.
+The dashboard pages make no requests on their own: the plans and features on the Pricing pages ship with the plugin. The sites below are opened only when you click a link to them. No data about your site is sent.
 * **Live demos** (`https://bblockswp.com`): only on the **Demos** tab, after you click a demo. The demo page opens in a new browser tab on bPlugins' demo site. [Privacy Policy](https://bplugins.com/privacy-policy/).
+* **Facebook group** (`https://facebook.com`): only when you click the community link in the dashboard. The group opens in a new browser tab. [Terms](https://www.facebook.com/terms.php), [Privacy Policy](https://www.facebook.com/privacy/policy/).
 * **Freemius checkout** (`https://checkout.freemius.com`): only when you click a Buy or Get Pro button on the **Pricing** or **Feature Comparison** tab. The checkout opens from Freemius, and what you enter there goes to Freemius. That page loads Freemius scripts and may use Google Analytics, set by Freemius. [Terms](https://freemius.com/terms/), [Privacy Policy](https://freemius.com/privacy/).
 
 == Source Code ==

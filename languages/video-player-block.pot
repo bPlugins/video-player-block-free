@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-29T10:54:21+00:00\n"
+"POT-Creation-Date: 2026-12-30T05:45:34+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: video-player-block\n"
@@ -319,7 +319,7 @@ msgstr ""
 msgid "Video Player Block was turned off because its Pro version is active and already includes all of its features."
 msgstr ""
 
-#: plugin.php:203
+#: plugin.php:110
 msgid "Video Player Block"
 msgstr ""
 
@@ -724,6 +724,26 @@ msgid "<strong>Fix:</strong> Poster links with an apostrophe work, and a link wi
 msgstr ""
 
 #: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> Accent Color takes every theme colour, also color-mix(), oklch() and light-dark(). A player whose chosen colour did not show until now changes from blue to that colour."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> A caption track set as default, and Vimeo captions, now start in every language, not only in the language of the visitor's browser."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> A shortcode in a caption label no longer empties the player."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> A second copy of the plugin on a multisite network no longer stops a site with an error."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> Deleting several plugins in one step no longer causes an error or leaves players behind when \"Delete data on uninstall\" is on."
+msgstr ""
+
+#: build/admin/dashboard.js
 msgid "<strong>Tweak:</strong> Video Player posts are no longer offered in Appearance > Menus, since they have no page of their own."
 msgstr ""
 
@@ -741,6 +761,10 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "<strong>Tweak:</strong> Removed more unused editor and dashboard styles and code."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Tweak:</strong> The YouTube captions setting says when visitors cannot switch the captions off."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -1368,6 +1392,10 @@ msgstr ""
 
 #: build/blocks/video-player-block/index.js
 msgid "Visitors can switch them off in the player."
+msgstr ""
+
+#: build/blocks/video-player-block/index.js
+msgid "Shows YouTube's captions when the video has them. Visitors cannot switch them off in this player."
 msgstr ""
 
 #: build/blocks/video-player-block/index.js

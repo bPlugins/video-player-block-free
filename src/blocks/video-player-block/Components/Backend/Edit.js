@@ -26,6 +26,7 @@ import { convertSrtTracks, corsProps } from "../../utils/srt";
 import { usesProviderPlayer, cssAspectRatio } from "../../utils/providerPlayer";
 import ProviderPlayer from "../Common/ProviderPlayer";
 import CanvasEmbedFrame from "./CanvasEmbedFrame";
+import { setupCaptions } from "../../utils/captions";
 import { setupVimeoQuality } from "../../utils/vimeoQuality";
 import { cameraIcon } from "../../utils/icons";
 import { prefix } from "../../utils/data";
@@ -55,58 +56,10 @@ const editorEmbedConfig = (attributes) => {
   };
 };
 
-/**
- * Captions for the YouTube/Vimeo editor preview (same rules as view.js): on in
- * the visitor's language when the setting is on, kept off when it is off, and
- * the editor user's own pick in the CC button / Captions menu always wins.
- */
-const setupEditorCaptions = (player, attributes) => {
-  const source = attributes?.source;
-  let userTouched = false;
-  player.elements?.container?.addEventListener(
-    "click",
-    (e) => {
-      if (e.target?.closest?.('[data-plyr="captions"], [data-plyr="language"]')) userTouched = true;
-    },
-    true,
-  );
-  const pickTrack = (tracks) => {
-    const nav = typeof navigator !== "undefined" ? navigator : {};
-    const langs = (nav.languages && nav.languages.length ? nav.languages : [nav.language || ""])
-      .map((l) => String(l).toLowerCase().split("-")[0])
-      .filter(Boolean);
-    for (const lang of langs) {
-      const match = tracks.find((t) => String(t?.language || "").toLowerCase().split("-")[0] === lang);
-      if (match) return match;
-    }
-    return tracks[0];
-  };
-  const apply = () => {
-    if (userTouched) return;
-    try {
-      if (isYoutube(source)) {
-        if (attributes.youtubeCaptions) {
-          player.embed?.loadModule?.("captions");
-        } else {
-          player.embed?.unloadModule?.("captions");
-          player.embed?.setOption?.("captions", "track", {});
-        }
-      } else if (isVimeo(source)) {
-        if (attributes.vimeoCaptions) {
-          player.embed?.getTextTracks?.().then?.((tracks) => {
-            if (tracks && tracks.length > 0) {
-              const track = pickTrack(tracks);
-              player.embed.enableTextTrack(track.language, track.kind || "subtitles").catch(() => {});
-            }
-          }).catch?.(() => {});
-        } else {
-          player.embed?.disableTextTrack?.().catch?.(() => {});
-        }
-      }
-    } catch (e) {
-      /* ignore */
-    }
-  };
+/** Captions, and Vimeo's quality picker, for the YouTube/Vimeo editor preview (same as view.js). */
+const setupEditorEmbed = (player, attributes) => {
+  const { source } = attributes;
+  const apply = setupCaptions(player, attributes);
   if (isVimeo(source)) hideNativeVimeoCaptions(player);
   apply();
   setTimeout(apply, 500);
@@ -268,8 +221,11 @@ ${videoFitCss("", attributes.videoFit)}`;
 
       player = new PlyrConstructor(videoWrapper.children[0], config);
       html5PlayerRef.current = player;
+      const applyCaptions = setupCaptions(player, attributes);
 
       player.on("ready", () => {
+        applyCaptions();
+        setTimeout(applyCaptions, 500);
         player.muted = muted;
         player.loop = repeat;
         if (autoplay) {
@@ -317,7 +273,7 @@ ${videoFitCss("", attributes.videoFit)}`;
       nativeSrc={nativeSrc}
       poster={safePoster(poster)}
       extraCss={frameCss}
-      onPlayerReady={(player) => setupEditorCaptions(player, attributes)}
+      onPlayerReady={(player) => setupEditorEmbed(player, attributes)}
     />
   );
   const isPlayerPostType = ["video-player-block"].includes(currentPostType);

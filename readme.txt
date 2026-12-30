@@ -266,11 +266,17 @@ The licence texts are in `public/third-party-licenses.txt`.
 * Fix: Rewind and Fast Forward stay visible in small players.
 * Fix: The editor shows SRT captions, your poster on the YouTube and Vimeo player, and Poster Fit, Poster Position and Video Fit changes at once.
 * Fix: Poster links with an apostrophe work, and a link without a video no longer causes an error.
+* Fix: Accent Color takes every theme colour, also color-mix(), oklch() and light-dark(). A player whose chosen colour did not show until now changes from blue to that colour.
+* Fix: A caption track set as default, and Vimeo captions, now start in every language, not only in the language of the visitor's browser.
+* Fix: A shortcode in a caption label no longer empties the player.
+* Fix: A second copy of the plugin on a multisite network no longer stops a site with an error.
+* Fix: Deleting several plugins in one step no longer causes an error or leaves players behind when "Delete data on uninstall" is on.
 * Tweak: Video Player posts are no longer offered in Appearance > Menus, since they have no page of their own.
 * Tweak: The button names of the player can be translated.
 * Tweak: Saved players are listed through the REST API only for users who can edit posts.
 * Tweak: The plugin's styles no longer affect the settings of other blocks.
 * Tweak: Removed more unused editor and dashboard styles and code.
+* Tweak: The YouTube captions setting says when visitors cannot switch the captions off.
 
 = 2.3.2 - 27 December 2026 =
 * Security: Text typed into block markup can no longer add its own CSS to the page.

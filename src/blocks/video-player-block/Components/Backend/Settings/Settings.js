@@ -248,7 +248,9 @@ const Settings = ({ attributes, setAttributes }) => {
                       onChange={(val) => setAttributes({ youtubeCaptions: val })}
                       help={
                         youtubeCaptions
-                          ? __("Visitors can switch them off in the player.", "video-player-block")
+                          ? nativePlayer
+                            ? __("Visitors can switch them off in the player.", "video-player-block")
+                            : __("Shows YouTube's captions when the video has them. Visitors cannot switch them off in this player.", "video-player-block")
                           : __("Off: YouTube's captions are kept off.", "video-player-block")
                       }
                     />

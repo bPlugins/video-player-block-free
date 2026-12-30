@@ -9,6 +9,7 @@ import { plyrConfig, setupEmbedResetOnEnd } from './utils/config';
 import { prefix } from './utils/data';
 import { ensurePlyrSprite } from './utils/sprite';
 import { convertSrtTracks, corsProps } from './utils/srt';
+import { setupCaptions } from './utils/captions';
 import { setupVimeoQuality } from './utils/vimeoQuality';
 import { setupFullscreenFallback } from './utils/fullscreenFallback';
 import { lazyPlaceholderStyle, releaseLazyPlaceholder } from './utils/lazyLoad';
@@ -54,7 +55,7 @@ const mountPlayers = () => {
 };
 
 const RenderVideo = ({ attributes }) => {
-	const { source, poster, captions, muted, autoplay, lazyLoad, youtubeCaptions, vimeoCaptions } = attributes;
+	const { source, poster, captions, muted, autoplay, lazyLoad } = attributes;
 
 	const videoEl = useRef(null);
 	const isYT = isYoutube(source);
@@ -67,51 +68,6 @@ const RenderVideo = ({ attributes }) => {
 		let player = null;
 		let observer = null;
 		let cancelled = false;
-		// Once the visitor uses the CC button or the Captions menu, their choice wins:
-		// the "playing" hook below used to switch Vimeo back on, in the first
-		// language of the list, every time the video started again.
-		let userTouched = false;
-
-		// The track in the visitor's browser language, else the first one. Always
-		// taking the first gave e.g. German subtitles on an English site.
-		const pickTrack = (tracks) => {
-			const nav = typeof navigator !== 'undefined' ? navigator : {};
-			const langs = (nav.languages && nav.languages.length ? nav.languages : [nav.language || ''])
-				.map((l) => String(l).toLowerCase().split('-')[0])
-				.filter(Boolean);
-			for (const lang of langs) {
-				const match = tracks.find((t) => String(t?.language || '').toLowerCase().split('-')[0] === lang);
-				if (match) return match;
-			}
-			return tracks[0];
-		};
-
-		const applyCaptions = () => {
-			if (!player || userTouched) return;
-			try {
-				if (isYT) {
-					if (youtubeCaptions) {
-						player.embed?.loadModule?.('captions');
-					} else {
-						player.embed?.unloadModule?.('captions');
-						player.embed?.setOption?.('captions', 'track', {});
-					}
-				} else if (isVM) {
-					if (vimeoCaptions) {
-						player.embed?.getTextTracks?.().then?.((tracks) => {
-							if (tracks && tracks.length > 0) {
-								const track = pickTrack(tracks);
-								player.embed.enableTextTrack(track.language, track.kind || 'subtitles').catch(() => {});
-							}
-						}).catch?.(() => {});
-					} else {
-						player.embed?.disableTextTrack?.().catch?.(() => {});
-					}
-				}
-			} catch (e) {
-				/* ignore */
-			}
-		};
 
 		const init = async () => {
 			const PlyrClass = await waitForPlyr(() => cancelled);
@@ -135,9 +91,7 @@ const RenderVideo = ({ attributes }) => {
 			setupEmbedResetOnEnd(player);
 			setupFullscreenFallback(player);
 
-			player.elements?.container?.addEventListener('click', (e) => {
-				if (e.target?.closest?.('[data-plyr="captions"], [data-plyr="language"]')) userTouched = true;
-			}, true);
+			const applyCaptions = setupCaptions(player, attributes);
 
 			player.on('ready', () => {
 				if (isVM) hideNativeVimeoCaptions(player);

@@ -18,14 +18,15 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 if ( ! function_exists( 'get_plugins' ) ) {
 	require_once ABSPATH . 'wp-admin/includes/plugin.php';
 }
+// WP_UNINSTALL_PLUGIN names the first plugin of a bulk delete, so this one is recognised by its folder.
 foreach ( get_plugins() as $vpbp_file => $vpbp_data ) {
-	if ( WP_UNINSTALL_PLUGIN !== $vpbp_file && in_array( $vpbp_data['TextDomain'] ?? '', array( 'video-player-block' ), true ) ) {
+	if ( basename( __DIR__ ) !== dirname( $vpbp_file ) && in_array( $vpbp_data['TextDomain'] ?? '', array( 'video-player-block' ), true ) ) {
 		return;
 	}
 }
 
-/** Removes this site's players and options, if its own setting asks for it. */
-function vpbp_uninstall_site() {
+/** Removes this site's players and options, if its own setting asks for it. Not a named function: two copies can be deleted in one request. */
+$vpbp_uninstall_site = static function () {
 	if ( ! get_option( 'vpbp_delete_data_on_uninstall', false ) ) {
 		return false;
 	}
@@ -52,17 +53,17 @@ function vpbp_uninstall_site() {
 	delete_option( 'video-player-block-redirect' );
 
 	return true;
-}
+};
 
 $vpbp_cleaned = true;
 if ( is_multisite() ) {
 	foreach ( get_sites( array( 'fields' => 'ids', 'number' => 0 ) ) as $vpbp_site_id ) {
 		switch_to_blog( $vpbp_site_id );
-		$vpbp_cleaned = vpbp_uninstall_site() && $vpbp_cleaned;
+		$vpbp_cleaned = $vpbp_uninstall_site() && $vpbp_cleaned;
 		restore_current_blog();
 	}
 } else {
-	$vpbp_cleaned = vpbp_uninstall_site();
+	$vpbp_cleaned = $vpbp_uninstall_site();
 }
 
 // Users are shared by the whole network, so their entries go only when no site keeps its data.

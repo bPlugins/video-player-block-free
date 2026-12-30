@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { __, sprintf } from "@wordpress/i18n";
 import { isYoutube, safePoster } from "../../utils/functions";
+import { startVimeoCaptions } from "../../utils/embedCaptions";
 import {
   getProviderEmbedUrl,
   PROVIDER_IFRAME_ALLOW,
@@ -22,6 +23,7 @@ const ProviderPlayer = ({ attributes, renderFrame }) => {
   const [started, setStarted] = useState(!showPosterFirst);
   const [near, setNear] = useState(!lazyLoad || typeof IntersectionObserver === "undefined");
   const boxRef = useRef(null);
+  const frameRef = useRef(null);
 
   useEffect(() => {
     if (near || !boxRef.current) return undefined;
@@ -36,6 +38,10 @@ const ProviderPlayer = ({ attributes, renderFrame }) => {
   const label = isYoutube(source) ? __("YouTube video", "video-player-block") : __("Vimeo video", "video-player-block");
 
   const src = getProviderEmbedUrl(attributes, { autoplay: showPosterFirst });
+
+  // The editor draws its own frame, so there is none here.
+  useEffect(() => startVimeoCaptions(frameRef.current), [src, started, near]);
+
   if (!src) return null;
 
   const frame = () =>
@@ -43,6 +49,7 @@ const ProviderPlayer = ({ attributes, renderFrame }) => {
       renderFrame(src)
     ) : (
       <iframe
+        ref={frameRef}
         src={src}
         title={label}
         allow={PROVIDER_IFRAME_ALLOW}

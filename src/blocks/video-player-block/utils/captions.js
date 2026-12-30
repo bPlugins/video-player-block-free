@@ -21,7 +21,7 @@ const showCaptions = (player, language) => {
 
 // The track in the visitor's browser language, else the first one. Always
 // taking the first gave e.g. German subtitles on an English site.
-const pickTrack = (tracks) => {
+export const pickTrack = (tracks) => {
 	const nav = typeof navigator !== 'undefined' ? navigator : {};
 	const base = (language) => String(language || '').toLowerCase().split('-')[0];
 	const langs = (nav.languages && nav.languages.length ? nav.languages : [nav.language]).map(base).filter(Boolean);

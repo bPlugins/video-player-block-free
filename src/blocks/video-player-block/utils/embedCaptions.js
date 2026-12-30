@@ -1,7 +1,9 @@
+import { pickTrack } from "./captions";
+
 /**
  * Captions On / Off for a plain YouTube/Vimeo embed (the editor preview's
  * fallback when Plyr is slow to load), so it follows the block's Captions
- * setting like the Plyr player does. Same as Pro's _shared/media/embedCaptions.
+ * setting like the Plyr player does, and Vimeo captions in Vimeo's own player.
  */
 const browserLanguage = () =>
   (typeof navigator !== "undefined" && (navigator.language || "").split("-")[0]) || "en";
@@ -22,6 +24,57 @@ export const embedCaptionParams = (type, mode) => {
 };
 
 /**
+ * Goes into the frames the editor writes. A provider only listens to the window
+ * it sits in, and a message our own code sends counts as the admin window's.
+ */
+export const POST_SCRIPT = "<script>window.vpbpPost=function(w,m,o){w.postMessage(m,o)}</script>";
+
+const postTo = (iframe, msg, origin) => {
+  const target = iframe.contentWindow;
+  const send = iframe.ownerDocument.defaultView?.vpbpPost;
+  if (!target) return;
+  if (typeof send === "function") send(target, JSON.stringify(msg), origin);
+  else target.postMessage(JSON.stringify(msg), origin);
+};
+
+/**
+ * Vimeo's own player starts captions only in the language asked for in its
+ * address, or in English. When the video has neither, this turns on the track
+ * pickTrack finds. Asked once, when the player is ready, so the visitor's own
+ * choice in the player stays.
+ *
+ * @param {HTMLIFrameElement} iframe Vimeo iframe; without texttrack in its address nothing happens.
+ * @return {Function} Stops it.
+ */
+export const startVimeoCaptions = (iframe) => {
+  const origin = "https://player.vimeo.com";
+  if (!iframe?.src.startsWith(`${origin}/`) || !new URL(iframe.src).searchParams.has("texttrack")) {
+    return () => {};
+  }
+  const win = iframe.ownerDocument.defaultView;
+  const post = (msg) => postTo(iframe, msg, origin);
+  const stop = () => win.removeEventListener("message", onMessage);
+  const onMessage = (event) => {
+    if (event.origin !== origin || event.source !== iframe.contentWindow) return;
+    let { data } = event;
+    try {
+      data = typeof data === "string" ? JSON.parse(data) : data;
+    } catch {
+      return;
+    }
+    if (data?.event === "ready") post({ method: "getTextTracks" });
+    if (data?.method !== "getTextTracks") return;
+    stop();
+    const tracks = Array.isArray(data.value) ? data.value : [];
+    if (!tracks.length || tracks.some((t) => t.mode === "showing")) return;
+    const { language, kind } = pickTrack(tracks);
+    post({ method: "enableTextTrack", value: { language, kind } });
+  };
+  win.addEventListener("message", onMessage);
+  return stop;
+};
+
+/**
  * Sets captions on/off on a YouTube/Vimeo provider <iframe>. Sent now and again
  * a few times (the player ignores commands until it is ready), when the frame
  * loads, on the provider's ready message, and each time playback starts: a
@@ -36,6 +89,7 @@ export const applyEmbedCaptions = (iframe, type, mode) => {
   if (!iframe || (mode !== "on" && mode !== "off") || (type !== "youtube" && type !== "vimeo")) {
     return () => {};
   }
+  if (type === "vimeo" && mode === "on") return startVimeoCaptions(iframe);
   // The iframe's address may not be set yet (Vidstack sets it a moment after
   // the provider is created), so the origin is worked out at send time.
   const originOf = () => {
@@ -49,7 +103,7 @@ export const applyEmbedCaptions = (iframe, type, mode) => {
     const origin = originOf();
     if (!origin) return;
     try {
-      iframe.contentWindow?.postMessage(JSON.stringify(msg), origin);
+      postTo(iframe, msg, origin);
     } catch {
       /* frame gone */
     }
@@ -66,11 +120,7 @@ export const applyEmbedCaptions = (iframe, type, mode) => {
       }
     } else {
       post({ method: "addEventListener", value: "play" });
-      if (mode === "on") {
-        post({ method: "enableTextTrack", value: { language: browserLanguage(), kind: "captions" } });
-      } else {
-        post({ method: "disableTextTrack" });
-      }
+      post({ method: "disableTextTrack" });
     }
   };
   // YouTube: onStateChange 1 (or infoDelivery playerState 1) = playing.

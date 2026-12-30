@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 import { PLYR_SPRITE, ensurePlyrSprite } from "../../utils/sprite";
 import { applyLivePlayback, setupEmbedResetOnEnd } from "../../utils/config";
 import useSelectBlockOnClick from "../../utils/useSelectBlockOnClick";
-import { applyEmbedCaptions, embedCaptionParams } from "../../utils/embedCaptions";
+import { applyEmbedCaptions, embedCaptionParams, POST_SCRIPT, startVimeoCaptions } from "../../utils/embedCaptions";
 import { safeColor } from "../../../../Components/Common/utils/cssValue";
 
 /*
@@ -242,14 +242,16 @@ const CanvasEmbedFrame = ({
       frameDoc.write(
         "<!DOCTYPE html><html><head><meta charset='utf-8'>" +
           "<style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#000;}" +
-          "iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}</style></head><body>" +
+          "iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}</style>" +
+          POST_SCRIPT +
+          "</head><body>" +
           `<iframe src="${escapeHtmlAttr(
             nativeSrc,
           )}" allow="${EMBED_ALLOW}; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>` +
           "</body></html>",
       );
       frameDoc.close();
-      return undefined;
+      return startVimeoCaptions(frameDoc.querySelector("iframe"));
     }
 
     let cancelled = false;
@@ -344,6 +346,7 @@ const CanvasEmbedFrame = ({
       frameDoc.open();
       frameDoc.write(
         "<!DOCTYPE html><html><head><meta charset='utf-8'>" +
+          POST_SCRIPT + // Before the styles, or the rest of the page waits for them.
           (plyrCssUrl ? `<link rel="stylesheet" href="${plyrCssUrl}">` : "") +
           (viewCssUrl ? `<link rel="stylesheet" href="${viewCssUrl}">` : "") +
           `<style>${css}</style><style id="vpbp-fit-css">${extraCss}</style></head><body>` +

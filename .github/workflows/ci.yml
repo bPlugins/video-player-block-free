@@ -42,11 +42,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           path: video-player-block
-      # The plugin imports from bpl-tools next to it (same tag as the readme)
+      # The plugin imports from bpl-tools next to it (same commit as the readme)
       - uses: actions/checkout@v4
         with:
           repository: bPlugins/bpl-tools
-          ref: v3.2.1
+          ref: 93af000cb54068cdc6f34dc1281ecd9a879fc639 # 3.2.1
           path: bpl-tools
       - uses: actions/setup-node@v4
         with:

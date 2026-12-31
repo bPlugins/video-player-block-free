@@ -7,7 +7,7 @@ export default () => ({
     {
       id: "33470",
       name: "free",
-      title: "Free",
+      title: __("Free", "video-player-block"),
       features: [
         {
           title: __("Default responsive HTML5 video player block.", "video-player-block")
@@ -59,7 +59,7 @@ export default () => ({
     {
       id: "33471",
       name: "pro",
-      title: "Pro",
+      title: __("Pro", "video-player-block"),
       pricing: [
         {
           licenses: 1,

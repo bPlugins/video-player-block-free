@@ -28,14 +28,17 @@ export const getVideoType = (url) => VIDEO_TYPES[String(url || '').split(/[?#]/)
 
 export const isYoutube = (url) => {
 	if (!url) return null;
-	return url.match(/^(https?:\/\/)?([\w-]+\.)?(youtube\.com|youtube-nocookie\.com|youtu\.?be)\/.+$/i);
+	return url.match(/^((https?:)?\/\/)?([\w-]+\.)?(youtube\.com|youtube-nocookie\.com|youtu\.?be)\/.+$/i);
 };
 
 // vimeo.com and the player.vimeo.com/video/ID embed link.
 export const isVimeo = (url) => {
 	if (!url) return null;
-	return url.match(/^(https?:\/\/)?([\w-]+\.)?(vimeo\.com)\/.+$/i);
+	return url.match(/^((https?:)?\/\/)?([\w-]+\.)?(vimeo\.com)\/.+$/i);
 };
+
+// No real link is longer, and a very long text keeps the searches below busy for a second.
+const shortLink = (url) => String(url).slice(0, 2000);
 
 export const getYoutubeId = (url) => {
 	if (!url) return null;
@@ -44,7 +47,7 @@ export const getYoutubeId = (url) => {
 	// `"`/`<`/etc. if it is ever interpolated unescaped downstream.
 	// /shorts/ID and /live/ID links used to give no id at all ("Invalid video id").
 	const regExp = /(?:youtube(?:-nocookie)?\.com\/(?:(?:shorts|live|v|e(?:mbed)?)\/|[^/\n\s]+\/\S+\/|\S*?[?&]v=)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
-	const match = url.match(regExp);
+	const match = shortLink(url).match(regExp);
 	return match ? match[1] : null;
 };
 
@@ -52,12 +55,14 @@ export const getYoutubeId = (url) => {
 // channels/, groups/.../videos/, album/.../video/ and showcase/.../video/ forms.
 // Only digits can come back, so the id is still safe to interpolate.
 export const getVimeoId = (url) => {
-	if (!url) return null;
+	// vimeo.com/event/ID is a live event: its number is not a video's.
+	if (!url || /vimeo\.com\/event\//i.test(url)) return null;
+	const link = shortLink(url);
 	// An explicit .../video/ID or .../videos/ID wins (album and showcase links
 	// carry their own number first); otherwise the first all-digit segment, since
 	// the privacy hash after the id can be all digits too.
-	const match = url.match(/vimeo\.com\/(?:[^?#]*\/)?videos?\/(\d+)(?=[/?#]|$)/i) ||
-		url.match(/vimeo\.com\/(?:[^?#]*?\/)??(\d+)(?=[/?#]|$)/i);
+	const match = link.match(/vimeo\.com\/(?:[^?#]*\/)?videos?\/(\d+)(?=[/?#]|$)/i) ||
+		link.match(/vimeo\.com\/(?:[^?#]*?\/)??(\d+)(?=[/?#]|$)/i);
 	return match ? match[1] : null;
 };
 
@@ -108,4 +113,4 @@ export const getYoutubePoster = (id) => new Promise((resolve) => {
 });
 
 // Plyr writes a track label into its menu as HTML.
-export const plainText = (value) => String(value || '').replace(/[<>]/g, '');
+export const plainText = (value) => (['string', 'number'].includes(typeof value) ? String(value) : '').replace(/[<>]/g, '');

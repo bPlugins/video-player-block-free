@@ -27,10 +27,10 @@ const dropGoogleFontImports = {
   },
 };
 
-// Rules for the Pro badge, the header upgrade button, the inspector-info box, the demo gallery, block icon colours, the license switcher and a few other classes are dropped too: this
+// Rules for the Pro badge, the header upgrade button and its box, the inspector-info box, the demo gallery, block icon colours, the license switcher and a few other classes are dropped too: this
 // plugin renders none of them. The same goes for the hashed @wordpress/components classes, the media, color and button-group controls,
 // the date picker and the spacing classes that no code of this plugin uses (checked against the built script).
-const UNUSED_SELECTOR = /\.(planBadge\.isPro|bPlButton\.upgrade|bPlInspectorInfo|bPlNowEditing|bPlBlockIcon|bPlDashboardDemosGallery|bPlDashboardButtons|bPlDashboardContainer|pricingLicenseSwitcher|pricingLicenseBtn|pricingMultiPlanFeatures|pricingFeatureCheck|helpItem|css-[a-z0-9]+-\w+|bPlToolbar|bPlAutoTab|bPlTabPanel\.(?:mini|small)|helpTooltip|actions|bPlGap(?:0|3|5|10|15|20|35)|bPlMT(?:0|3|5|30|35)|bPlMB(?:0|3|10|20|30|35)|bPlM[LR](?:0|3|5|10|15|20|30|35)|flex[1-6]|bPlDropdown|bPlBtnGroup|bPlColorPopover|bPlCustomPopoverWrapper|bPlCustomPopoverChildren|bPlMediaArea|bplMediaAreaErrorMessage|mediaAreaContainer|mediaPlusBtnWrapper|mediaPlusBtnCircle|mediaButton|mediaDelete|mediaImage|rateUs|videoBtn|CalendarDay(?:__default|__selected)?|DayPickerNavigation_button__horizontalDefault|pricingCycle\w*|fcCycle\w*|pricingSave|fcSave|bPlDashboardPricingLoading|pricingLoadingSpinner|bPlDashboardFeatureCompareLoading|fcSpinner)\b/;
+const UNUSED_SELECTOR = /\.(planBadge\.isPro|bPlButton\.upgrade|bPlInspectorInfo|bPlNowEditing|navButtons|bPlBlockIcon|bPlDashboardDemosGallery|bPlDashboardButtons|bPlDashboardContainer|pricingLicenseSwitcher|pricingLicenseBtn|pricingMultiPlanFeatures|pricingFeatureCheck|helpItem|css-[a-z0-9]+-\w+|bPlToolbar|bPlAutoTab|bPlTabPanel\.(?:mini|small)|helpTooltip|actions|bPlGap(?:0|3|5|10|15|20|35)|bPlMT(?:0|3|5|30|35)|bPlMB(?:0|3|10|20|30|35)|bPlM[LR](?:0|3|5|10|15|20|30|35)|flex[1-6]|bPlDropdown|bPlBtnGroup|bPlColorPopover|bPlCustomPopoverWrapper|bPlCustomPopoverChildren|bPlMediaArea|bplMediaAreaErrorMessage|mediaAreaContainer|mediaPlusBtnWrapper|mediaPlusBtnCircle|mediaButton|mediaDelete|mediaImage|rateUs|videoBtn|CalendarDay(?:__default|__selected)?|DayPickerNavigation_button__horizontalDefault|pricingCycle\w*|fcCycle\w*|pricingSave|fcSave|bPlDashboardPricingLoading|pricingLoadingSpinner|bPlDashboardFeatureCompareLoading|fcSpinner)\b/;
 // Button looks this plugin never asks for: it only renders the default primary button
 const UNUSED_BUTTON = /\.bPlButton[^\s,]*\.(variant-(secondary|danger)|outline|white|size-(small|medium))\b/;
 // Editor styles for controls the plugin never renders. The dashboard has its own toggles and
@@ -85,8 +85,8 @@ const dropUnusedBplStyles = {
         atRule.params = "(max-width: 920px)";
       }
     });
-    // The same unused rules inside @media blocks
-    root.walkAtRules("media", (atRule) => {
+    // The same unused rules inside @media and @container blocks
+    root.walkAtRules(/^(media|container)$/, (atRule) => {
       atRule.walkRules((rule) => {
         const selectors = rule.selectors.filter((selector) => !isUnused(selector, file));
         if (!selectors.length) {

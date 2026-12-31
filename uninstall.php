@@ -18,20 +18,32 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 if ( ! function_exists( 'get_plugins' ) ) {
 	require_once ABSPATH . 'wp-admin/includes/plugin.php';
 }
-// WP_UNINSTALL_PLUGIN names the first plugin of a bulk delete, so this one is recognised by its folder.
+// get_plugins() keeps its list for the whole request, so a copy deleted a moment ago is still in it: look for the file too.
+clearstatcache();
+$vpbp_copies = 0;
 foreach ( get_plugins() as $vpbp_file => $vpbp_data ) {
-	if ( basename( __DIR__ ) !== dirname( $vpbp_file ) && in_array( $vpbp_data['TextDomain'] ?? '', array( 'video-player-block' ), true ) ) {
-		return;
+	if ( 'video-player-block' === ( $vpbp_data['TextDomain'] ?? '' ) && file_exists( WP_PLUGIN_DIR . '/' . $vpbp_file ) ) {
+		++$vpbp_copies;
 	}
 }
+// This copy is still there and counts as one.
+if ( $vpbp_copies > 1 ) {
+	return;
+}
 
-/** Removes this site's players and options, if its own setting asks for it. Not a named function: two copies can be deleted in one request. */
+/**
+ * Removes this site's players and options, if its own setting asks for it. Returns true when removed, false when
+ * the site keeps its data, null when it has none. Not a named function: two copies can be deleted in one request.
+ */
 $vpbp_uninstall_site = static function () {
-	if ( ! get_option( 'vpbp_delete_data_on_uninstall', false ) ) {
-		return false;
-	}
-
 	global $wpdb;
+
+	$setting = get_option( 'vpbp_delete_data_on_uninstall', null );
+	if ( ! $setting ) {
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Runs once, while the plugin is deleted.
+		$has_players = $wpdb->get_var( $wpdb->prepare( "SELECT ID FROM $wpdb->posts WHERE post_type = %s LIMIT 1", 'video-player-block' ) );
+		return null === $setting && ! $has_players ? null : false;
+	}
 
 	// 1. Delete all 'video-player-block' custom post type posts and their meta/revisions efficiently.
 	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Direct query is required in uninstall.php; caching is irrelevant as data is being permanently deleted.
@@ -55,19 +67,19 @@ $vpbp_uninstall_site = static function () {
 	return true;
 };
 
-$vpbp_cleaned = true;
+$vpbp_results = array();
 if ( is_multisite() ) {
 	foreach ( get_sites( array( 'fields' => 'ids', 'number' => 0 ) ) as $vpbp_site_id ) {
 		switch_to_blog( $vpbp_site_id );
-		$vpbp_cleaned = $vpbp_uninstall_site() && $vpbp_cleaned;
+		$vpbp_results[] = $vpbp_uninstall_site();
 		restore_current_blog();
 	}
 } else {
-	$vpbp_cleaned = $vpbp_uninstall_site();
+	$vpbp_results[] = $vpbp_uninstall_site();
 }
 
-// Users are shared by the whole network, so their entries go only when no site keeps its data.
-if ( ! $vpbp_cleaned ) {
+// Users are shared by the whole network, so their entries go only when a site was cleaned and no other site keeps its data.
+if ( ! in_array( true, $vpbp_results, true ) || in_array( false, $vpbp_results, true ) ) {
 	return;
 }
 

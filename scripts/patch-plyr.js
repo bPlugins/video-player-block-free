@@ -36,6 +36,8 @@ const files = [
 				/^/,
 				'function vpbpText(t){const e=document.createElement("div");return e.textContent=String(t),e.innerHTML}',
 			],
+			// A second name for this copy: window.Plyr can be another plugin's Plyr, without the changes above.
+			[ /JSON\.parse\(JSON\.stringify\(Je\)\)\),et\}\);/, 'JSON.parse(JSON.stringify(Je))),window.vpbpPlyr=et});' ],
 			// The source map is not shipped.
 			[ '\n//# sourceMappingURL=plyr.min.js.map', '' ],
 		],

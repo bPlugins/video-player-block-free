@@ -4,7 +4,7 @@ import { TextControl, ToggleControl } from "@wordpress/components";
 
 import { InlineMediaUpload } from "../../../../../../../bpl-tools/Components/MediaControl/MediaControl";
 import ItemsPanel from "../../../../../../../bpl-tools/Components/ItemsPanel/ItemsPanel";
-import { isForeignVtt } from "../../../utils/srt";
+import { isForeign, isSrt } from "../../../utils/srt";
 
 /**
  * One track's fields, rendered by bpl-tools ItemsPanel inside each sortable row
@@ -31,9 +31,11 @@ const ItemSettings = ({ value: tracks, onChange, index }) => {
         onChange={(src) => update({ src })}
         placeholder={__("https://…/captions.vtt", "video-player-block")}
       />
-      {isForeignVtt(track.src) && (
+      {isForeign(track.src) && (
         <p className="vpbp-note">
-          {__("This file is on another site. If the video does not play, upload the file to your Media Library. Only a video from your own site, or from one that allows it (CORS), plays with captions from elsewhere.", "video-player-block")}
+          {isSrt(track.src)
+            ? __("This file is on another site. If no captions show, that site does not let the player read it: upload the file to your Media Library.", "video-player-block")
+            : __("This file is on another site. If the video does not play, upload the file to your Media Library. Only a video from your own site, or from one that allows it (CORS), plays with captions from elsewhere.", "video-player-block")}
         </p>
       )}
 
@@ -54,6 +56,7 @@ const ItemSettings = ({ value: tracks, onChange, index }) => {
 
       <ToggleControl
         label={__("Default Track", "video-player-block")}
+        help={__("Starts on its own. A visitor whose browser uses the language of another track gets that one.", "video-player-block")}
         checked={!!track.default}
         onChange={(value) => update({ default: value })}
       />

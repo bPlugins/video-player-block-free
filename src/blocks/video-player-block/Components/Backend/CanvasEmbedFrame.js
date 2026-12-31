@@ -108,14 +108,14 @@ const findAssetUrl = (selector, test, fallback) => {
 const PLYR_SCRIPT_TOKEN = Date.now();
 
 const getPlyrScriptUrl = () => {
-  const url = findAssetUrl("script[src]", (u) => /\/plyr(\.min)?\.js/.test(u), "");
+  const url = findAssetUrl("#vpbp-plyr-js", Boolean, "");
   if (!url) return "";
   const sep = url.includes("?") ? "&" : "?";
   return `${url}${sep}t=${PLYR_SCRIPT_TOKEN}`;
 };
 
 const getPlyrCssUrl = () =>
-  findAssetUrl('link[rel="stylesheet"]', (url) => url.includes("plyr"), "");
+  findAssetUrl("#vpbp-plyr-css", Boolean, "");
 
 const getViewCssUrl = () =>
   findAssetUrl(
@@ -337,7 +337,7 @@ const CanvasEmbedFrame = ({
     ].join("");
 
     let stage = frameDoc.getElementById("vpbp-stage");
-    const isDocReady = Boolean(stage && iframe.contentWindow?.Plyr);
+    const isDocReady = Boolean(stage && iframe.contentWindow?.vpbpPlyr);
 
     if (!isDocReady) {
       const viewCssUrl = getViewCssUrl();
@@ -368,7 +368,7 @@ const CanvasEmbedFrame = ({
     const start = () => {
       if (cancelled) return;
       const frameWin = iframe.contentWindow;
-      const PlyrCtor = frameWin?.Plyr;
+      const PlyrCtor = frameWin?.vpbpPlyr;
       if (!PlyrCtor || !stage) return;
       stopFallbackCaptions();
 
@@ -413,12 +413,10 @@ const CanvasEmbedFrame = ({
 
         setupEmbedResetOnEnd(player);
 
-        // Set up captions/quality once the provider embed exists. The frame
-        // loads the first plyr.js on the page, which can be another plugin's
-        // stock build, and there Plyr's "ready" never reached us for Vimeo: the
-        // caption handler was never set up, so Disabled in the menu did nothing
-        // and Vimeo drew a second copy of every caption. So also try on
-        // "playing" and by polling, whichever comes first.
+        // Set up captions/quality once the provider embed exists. "ready" does
+        // not always arrive for Vimeo, and without the caption handler Disabled
+        // in the menu did nothing and every caption showed twice. So also try
+        // on "playing" and by polling, whichever comes first.
         let attached = false;
         const attach = () => {
           if (attached || cancelled || playerRef.current !== player) return;
@@ -470,7 +468,7 @@ const CanvasEmbedFrame = ({
       let fellBack = false;
       const tick = () => {
         if (cancelled) return;
-        if (iframe.contentWindow?.Plyr) {
+        if (iframe.contentWindow?.vpbpPlyr) {
           injectSprite(frameDoc).finally(start);
           return;
         }

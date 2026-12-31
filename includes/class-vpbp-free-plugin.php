@@ -4,7 +4,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // In its own file: PHP declares a class in plugin.php before the check for a second copy there can stop it.
-class VPBP_Free_Plugin {
+// Not VPBP_Free_Plugin: 2.3.2 and older declare that name in plugin.php, so a copy of them next to this one stopped the site.
+class VPBP_Free_Loader {
     /** @param string $file The main plugin file. */
     public function __construct( $file ) {
         add_action('init', [$this, 'registerAssets']);
@@ -57,8 +58,8 @@ class VPBP_Free_Plugin {
     // On the front end Plyr loads only with a player: the block lists it
     // in its block.json style and viewScript.
     public function registerAssets() {
-        wp_register_script('vpbp-plyr', VPBP_PUBLIC_DIR . 'js/plyr.js', [], '3.8.5-vpbp1', true);
-        wp_register_style('vpbp-plyr', VPBP_PUBLIC_DIR . 'css/plyr.css', [], '3.8.5-vpbp1');
+        wp_register_script('vpbp-plyr', VPBP_PUBLIC_DIR . 'js/plyr.js', [], '3.8.5-vpbp2', true);
+        wp_register_style('vpbp-plyr', VPBP_PUBLIC_DIR . 'css/plyr.css', [], '3.8.5-vpbp2');
     }
 
     // Editor: enqueue_block_assets so Plyr reaches the iframed canvas.
@@ -72,7 +73,7 @@ class VPBP_Free_Plugin {
 
     /**
      * Parent frame only (admin chrome around the iframe).
-     * Plyr here is NOT accessible to iframeWindow.Plyr, but is
+     * Plyr here is NOT accessible to iframeWindow.vpbpPlyr, but is
      * needed for: parent-frame fallback, sprite copy source,
      * and editor sidebar previews.
      */

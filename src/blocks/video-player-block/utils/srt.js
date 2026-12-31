@@ -23,8 +23,10 @@ export const srtToVtt = (srt) =>
 // A .vtt file on another host: the browser reads it only when the whole player asks
 // for CORS, and then the video's host has to allow it too. Without such a file the
 // player must not ask, or a video host without CORS headers is refused.
-export const isForeignVtt = (src) => {
-  if (!src || isSrt(src)) return false;
+export const isForeignVtt = (src) => !isSrt(src) && isForeign(src);
+
+export const isForeign = (src) => {
+  if (!src) return false;
   try {
     return new URL(src, document.baseURI).origin !== window.location.origin;
   } catch (e) {

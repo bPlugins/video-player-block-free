@@ -69,6 +69,11 @@ const Settings = ({ attributes, setAttributes }) => {
   // so the settings that only style this plugin's player are hidden.
   const nativePlayer = isEmbed && Boolean(providerPlayer);
   const providerName = isYT ? "YouTube" : "Vimeo";
+  const ownPlayerCaptionsOff = sprintf(
+    /* translators: %s: YouTube or Vimeo */
+    __("Off: the player does not ask for captions. %s can still show them to visitors who switched them on before.", "video-player-block"),
+    providerName,
+  );
   const hasCaptions = Array.isArray(captionTracks) && captionTracks.length > 0;
   // Controls tab, grouped. Items a source can't show are left out (false).
   const controlGroups = [
@@ -251,7 +256,9 @@ const Settings = ({ attributes, setAttributes }) => {
                           ? nativePlayer
                             ? __("Visitors can switch them off in the player.", "video-player-block")
                             : __("Shows YouTube's captions when the video has them. Visitors cannot switch them off in this player.", "video-player-block")
-                          : __("Off: YouTube's captions are kept off.", "video-player-block")
+                          : nativePlayer
+                            ? ownPlayerCaptionsOff
+                            : __("Off: YouTube's captions are kept off.", "video-player-block")
                       }
                     />
                   ) : isVM ? (
@@ -262,7 +269,9 @@ const Settings = ({ attributes, setAttributes }) => {
                       help={
                         vimeoCaptions
                           ? __("In the visitor's language when the video has it.", "video-player-block")
-                          : __("Off: Vimeo's captions are kept off.", "video-player-block")
+                          : nativePlayer
+                            ? ownPlayerCaptionsOff
+                            : __("Off: Vimeo's captions are kept off.", "video-player-block")
                       }
                     />
                   ) : (

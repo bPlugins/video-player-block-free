@@ -40,8 +40,6 @@ const Header = ({ name, media, version, children }) => {
       </button>
 
       {navChildren}
-
-      <div className="navButtons" />
     </div>
   );
 };

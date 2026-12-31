@@ -101,7 +101,7 @@ require_once VPBP_DIR_PATH . '/includes/old-leftovers.php';
 
 // Main plugin class
 require_once VPBP_DIR_PATH . 'includes/class-vpbp-free-plugin.php';
-new VPBP_Free_Plugin( __FILE__ );
+new VPBP_Free_Loader( __FILE__ );
 
 // Add custom block category
 add_filter('block_categories_all', function ($categories, $post) {

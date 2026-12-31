@@ -17,6 +17,7 @@ import { __ } from "@wordpress/i18n";
 import apiFetch from "@wordpress/api-fetch";
 import domReady from "@wordpress/dom-ready";
 import { safeHTML } from "@wordpress/dom";
+import { escapeHTML } from "@wordpress/escape-html";
 import { driver } from "driver.js";
 import "driver.js/dist/driver.css";
 import "./onboarding.scss";
@@ -244,7 +245,7 @@ const readySelectorByContext = {
 };
 const readySelector = readySelectorByContext[context] || readySelectorByContext["cpt-editor"];
 
-// driver.js prints titles and texts as HTML, translations included
+// driver.js prints titles, texts and button names as HTML, translations included
 const withSafeHtml = (step) => ({
   ...step,
   popover: {
@@ -269,9 +270,9 @@ domReady(() => {
       stagePadding: 6,
       stageRadius: 6,
       popoverClass: "vpbp-tour",
-      nextBtnText: __("Next", "video-player-block"),
-      prevBtnText: __("Back", "video-player-block"),
-      doneBtnText: __("Get started", "video-player-block"),
+      nextBtnText: escapeHTML(__("Next", "video-player-block")),
+      prevBtnText: escapeHTML(__("Back", "video-player-block")),
+      doneBtnText: escapeHTML(__("Get started", "video-player-block")),
       progressText: "{{current}} / {{total}}",
       onDestroyed: dismiss,
       steps: (stepsByContext[context] || cptEditorSteps).map(withSafeHtml),

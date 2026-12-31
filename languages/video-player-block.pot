@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-30T05:45:34+00:00\n"
+"POT-Creation-Date: 2026-12-31T04:07:41+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: video-player-block\n"
@@ -321,6 +321,10 @@ msgstr ""
 
 #: plugin.php:110
 msgid "Video Player Block"
+msgstr ""
+
+#: src/blocks/video-player-block/render.php:70
+msgid "Watch the video"
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -664,6 +668,14 @@ msgid "<strong>Security:</strong> Vimeo caption text and track names are shown a
 msgstr ""
 
 #: build/admin/dashboard.js
+msgid "<strong>Security:</strong> Vimeo caption text stays plain text also when another plugin loads its own copy of the Plyr player."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Security:</strong> A translation can no longer run a script through the buttons of the new player tour."
+msgstr ""
+
+#: build/admin/dashboard.js
 msgid "<strong>Security:</strong> Text in a post can no longer borrow the player's full-page style."
 msgstr ""
 
@@ -724,7 +736,7 @@ msgid "<strong>Fix:</strong> Poster links with an apostrophe work, and a link wi
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "<strong>Fix:</strong> Accent Color takes every theme colour, also color-mix(), oklch() and light-dark(). A player whose chosen colour did not show until now changes from blue to that colour."
+msgid "<strong>Fix:</strong> Accent Color takes every theme colour, also color-mix(), oklch(), light-dark() and color(display-p3). A player whose chosen colour did not show until now changes from blue to that colour."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -736,11 +748,23 @@ msgid "<strong>Fix:</strong> A shortcode in a caption label no longer empties th
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "<strong>Fix:</strong> A second copy of the plugin on a multisite network no longer stops a site with an error."
+msgid "<strong>Fix:</strong> A second copy of the plugin, next to version 2.3.2 or on a multisite network, no longer stops a site with an error."
 msgstr ""
 
 #: build/admin/dashboard.js
 msgid "<strong>Fix:</strong> Deleting several plugins in one step no longer causes an error or leaves players behind when \"Delete data on uninstall\" is on."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> The player no longer covers a sticky header while the page scrolls."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> Captions switched off with the C key stay off."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> Video links that start with // play, and a Vimeo live event link no longer shows a different video."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -765,6 +789,22 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "<strong>Tweak:</strong> The YouTube captions setting says when visitors cannot switch the captions off."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Tweak:</strong> The Enter key adds the video link in a new block."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Tweak:</strong> Visitors without JavaScript get a link to the video."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Tweak:</strong> Clearer help for the default caption track, for captions in the YouTube and Vimeo player, and for SRT files from another site."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Tweak:</strong> The plan names on the Feature Comparison page can be translated."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -1068,6 +1108,10 @@ msgid "Same powerful features on every plan, just choose how many sites you need
 msgstr ""
 
 #: build/admin/dashboard.js
+msgid "Free"
+msgstr ""
+
+#: build/admin/dashboard.js
 msgid "Default responsive HTML5 video player block."
 msgstr ""
 
@@ -1128,6 +1172,10 @@ msgid "Option to easily disable media downloads."
 msgstr ""
 
 #: build/admin/dashboard.js
+msgid "Pro"
+msgstr ""
+
+#: build/admin/dashboard.js
 msgid "Three premium player engines for modern web."
 msgstr ""
 
@@ -1184,6 +1232,10 @@ msgid "https://…/captions.vtt"
 msgstr ""
 
 #: build/blocks/video-player-block/index.js
+msgid "This file is on another site. If no captions show, that site does not let the player read it: upload the file to your Media Library."
+msgstr ""
+
+#: build/blocks/video-player-block/index.js
 msgid "This file is on another site. If the video does not play, upload the file to your Media Library. Only a video from your own site, or from one that allows it (CORS), plays with captions from elsewhere."
 msgstr ""
 
@@ -1205,6 +1257,10 @@ msgstr ""
 
 #: build/blocks/video-player-block/index.js
 msgid "Default Track"
+msgstr ""
+
+#: build/blocks/video-player-block/index.js
+msgid "Starts on its own. A visitor whose browser uses the language of another track gets that one."
 msgstr ""
 
 #. translators: %d is the position of the caption track in the list.
@@ -1234,6 +1290,11 @@ msgstr ""
 
 #: build/blocks/video-player-block/index.js
 msgid "Full"
+msgstr ""
+
+#. translators: %s: YouTube or Vimeo
+#: build/blocks/video-player-block/index.js
+msgid "Off: the player does not ask for captions. %s can still show them to visitors who switched them on before."
 msgstr ""
 
 #: build/blocks/video-player-block/index.js
@@ -1778,14 +1839,6 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "Feature"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Free"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Pro"
 msgstr ""
 
 #: build/admin/dashboard.js

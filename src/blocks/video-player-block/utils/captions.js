@@ -46,6 +46,10 @@ export const setupCaptions = (player, { source, youtubeCaptions, vimeoCaptions }
 	player.elements?.container?.addEventListener('click', (e) => {
 		if (e.target?.closest?.('[data-plyr="captions"], [data-plyr="language"]')) userTouched = true;
 	}, true);
+	// Plyr's keyboard shortcut for the CC button.
+	player.elements?.container?.addEventListener('keydown', (e) => {
+		if (e.key === 'c' && !e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey) userTouched = true;
+	}, true);
 
 	return () => {
 		if (userTouched) return;

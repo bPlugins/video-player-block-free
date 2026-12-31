@@ -188,10 +188,8 @@ ${videoFitCss("", attributes.videoFit)}`;
 
       const isIframed = iframeWindow && iframeWindow !== window;
       const PlyrConstructor = isIframed
-        ? iframeWindow.Plyr
-        : typeof Plyr !== "undefined"
-        ? Plyr
-        : null;
+        ? iframeWindow.vpbpPlyr
+        : window.vpbpPlyr;
 
       if (!PlyrConstructor) {
         tries++;
@@ -276,6 +274,12 @@ ${videoFitCss("", attributes.videoFit)}`;
       onPlayerReady={(player) => setupEditorEmbed(player, attributes)}
     />
   );
+  const applyOnEnter = (event) => {
+    const url = event.target.tagName === "INPUT" ? event.target.value.trim() : "";
+    if (event.key !== "Enter" || !url) return;
+    event.preventDefault();
+    setAttributes({ source: url });
+  };
   const isPlayerPostType = ["video-player-block"].includes(currentPostType);
 
 
@@ -368,12 +372,15 @@ ${videoFitCss("", attributes.videoFit)}`;
             </div>
           </>
         ) : (
-          <MediaPlaceholder
-            type="video"
-            placeholder={__("Upload or paste a video URL to get started", "video-player-block")}
-            onChange={(val) => setAttributes({ source: val?.url })}
-            icon={cameraIcon}
-          />
+          // The shared control only has an Apply button, so Enter in its address field is caught here.
+          <div role="presentation" style={{ display: "contents" }} onKeyDown={applyOnEnter}>
+            <MediaPlaceholder
+              type="video"
+              placeholder={__("Upload or paste a video URL to get started", "video-player-block")}
+              onChange={(val) => setAttributes({ source: val?.url })}
+              icon={cameraIcon}
+            />
+          </div>
         )}
       </div>
     </>

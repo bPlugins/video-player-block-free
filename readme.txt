@@ -220,7 +220,7 @@ The licence texts are in `public/third-party-licenses.txt`.
 = Plyr 3.8.5 =
 * Source / GitHub: https://github.com/sampotts/plyr
 * License: MIT - https://github.com/sampotts/plyr/blob/master/LICENSE.md
-* Purpose: Media player control wrapper for YouTube, Vimeo, and self-hosted HTML5 video files. Version 3.8.5 is bundled at `public/js/plyr.js` and `public/css/plyr.css`, with two small changes: Vimeo caption text and track names are shown as plain text, and the full-page style applies only inside this plugin's player. `scripts/patch-plyr.js` in the plugin's repository makes both files from the published Plyr package and lists each change.
+* Purpose: Media player control wrapper for YouTube, Vimeo, and self-hosted HTML5 video files. Version 3.8.5 is bundled at `public/js/plyr.js` and `public/css/plyr.css`, with three small changes: Vimeo caption text and track names are shown as plain text, this copy has a second name (`vpbpPlyr`) so that it is not mixed up with the Plyr of another plugin, and the full-page style applies only inside this plugin's player. `scripts/patch-plyr.js` in the plugin's repository makes both files from the published Plyr package and lists each change.
 
 = Other bundled libraries =
 * [React Router](https://github.com/remix-run/react-router) 7.18.8 - MIT License (compiled into the Help & Demos page script).
@@ -251,6 +251,8 @@ The licence texts are in `public/third-party-licenses.txt`.
 
 = 2.3.3 =
 * Security: Vimeo caption text and track names are shown as plain text, so they can no longer run a script.
+* Security: Vimeo caption text stays plain text also when another plugin loads its own copy of the Plyr player.
+* Security: A translation can no longer run a script through the buttons of the new player tour.
 * Security: Text in a post can no longer borrow the player's full-page style.
 * Fix: Fullscreen covers the whole screen in most themes on iPhone and other browsers without the Fullscreen API.
 * Fix: Video links with something after the file name (video.mp4?ver=1) and MOV and M4V files play when the browser supports them.
@@ -266,17 +268,24 @@ The licence texts are in `public/third-party-licenses.txt`.
 * Fix: Rewind and Fast Forward stay visible in small players.
 * Fix: The editor shows SRT captions, your poster on the YouTube and Vimeo player, and Poster Fit, Poster Position and Video Fit changes at once.
 * Fix: Poster links with an apostrophe work, and a link without a video no longer causes an error.
-* Fix: Accent Color takes every theme colour, also color-mix(), oklch() and light-dark(). A player whose chosen colour did not show until now changes from blue to that colour.
+* Fix: Accent Color takes every theme colour, also color-mix(), oklch(), light-dark() and color(display-p3). A player whose chosen colour did not show until now changes from blue to that colour.
 * Fix: A caption track set as default, and Vimeo captions, now start in every language, not only in the language of the visitor's browser.
 * Fix: A shortcode in a caption label no longer empties the player.
-* Fix: A second copy of the plugin on a multisite network no longer stops a site with an error.
+* Fix: A second copy of the plugin, next to version 2.3.2 or on a multisite network, no longer stops a site with an error.
 * Fix: Deleting several plugins in one step no longer causes an error or leaves players behind when "Delete data on uninstall" is on.
+* Fix: The player no longer covers a sticky header while the page scrolls.
+* Fix: Captions switched off with the C key stay off.
+* Fix: Video links that start with // play, and a Vimeo live event link no longer shows a different video.
 * Tweak: Video Player posts are no longer offered in Appearance > Menus, since they have no page of their own.
 * Tweak: The button names of the player can be translated.
 * Tweak: Saved players are listed through the REST API only for users who can edit posts.
 * Tweak: The plugin's styles no longer affect the settings of other blocks.
 * Tweak: Removed more unused editor and dashboard styles and code.
 * Tweak: The YouTube captions setting says when visitors cannot switch the captions off.
+* Tweak: The Enter key adds the video link in a new block.
+* Tweak: Visitors without JavaScript get a link to the video.
+* Tweak: Clearer help for the default caption track, for captions in the YouTube and Vimeo player, and for SRT files from another site.
+* Tweak: The plan names on the Feature Comparison page can be translated.
 
 = 2.3.2 - 27 December 2026 =
 * Security: Text typed into block markup can no longer add its own CSS to the page.

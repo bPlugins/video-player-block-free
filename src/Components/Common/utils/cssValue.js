@@ -5,20 +5,32 @@
  * what the controls and theme colours produce and fall back to a default for
  * anything else.
  */
-const NUMBERS = "(?:[\\d.%\\s,/+-]|deg|grad|rad|turn|none)+";
-const PLAIN = `#[0-9a-f]{3,8}|[a-z]{3,20}|(?:rgba?|hsla?|hwb|(?:ok)?lab|(?:ok)?lch)\\(${NUMBERS}\\)`;
-const ONE = `(?:${PLAIN}|var\\(\\s*--[a-z0-9_-]+\\s*(?:,\\s*(?:${PLAIN})\\s*)?\\))`;
-const PART = `(?:[\\d.]+%\\s+)?${ONE}(?:\\s+[\\d.]+%)?\\s*`;
-const MIX = `color-mix\\(\\s*in\\s+[a-z0-9-]{3,20}(?:\\s+(?:shorter|longer|increasing|decreasing)\\s+hue)?\\s*,\\s*${PART},\\s*${PART}\\)`;
-const ANY = `(?:${ONE}|${MIX})`;
-const COLOR = new RegExp(`^(?:${ANY}|light-dark\\(\\s*${ANY}\\s*,\\s*${ANY}\\s*\\))$`, "i");
+const COLOR_FUNCTIONS = ["rgb", "rgba", "hsl", "hsla", "hwb", "lab", "lch", "oklab", "oklch", "color", "color-mix", "light-dark", "var", "calc"];
 const LENGTH = /^-?\d*\.?\d+(px|em|rem|%|vh|vw)?$/i;
 
-const clean = (value, pattern, fallback) => {
-  const text = typeof value === "string" ? value.trim() : "";
-  return text.length <= 300 && pattern.test(text) ? text : fallback;
+// A hex value, a name, or one colour function, which can hold others from the list. No other function
+// gets through, so nothing like url() or image-set() can ask for an address.
+const isColor = (text) => {
+  if (/^(?:#[0-9a-f]{3,8}|[a-z]{3,20})$/i.test(text)) return true;
+  if (!/^[a-z-]+\([a-z0-9#%.,\s()/+*_-]+\)$/i.test(text) || text.includes("/*")) return false;
+  const functions = [...text.matchAll(/([a-z0-9_-]+)\(/gi)].map(([, name]) => name.toLowerCase());
+  if (!functions.every((name) => COLOR_FUNCTIONS.includes(name))) return false;
+  // The first bracket has to close at the very end
+  let depth = 0;
+  for (let i = 0; i < text.length; i++) {
+    if (text[i] === "(") depth++;
+    if (text[i] === ")" && --depth === 0) return i === text.length - 1;
+  }
+  return false;
 };
 
-export const safeColor = (value, fallback = "") => clean(value, COLOR, fallback);
+const isLength = (text) => LENGTH.test(text);
 
-export const safeLength = (value, fallback) => clean(value, LENGTH, fallback);
+const clean = (value, isValid, fallback) => {
+  const text = typeof value === "string" ? value.trim() : "";
+  return text.length <= 300 && isValid(text) ? text : fallback;
+};
+
+export const safeColor = (value, fallback = "") => clean(value, isColor, fallback);
+
+export const safeLength = (value, fallback) => clean(value, isLength, fallback);

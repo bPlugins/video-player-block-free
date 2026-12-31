@@ -12,7 +12,7 @@ const REPLACEMENTS = {
 	"14 days money back": "14-day refund policy",
 	"Risk-free purchase": "For full-price purchases",
 	"Absolutely. Every plan is backed by a 14 days no-questions-asked money-back guarantee.": "Yes. You can request a refund within 14 days of a full-price purchase if the plugin does not work as described and our support team cannot fix it. Details: bplugins.com/refund-policy",
-	"Upgrade to Pro for the features marked Pro and priority support, backed by a 14-day money-back guarantee.": "Upgrade to Pro and get every feature, future updates, and priority support.",
+	"Upgrade to Pro for the features marked Pro and priority support, backed by a 14-day money-back guarantee.": "Upgrade to Pro for the features marked Pro and priority support.",
 	"Upgrade or downgrade any time.": "You can move to a bigger plan any time.",
 	// uninstall.php keeps everything while Pro is installed
 	"When enabled, every piece of %s data is wiped from your database the moment the plugin is uninstalled.": "When enabled, all %s data is deleted when the plugin is uninstalled, unless Video Player Pro is installed.",

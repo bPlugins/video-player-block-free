@@ -16,7 +16,7 @@
 import { __ } from "@wordpress/i18n";
 import apiFetch from "@wordpress/api-fetch";
 import domReady from "@wordpress/dom-ready";
-import { safeHTML } from "@wordpress/dom";
+import { sanitizeHTML } from "../../../bpl-tools/utils/common";
 import { escapeHTML } from "@wordpress/escape-html";
 import { driver } from "driver.js";
 import "driver.js/dist/driver.css";
@@ -250,8 +250,8 @@ const withSafeHtml = (step) => ({
   ...step,
   popover: {
     ...step.popover,
-    title: safeHTML(step.popover.title),
-    description: safeHTML(step.popover.description),
+    title: sanitizeHTML(step.popover.title),
+    description: sanitizeHTML(step.popover.description),
   },
 });
 

@@ -134,6 +134,19 @@ const injectSprite = (frameDoc) => {
 };
 
 /**
+ * The frame has none of the theme's CSS variables, so a theme colour is worked out on the frame
+ * element, inside the editor canvas. Empty when the theme does not have it: Plyr's blue then.
+ */
+const frameColor = (frame, value) => {
+  const color = safeColor(value);
+  if (!frame || !color.includes("var(")) return color;
+  frame.style.setProperty("--vpbp-accent", color);
+  const plain = frame.ownerDocument.defaultView.getComputedStyle(frame).getPropertyValue("--vpbp-accent").trim();
+  frame.style.removeProperty("--vpbp-accent");
+  return safeColor(plain);
+};
+
+/**
  * @param {Object} props
  * @param {"youtube"|"vimeo"} props.provider
  * @param {string}  props.embedId      Provider video id.
@@ -185,8 +198,8 @@ const CanvasEmbedFrame = ({
   // rebuilding the player (the frame document is only written once, so a new
   // colour used to stay invisible until reload). The first write reads it from
   // accentRef.
-  const accentRef = useRef(safeColor(accentColor));
-  accentRef.current = safeColor(accentColor);
+  const accentRef = useRef(accentColor);
+  accentRef.current = accentColor;
   useEffect(() => {
     let stage = null;
     try {
@@ -195,7 +208,7 @@ const CanvasEmbedFrame = ({
       /* frame not reachable yet */
     }
     if (!stage) return;
-    const accent = safeColor(accentColor);
+    const accent = frameColor(frameRef.current, accentColor);
     if (accent) stage.style.setProperty("--plyr-color-main", accent);
     else stage.style.removeProperty("--plyr-color-main");
   }, [accentColor]);
@@ -362,7 +375,8 @@ const CanvasEmbedFrame = ({
       frameDoc.close();
       stage = frameDoc.getElementById("vpbp-stage");
       // Set through the style API, never written into the markup
-      if (stage && accentRef.current) stage.style.setProperty("--plyr-color-main", accentRef.current);
+      const accent = frameColor(iframe, accentRef.current);
+      if (stage && accent) stage.style.setProperty("--plyr-color-main", accent);
     }
 
     const start = () => {

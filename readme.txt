@@ -220,7 +220,7 @@ The licence texts are in `public/third-party-licenses.txt`.
 = Plyr 3.8.5 =
 * Source / GitHub: https://github.com/sampotts/plyr
 * License: MIT - https://github.com/sampotts/plyr/blob/master/LICENSE.md
-* Purpose: Media player control wrapper for YouTube, Vimeo, and self-hosted HTML5 video files. Version 3.8.5 is bundled at `public/js/plyr.js` and `public/css/plyr.css`, with three small changes: Vimeo caption text and track names are shown as plain text, this copy has a second name (`vpbpPlyr`) so that it is not mixed up with the Plyr of another plugin, and the full-page style applies only inside this plugin's player. `scripts/patch-plyr.js` in the plugin's repository makes both files from the published Plyr package and lists each change.
+* Purpose: Media player control wrapper for YouTube, Vimeo, and self-hosted HTML5 video files. Version 3.8.5 is bundled at `public/js/plyr.js` and `public/css/plyr.css`, with four small changes: Vimeo caption text and track names are shown as plain text, this copy has a second name (`vpbpPlyr`) so that it is not mixed up with the Plyr of another plugin, it sets the shared name `Plyr` only when no other plugin has set it, and the full-page style applies only inside this plugin's player. `scripts/patch-plyr.js` in the plugin's repository makes both files from the published Plyr package and lists each change.
 
 = Other bundled libraries =
 * [React Router](https://github.com/remix-run/react-router) 7.18.8 - MIT License (compiled into the Help & Demos page script).
@@ -252,7 +252,7 @@ The licence texts are in `public/third-party-licenses.txt`.
 = 2.3.3 =
 * Security: Vimeo caption text and track names are shown as plain text, so they can no longer run a script.
 * Security: Vimeo caption text stays plain text also when another plugin loads its own copy of the Plyr player.
-* Security: A translation can no longer run a script through the buttons of the new player tour.
+* Security: A translation can no longer run a script through the new player tour.
 * Security: Text in a post can no longer borrow the player's full-page style.
 * Fix: Fullscreen covers the whole screen in most themes on iPhone and other browsers without the Fullscreen API.
 * Fix: Video links with something after the file name (video.mp4?ver=1) and MOV and M4V files play when the browser supports them.
@@ -276,6 +276,12 @@ The licence texts are in `public/third-party-licenses.txt`.
 * Fix: The player no longer covers a sticky header while the page scrolls.
 * Fix: Captions switched off with the C key stay off.
 * Fix: Video links that start with // play, and a Vimeo live event link no longer shows a different video.
+* Fix: Video and caption links with "&" saved by an Author or Contributor play again, also in older posts.
+* Fix: Accent Color also takes theme colours with min(), max(), clamp() or contrast-color(), and the YouTube and Vimeo preview in the editor shows theme colours.
+* Fix: The plugin no longer replaces the Plyr player of another plugin.
+* Fix: The link for visitors without JavaScript works for a video given by its file name only.
+* Fix: A very long Vimeo link no longer slows the page down.
+* Fix: No script error in the editor when version 2.3.2 runs next to this one.
 * Tweak: Video Player posts are no longer offered in Appearance > Menus, since they have no page of their own.
 * Tweak: The button names of the player can be translated.
 * Tweak: Saved players are listed through the REST API only for users who can edit posts.
@@ -286,6 +292,8 @@ The licence texts are in `public/third-party-licenses.txt`.
 * Tweak: Visitors without JavaScript get a link to the video.
 * Tweak: Clearer help for the default caption track, for captions in the YouTube and Vimeo player, and for SRT files from another site.
 * Tweak: The plan names on the Feature Comparison page can be translated.
+* Tweak: Open caption tracks move up and down too, with the arrow keys on their grip.
+* Tweak: The Feature Comparison page no longer lists updates as a Pro benefit, since every user gets them.
 
 = 2.3.2 - 27 December 2026 =
 * Security: Text typed into block markup can no longer add its own CSS to the page.

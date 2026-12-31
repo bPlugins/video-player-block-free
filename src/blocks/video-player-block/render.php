@@ -78,4 +78,4 @@ if ( empty( $GLOBALS['vpbp_plyr_sprite_rendered'] ) ) {
     <?php // Brackets as codes: WordPress runs shortcodes inside attributes too, and one in a caption label emptied the player. ?>
     <?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped with esc_attr(), only the brackets are changed after it ?>
     data-attributes='<?php echo str_replace( array( '[', ']' ), array( '&#091;', '&#093;' ), esc_attr( wp_json_encode( $vpbp_attrs, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) ) ); ?>'
-><noscript><a href="<?php echo esc_url( $vpbp_attrs['source'] ); ?>"><?php esc_html_e( 'Watch the video', 'video-player-block' ); ?></a></noscript></div>
+><noscript><a href="<?php // esc_url() would turn the relative file video.mp4 into http://video.mp4. ?><?php echo preg_match( '#^\w[\w./% -]*$#D', $vpbp_attrs['source'] ) ? esc_attr( $vpbp_attrs['source'] ) : esc_url( $vpbp_attrs['source'] ); ?>"><?php esc_html_e( 'Watch the video', 'video-player-block' ); ?></a></noscript></div>

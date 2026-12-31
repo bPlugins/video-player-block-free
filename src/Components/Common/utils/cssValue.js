@@ -5,7 +5,7 @@
  * what the controls and theme colours produce and fall back to a default for
  * anything else.
  */
-const COLOR_FUNCTIONS = ["rgb", "rgba", "hsl", "hsla", "hwb", "lab", "lch", "oklab", "oklch", "color", "color-mix", "light-dark", "var", "calc"];
+const COLOR_FUNCTIONS = ["rgb", "rgba", "hsl", "hsla", "hwb", "lab", "lch", "oklab", "oklch", "color", "color-mix", "light-dark", "contrast-color", "var", "calc", "min", "max", "clamp"];
 const LENGTH = /^-?\d*\.?\d+(px|em|rem|%|vh|vw)?$/i;
 
 // A hex value, a name, or one colour function, which can hold others from the list. No other function
@@ -15,6 +15,8 @@ const isColor = (text) => {
   if (!/^[a-z-]+\([a-z0-9#%.,\s()/+*_-]+\)$/i.test(text) || text.includes("/*")) return false;
   const functions = [...text.matchAll(/([a-z0-9_-]+)\(/gi)].map(([, name]) => name.toLowerCase());
   if (!functions.every((name) => COLOR_FUNCTIONS.includes(name))) return false;
+  // These give a number, not a colour, so they only count inside one
+  if (["calc", "min", "max", "clamp"].includes(functions[0])) return false;
   // The first bracket has to close at the very end
   let depth = 0;
   for (let i = 0; i < text.length; i++) {

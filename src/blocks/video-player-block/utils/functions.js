@@ -70,7 +70,8 @@ export const getVimeoId = (url) => {
 // Without it Vimeo refuses to play an unlisted video. Hex only.
 export const getVimeoHash = (url) => {
 	if (!url) return null;
-	const match = url.match(/vimeo\.com\/(?:video\/)?\d+\/([0-9a-f]+)(?=[/?#]|$)/i) || url.match(/vimeo\.com\/.*[?&]h=([0-9a-f]+)/i);
+	const link = shortLink(url);
+	const match = link.match(/vimeo\.com\/(?:video\/)?\d+\/([0-9a-f]+)(?=[/?#]|$)/i) || link.match(/vimeo\.com\/.*[?&]h=([0-9a-f]+)/i);
 	return match ? match[1] : null;
 };
 

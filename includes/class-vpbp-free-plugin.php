@@ -58,7 +58,7 @@ class VPBP_Free_Loader {
     // On the front end Plyr loads only with a player: the block lists it
     // in its block.json style and viewScript.
     public function registerAssets() {
-        wp_register_script('vpbp-plyr', VPBP_PUBLIC_DIR . 'js/plyr.js', [], '3.8.5-vpbp2', true);
+        wp_register_script('vpbp-plyr', VPBP_PUBLIC_DIR . 'js/plyr.js', [], '3.8.5-vpbp3', true);
         wp_register_style('vpbp-plyr', VPBP_PUBLIC_DIR . 'css/plyr.css', [], '3.8.5-vpbp2');
     }
 
@@ -98,7 +98,8 @@ class VPBP_Free_Loader {
         // The dashboard needs manage_options; other roles keep the public pricing page.
         if ( current_user_can( 'manage_options' ) ) {
             wp_add_inline_script( $handle, sprintf(
-                'const vpbpPricingUrl = %s;',
+                // Not const: version 2.3.2 next to this copy declares that name too.
+                'window.vpbpPricingUrl = %s;',
                 wp_json_encode( admin_url( 'edit.php?post_type=video-player-block&page=vpbp-help-demo#/pricing' ) )
             ), 'before' );
         }

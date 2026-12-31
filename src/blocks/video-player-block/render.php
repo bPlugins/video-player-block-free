@@ -11,7 +11,14 @@ if (!defined('ABSPATH')) {
 
 // Only web URLs reach the player. The stored attributes stay as they are.
 $vpbp_attrs = $attributes;
+// WordPress saves & as &amp; for users without unfiltered_html, and the player needs the plain link.
+$vpbp_plain = static function ( $value ) {
+    return is_string( $value ) ? str_replace( '&amp;', '&', $value ) : $value;
+};
 foreach ( array( 'source', 'poster' ) as $vpbp_key ) {
+    if ( isset( $vpbp_attrs[ $vpbp_key ] ) ) {
+        $vpbp_attrs[ $vpbp_key ] = $vpbp_plain( $vpbp_attrs[ $vpbp_key ] );
+    }
     // A value without a colon has no scheme to block, and esc_url_raw() would put http:// before a relative path.
     if ( isset( $vpbp_attrs[ $vpbp_key ] ) && is_string( $vpbp_attrs[ $vpbp_key ] ) && false !== strpos( $vpbp_attrs[ $vpbp_key ], ':' ) ) {
         $vpbp_attrs[ $vpbp_key ] = esc_url_raw(
@@ -22,6 +29,10 @@ foreach ( array( 'source', 'poster' ) as $vpbp_key ) {
 }
 if ( isset( $vpbp_attrs['captions'] ) && is_array( $vpbp_attrs['captions'] ) ) {
     foreach ( $vpbp_attrs['captions'] as $vpbp_i => $vpbp_track ) {
+        if ( is_array( $vpbp_track ) ) {
+            $vpbp_track                        = array_map( $vpbp_plain, $vpbp_track );
+            $vpbp_attrs['captions'][ $vpbp_i ] = $vpbp_track;
+        }
         if ( is_array( $vpbp_track ) && isset( $vpbp_track['src'] ) && is_string( $vpbp_track['src'] ) ) {
             if ( false !== strpos( $vpbp_track['src'], ':' ) ) {
                 $vpbp_attrs['captions'][ $vpbp_i ]['src'] = esc_url_raw( $vpbp_track['src'], array( 'http', 'https' ) );

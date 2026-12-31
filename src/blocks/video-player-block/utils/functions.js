@@ -112,5 +112,18 @@ export const getYoutubePoster = (id) => new Promise((resolve) => {
 	next();
 });
 
+// WordPress saves & as &amp; for users without unfiltered_html (Author, Contributor). render.php
+// turns it back for the page, this does it in the editor. The saved text changes only on an edit.
+const plainAmp = (value) => (typeof value === 'string' ? value.replace(/&amp;/g, '&') : value);
+
+export const plainAttributes = (attributes) => ({
+	...attributes,
+	source: plainAmp(attributes.source),
+	poster: plainAmp(attributes.poster),
+	captions: Array.isArray(attributes.captions)
+		? attributes.captions.map((cap) => (cap && typeof cap === 'object' ? { ...cap, src: plainAmp(cap.src), label: plainAmp(cap.label), srclang: plainAmp(cap.srclang) } : cap))
+		: attributes.captions,
+});
+
 // Plyr writes a track label into its menu as HTML.
 export const plainText = (value) => (['string', 'number'].includes(typeof value) ? String(value) : '').replace(/[<>]/g, '');

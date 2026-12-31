@@ -1,5 +1,5 @@
 import { __ } from "@wordpress/i18n";
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { withSelect } from "@wordpress/data";
 import { useBlockProps } from "@wordpress/block-editor";
 import { MediaPlaceholder } from "../../../../../../bpl-tools/Components/MediaControl/MediaControl";
@@ -18,6 +18,7 @@ import {
   controlsHandler,
   hasNoVideoId,
   hideNativeVimeoCaptions,
+  plainAttributes,
   plainText,
 } from "../../utils/functions";
 import { plyrConfig, applyLivePlayback } from "../../utils/config";
@@ -74,8 +75,8 @@ const setupEditorEmbed = (player, attributes) => {
 };
 
 const Edit = (props) => {
+  const attributes = useMemo(() => plainAttributes(props.attributes), [props.attributes]);
   const {
-    attributes,
     setAttributes,
     clientId,
     currentPostId,

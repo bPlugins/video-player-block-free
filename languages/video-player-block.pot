@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-31T04:07:41+00:00\n"
+"POT-Creation-Date: 2026-12-31T06:43:52+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: video-player-block\n"
@@ -644,7 +644,7 @@ msgid "Copy PHP Function"
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "Copy the WordPress <code>do_shortcode</code> function: <pre><code>&lt;?php echo do_shortcode('[vpbp_video_player id=\"YOUR_ID\"]'); ?&gt;</code></pre>"
+msgid "Copy the WordPress <code>do_shortcode</code> function: <br><code>&lt;?php echo do_shortcode('[vpbp_video_player id=\"YOUR_ID\"]'); ?&gt;</code>"
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -1274,10 +1274,6 @@ msgstr ""
 
 #: build/blocks/video-player-block/index.js
 msgid "Track"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Reorder track with the up and down arrow keys"
 msgstr ""
 
 #: build/blocks/video-player-block/index.js
@@ -1986,10 +1982,6 @@ msgid "Taxonomy terms and associations"
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "All tracking and analytics data"
-msgstr ""
-
-#: build/admin/dashboard.js
 msgid "Manage plugin preferences"
 msgstr ""
 
@@ -2161,6 +2153,10 @@ msgid "Leave a Review"
 msgstr ""
 
 #: build/admin/dashboard.js
+msgid "Watch quick start · 2 min"
+msgstr ""
+
+#: build/admin/dashboard.js
 msgid "Plugin active"
 msgstr ""
 
@@ -2176,10 +2172,6 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "Watch the quick start video (opens in a new tab)"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Watch quick start · 2 min"
 msgstr ""
 
 #: build/admin/dashboard.js build/blocks/video-player-block/index.js
@@ -2203,6 +2195,10 @@ msgid "Color:"
 msgstr ""
 
 #: build/blocks/video-player-block/index.js
+msgid "Reset"
+msgstr ""
+
+#: build/blocks/video-player-block/index.js
 msgid "Palette"
 msgstr ""
 
@@ -2216,10 +2212,6 @@ msgstr ""
 
 #: build/blocks/video-player-block/index.js
 msgid "Theme Colors"
-msgstr ""
-
-#: build/blocks/video-player-block/index.js
-msgid "Reset"
 msgstr ""
 
 #: build/blocks/video-player-block/index.js
@@ -2260,6 +2252,12 @@ msgstr ""
 msgid "Duplicate"
 msgstr ""
 
+#. translators: %s: Item name, e.g. Slide 2.
+#. translators: %s: Item name.
+#: build/blocks/video-player-block/index.js
+msgid "Reorder %s"
+msgstr ""
+
 #: build/blocks/video-player-block/index.js
 msgid "Enter URL"
 msgstr ""
@@ -2288,6 +2286,70 @@ msgstr ""
 
 #: build/blocks/video-player-block/index.js
 msgid "Apply"
+msgstr ""
+
+#: build/blocks/video-player-block/index.js
+msgid "Primary"
+msgstr ""
+
+#: build/blocks/video-player-block/index.js
+msgid "Buttons, links, active states"
+msgstr ""
+
+#: build/blocks/video-player-block/index.js
+msgid "Secondary"
+msgstr ""
+
+#: build/blocks/video-player-block/index.js
+msgid "Hover states, badges"
+msgstr ""
+
+#: build/blocks/video-player-block/index.js
+msgid "On Primary"
+msgstr ""
+
+#: build/blocks/video-player-block/index.js
+msgid "Text on Primary and Secondary"
+msgstr ""
+
+#: build/blocks/video-player-block/index.js
+msgid "Heading"
+msgstr ""
+
+#: build/blocks/video-player-block/index.js
+msgid "Titles and headings"
+msgstr ""
+
+#: build/blocks/video-player-block/index.js
+msgid "Text"
+msgstr ""
+
+#: build/blocks/video-player-block/index.js
+msgid "Body text, excerpts"
+msgstr ""
+
+#: build/blocks/video-player-block/index.js
+msgid "Muted"
+msgstr ""
+
+#: build/blocks/video-player-block/index.js
+msgid "Meta text, icons, captions"
+msgstr ""
+
+#: build/blocks/video-player-block/index.js
+msgid "Surface"
+msgstr ""
+
+#: build/blocks/video-player-block/index.js
+msgid "Chips, date badges, light panels"
+msgstr ""
+
+#: build/blocks/video-player-block/index.js
+msgid "Border"
+msgstr ""
+
+#: build/blocks/video-player-block/index.js
+msgid "Borders, lines, dividers"
 msgstr ""
 
 #: build/admin/dashboard.js

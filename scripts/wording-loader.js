@@ -7,16 +7,13 @@
  * A line that is not found is skipped.
  */
 const REPLACEMENTS = {
-	"Remove barriers and unlock premium features.": "Video Player Pro adds more players and blocks.",
 	"Yes - you can upgrade any time from your account. We prorate the difference automatically.": "Yes. You can upgrade any time from your account.",
 	// Refund texts follow https://bplugins.com/refund-policy/.
 	"14 days money back": "14-day refund policy",
 	"Risk-free purchase": "For full-price purchases",
 	"Absolutely. Every plan is backed by a 14 days no-questions-asked money-back guarantee.": "Yes. You can request a refund within 14 days of a full-price purchase if the plugin does not work as described and our support team cannot fix it. Details: bplugins.com/refund-policy",
-	"Upgrade to Pro and get every feature, future updates, and priority support — backed by a 14 days money-back guarantee.": "Upgrade to Pro and get every feature, future updates, and priority support.",
+	"Upgrade to Pro for the features marked Pro and priority support, backed by a 14-day money-back guarantee.": "Upgrade to Pro and get every feature, future updates, and priority support.",
 	"Upgrade or downgrade any time.": "You can move to a bigger plan any time.",
-	// A crown on the upgrade link reads like a locked feature
-	"{crownIcon}": "",
 	// uninstall.php keeps everything while Pro is installed
 	"When enabled, every piece of %s data is wiped from your database the moment the plugin is uninstalled.": "When enabled, all %s data is deleted when the plugin is uninstalled, unless Video Player Pro is installed.",
 	"All plugin data will be permanently removed if the plugin is uninstalled.": "All plugin data is removed on uninstall, unless Video Player Pro is installed.",
@@ -31,13 +28,10 @@ const REPLACEMENTS = {
 	"annual: { suffix: __('/yr') },": "",
 	"{monthlyEquivalent !== null && cycle === 'annual' && <p": "{false && <p",
 	"{cycle === 'monthly' && <p": "{false && <p",
-	"if (singlePrices.monthly !== undefined) all.push({ name: 'monthly', label: __('Monthly') });": "",
-	"if (singlePrices.annual !== undefined) all.push({ name: 'annual', label: __('Yearly'), isDefault: true });": "",
-	"if (singlePrices.monthly !== undefined) c.push({ name: 'monthly', label: __('Monthly'), short: __('/mo · billed monthly') });": "",
-	"if (singlePrices.annual !== undefined) c.push({ name: 'annual', label: __('Yearly'), short: __('/yr · billed yearly'), isDefault: true });": "",
-	// A padlock beside the checkout note reads like a locked feature
-	"icon: lockIcon": "icon: checkCircleIcon",
-	", lockIcon }": " }",
+	"if (null != singlePrices.monthly) all.push({ name: 'monthly', label: __('Monthly') });": "",
+	"if (null != singlePrices.annual) all.push({ name: 'annual', label: __('Yearly'), isDefault: true });": "",
+	"if (null != singlePrices.monthly) c.push({ name: 'monthly', label: __('Monthly'), short: __('/mo · billed monthly') });": "",
+	"if (null != singlePrices.annual) c.push({ name: 'annual', label: __('Yearly'), short: __('/yr · billed yearly'), isDefault: true });": "",
 	// Both addresses answer with an error without the final slash
 	"'https://bplugins.com/support'": "'https://bplugins.com/support/'",
 	"'https://bplugins.com/products'": "'https://bplugins.com/products/'",

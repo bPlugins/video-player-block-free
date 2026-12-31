@@ -180,7 +180,7 @@ export const welcomeInfo = (adminUrl = "") => withSafeHtml({
           {
             num: 2,
             title: __("Copy PHP Function", "video-player-block"),
-            body: __("Copy the WordPress <code>do_shortcode</code> function: <pre><code>&lt;?php echo do_shortcode('[vpbp_video_player id=\"YOUR_ID\"]'); ?&gt;</code></pre>", "video-player-block"),
+            body: __("Copy the WordPress <code>do_shortcode</code> function: <br><code>&lt;?php echo do_shortcode('[vpbp_video_player id=\"YOUR_ID\"]'); ?&gt;</code>", "video-player-block"),
           },
           {
             num: 3,
